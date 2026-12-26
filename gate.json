@@ -1,5 +1,20 @@
 {
- "pushes": {},
+ "pushes": {
+  "server-9405-push-d03b0c225140": {
+   "repo": "server",
+   "pr": 9405,
+   "action": "push",
+   "head_sha": "d03b0c225140e4a7da0a4442edb2114fc42d17ea",
+   "requested_by": "",
+   "comments": [],
+   "status": "pending",
+   "attempt": 0,
+   "queued_at": "2026-12-26T14:06:29.826366+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0
+  }
+ },
  "starts": [
   {
    "key": "frontend#3695",
@@ -5677,7 +5692,7 @@
   },
   "prs": {
    "server#9405": {
-    "head": "1113630d1e8f0e8ee8bd9bdcf7a838d31f80ec5b",
+    "head": "d03b0c225140e4a7da0a4442edb2114fc42d17ea",
     "digest": "d7a2217f3a1a42f2",
     "status": "known",
     "kind": "bugfix",
