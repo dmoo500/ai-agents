@@ -948,7 +948,7 @@
  },
  "frontend#3799": {
   "fingerprint": [
-   "2026-12-26T17:22:07Z",
+   "2026-12-26T17:22:36Z",
    "004c2a52bf70c5ef27fe823e8715d8d2d5cb4121",
    null,
    false,
@@ -961,7 +961,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:22:31.291326+00:00",
+  "read_at": "2026-12-26T17:22:56.329273+00:00",
   "item": null,
   "support": false
  },
@@ -3145,7 +3145,7 @@
   "fingerprint": [
    "2026-12-26T17:18:55Z",
    "46c93207c1be4ad6e13f6ea3602c477805b75230",
-   "68acbc909bfbe36919a6ed7f5a2329588c5dde63",
+   "6226544255c3d8ad190eff72a8cadeb7c79ec090",
    false,
    "46c93207c1be4ad6e13f6ea3602c477805b75230",
    null,
@@ -3156,18 +3156,18 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:19:30.242147+00:00",
+  "read_at": "2026-12-26T17:22:56.329273+00:00",
   "item": {
    "pr": "server#9447",
    "url": "https://github.com/music-assistant/server/pull/9447",
    "untrusted_title": "Allow accounts without a password and ask for the current password on a change",
    "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
    "who": [
-    "maintainers"
+    "admins"
    ],
-   "since": "2026-12-26T14:12:04+00:00",
+   "since": "2026-12-26T17:23:05+00:00",
    "verdict": "ready-to-merge",
    "size": "L",
    "flags": [],
@@ -3323,9 +3323,9 @@
  },
  "server#9458": {
   "fingerprint": [
-   "2026-12-26T17:13:50Z",
+   "2026-12-26T17:22:40Z",
    "53aa015e0269f93e6e8c81b43aebc6882e20807c",
-   null,
+   "6c763ed4a1ec2dc67c716692d48177c590c8834a",
    false,
    null,
    null,
@@ -3336,13 +3336,13 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:13:56.230239+00:00",
+  "read_at": "2026-12-26T17:22:56.329273+00:00",
   "item": null,
   "support": false
  },
  "server#9459": {
   "fingerprint": [
-   "2026-12-26T17:13:54Z",
+   "2026-12-26T17:22:31Z",
    "0ce9836d76b2846d9d5231e6156d2acf4a84c315",
    "a2d64b1789c50404413377d64af7943373a7be8f",
    false,
@@ -3355,7 +3355,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:22:31.291326+00:00",
+  "read_at": "2026-12-26T17:22:56.329273+00:00",
   "item": null,
   "support": false
  },
