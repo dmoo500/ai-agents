@@ -131,7 +131,7 @@
  {
   "request_id": "server-9428-issue-8094631459",
   "attempt": 1,
-  "time": "2026-12-26T13:58:35Z",
+  "time": "2026-12-26T13:58:41Z",
   "talk_at": "2026-12-26T13:53:17Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -146,14 +146,18 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": "502a904cdd627c42984ada5ee0d4b64238e97a31",
+   "full_head": "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
    "mode": "full"
   },
   "still_open": [],
   "verdict": "ready-to-merge",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9428#pullrequestreview-6514876918"
+  ],
+  "said": {
+   "review": []
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -161,6 +165,29 @@
    "needed": false,
    "ok": true
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "PR must be open and not a draft",
+   "XL PRs are never auto-approved",
+   "music_assistant/controllers/config/flows.py is outside providers",
+   "music_assistant/controllers/webserver/README.md is outside providers",
+   "music_assistant/controllers/webserver/auth.py is outside providers",
+   "music_assistant/controllers/webserver/controller.py is outside providers",
+   "music_assistant/controllers/webserver/helpers/auth_providers.py is outside providers",
+   "music_assistant/controllers/webserver/helpers/login_flow.py is outside providers",
+   "music_assistant/controllers/webserver/identities.py is outside providers",
+   "music_assistant/helpers/resources/common.css is outside providers",
+   "music_assistant/helpers/resources/error.html is outside providers",
+   "music_assistant/helpers/resources/oauth_callback.html is outside providers",
+   "music_assistant/helpers/resources/sign_in_consent.html is outside providers",
+   "music_assistant/helpers/resources/sign_in_consent_card.html is outside providers",
+   "music_assistant/strings.json is outside providers",
+   "music_assistant/translations/en.json is outside providers",
+   "tests/controllers/config/test_setup_flows.py is outside providers",
+   "tests/controllers/webserver/test_auth_callback.py is outside providers",
+   "tests/controllers/webserver/test_auth_provider.py is outside providers",
+   "must touch exactly one provider, touches ['hass_auth', 'oidc']"
+  ],
+  "backport_applies": false
  }
 ]
