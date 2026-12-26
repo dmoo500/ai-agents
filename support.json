@@ -967,7 +967,8 @@
    "muted": false
   }
  },
- "pending": [
+ "pending": [],
+ "started": [
   {
    "issue": 7697,
    "event": "new",
@@ -975,11 +976,11 @@
    "comments": [],
    "requested_by": null,
    "reporter": "chriguschneider",
-   "attempt": 0,
-   "newest_at": "2026-12-26T17:20:51Z"
+   "attempt": 1,
+   "newest_at": "2026-12-26T17:20:51Z",
+   "at": "2026-12-26T17:26:37.338870+00:00"
   }
  ],
- "started": [],
  "starts": [
   {
    "time": "2026-12-26T17:07:51.053574+00:00",
@@ -990,6 +991,11 @@
    "time": "2026-12-26T17:18:08.912487+00:00",
    "issue": 7692,
    "by": "tonyrb"
+  },
+  {
+   "time": "2026-12-26T17:26:37.338870+00:00",
+   "issue": 7697,
+   "by": "chriguschneider"
   }
  ],
  "closed_told": {}
