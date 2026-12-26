@@ -2,7 +2,7 @@
  {
   "request_id": "server-9459-issue-8098698678",
   "attempt": 1,
-  "time": "2026-12-26T17:22:27Z",
+  "time": "2026-12-26T17:22:33Z",
   "talk_at": "2026-12-26T17:14:50Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -17,16 +17,22 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": null,
+   "full_head": "0ce9836d76b2846d9d5231e6156d2acf4a84c315",
    "mode": "full"
   },
   "still_open": [
    "[problem] music_assistant/providers/sendspin/player.py:2756: A queue pause runs _handle_stop, _handle_fake_pause and hold() under the player's playback lock, and hold() now awaits the whole fade. Play, resume, next, seek and stop need the same lock, so they wait for the fade (over a second, at most"
   ],
   "verdict": "not-ready-yet",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9459#pullrequestreview-6516001041"
+  ],
+  "said": {
+   "review": [
+    "[problem] music_assistant/providers/sendspin/player.py:2756: A queue pause runs _handle_stop, _handle_fake_pause and hold() under the player's playback lock, and hold() now awaits the whole fade. Play, resume, next, seek and stop need the same lock, so they wait for the fade (over a second, at most"
+   ]
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -34,6 +40,14 @@
    "needed": true,
    "ok": false
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "the review doesn't find it ready to merge",
+   "it needs a test on real hardware that the author hasn't confirmed",
+   "PR must be open and not a draft",
+   "music_assistant/translations/en.json is outside providers",
+   "provider sendspin is excluded from auto-approval"
+  ],
+  "backport_applies": false
  }
 ]
