@@ -1,0 +1,17 @@
+[
+ {
+  "request_id": "support-7697-new-634cf70512c9",
+  "issue": 7697,
+  "attempt": 1,
+  "time": "2026-12-26T17:30:26Z",
+  "outcome": "posting",
+  "verdict": "NEEDS_DECISION",
+  "posted": [],
+  "labels": {
+   "added": [],
+   "removed": []
+  },
+  "summary": "Admin sees excluded players in Group members. Explained the likely difference in visibility checks and left the intended behavior for maintainers to decide.",
+  "credits": 78.79396
+ }
+]
