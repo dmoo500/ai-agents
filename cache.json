@@ -926,6 +926,25 @@
   "item": null,
   "support": false
  },
+ "frontend#3797": {
+  "fingerprint": [
+   "2026-12-26T16:51:09Z",
+   "ad69a313126f94c31eb84a93a94feff2be795478",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T16:51:19.601042+00:00",
+  "item": null,
+  "support": false
+ },
  "local-audio-addon#69": {
   "fingerprint": [
    "2026-12-19T01:35:02Z",
@@ -3016,11 +3035,11 @@
  },
  "server#9425": {
   "fingerprint": [
-   "2026-12-26T14:56:29Z",
+   "2026-12-26T16:50:43Z",
    "e01495b1a061397dba82b058a770cf79f35415ee",
    "12aeeec5aba2e8f517678895175efe163cbf8a55",
    false,
-   null,
+   "e01495b1a061397dba82b058a770cf79f35415ee",
    null,
    null,
    null,
@@ -3029,8 +3048,23 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:00:02.616049+00:00",
-  "item": null,
+  "read_at": "2026-12-26T16:51:19.601042+00:00",
+  "item": {
+   "pr": "server#9425",
+   "url": "https://github.com/music-assistant/server/pull/9425",
+   "untrusted_title": "Ask before a sign-in returns to another address on the local network",
+   "author": "marcelveldt",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T14:56:31+00:00",
+   "verdict": "ready-to-merge",
+   "size": "L",
+   "flags": [],
+   "head_sha": "e01495b1a061397dba82b058a770cf79f35415ee"
+  },
   "support": false
  },
  "server#9430": {
@@ -3253,7 +3287,7 @@
  },
  "server#9453": {
   "fingerprint": [
-   "2026-12-26T16:44:27Z",
+   "2026-12-26T16:49:31Z",
    "4817cbc969d541d9c7ba9f8164fc0dc62e352513",
    "d7e6247778954cd8e7ad213ee3da1b59b3b7078d",
    false,
@@ -3266,14 +3300,14 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:49:33.405392+00:00",
+  "read_at": "2026-12-26T16:51:19.601042+00:00",
   "item": null,
   "support": true
  },
  "server#9454": {
   "fingerprint": [
-   "2026-12-26T16:43:24Z",
-   "05c0ee0146975d7c639cd63ec771d61044c31124",
+   "2026-12-26T16:50:05Z",
+   "9e3679ffc969b301c8da48c6ae3c824ca50eb32c",
    "975fa246ef1a2b848bbcaf2c17c01a8a273578b9",
    false,
    null,
@@ -3285,7 +3319,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:44:05.432357+00:00",
+  "read_at": "2026-12-26T16:51:19.601042+00:00",
   "item": null,
   "support": false
  },
