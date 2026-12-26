@@ -1,0 +1,42 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "ad69a313126f94c31eb84a93a94feff2be795478",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "src/helpers/server_connection.ts",
+   "line": 10,
+   "explanation": "This new helper file has no colocated test, although the project standards require one per helper file and the description says the helpers have tests of their own. The timeout and error paths of `tryConnect`, and the rule in `connectRemote` that a guest's remote ID is not remembered, have no direct test.",
+   "fix": "Add `src/helpers/server_connection.test.ts` covering `tryConnect` (open, error, timeout), `waitForApiConnection` (info received, timeout) and `connectRemote` with and without a guest context."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "App.vue calls only handleConnectionError and handleAuthenticationError on the login component, and Login.vue still exposes both.",
+   "file": "src/views/Login.vue",
+   "line": 575
+  },
+  {
+   "fact": "The connected, authenticated and local-connect events keep their names and payloads in LoginEmit, so App.vue's three listeners still match.",
+   "file": "src/composables/login/useConnectState.ts",
+   "line": 17
+  },
+  {
+   "fact": "The storage keys keep their values, so connections already remembered in a browser are still found.",
+   "file": "src/helpers/remembered_connection.ts",
+   "line": 11
+  },
+  {
+   "fact": "Login.vue is the only caller of useConnectFlow and calls it once during setup, so its state, watcher and mount hooks still belong to one login page instance.",
+   "file": "src/views/Login.vue",
+   "line": 499
+  }
+ ],
+ "unread": [],
+ "summary": "The connection logic moved without a behavior change that I could find by reading, and the interface to App.vue is intact. One problem: the new server_connection helper has no test of its own.",
+ "request_id": "frontend-3797-issue-8098243063",
+ "seconds": 75.936915328,
+ "credits": 73.56102
+}
