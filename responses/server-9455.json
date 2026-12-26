@@ -2,7 +2,7 @@
  {
   "request_id": "server-9455-push-c1565f4801a3",
   "attempt": 1,
-  "time": "2026-12-26T16:43:14Z",
+  "time": "2026-12-26T16:43:16Z",
   "action": "push",
   "requested_by": "",
   "head_sha": "c1565f4801a339464476479453c50a3560b0ff37",
@@ -21,8 +21,15 @@
   "verdict": null,
   "posted": [],
   "said": {},
-  "outcome": "posting",
+  "outcome": "incomplete",
   "memory": [],
-  "read_all": false
+  "read_all": false,
+  "backport_applies": null,
+  "bump": {
+   "approve": false,
+   "why": [
+    "the review can't be checked for this head yet"
+   ]
+  }
  }
 ]
