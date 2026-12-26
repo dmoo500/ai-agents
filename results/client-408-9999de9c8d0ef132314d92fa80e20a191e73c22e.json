@@ -1,0 +1,22 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "9999de9c8d0ef132314d92fa80e20a191e73c22e",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant_client/auth_helpers.py",
+   "line": 245,
+   "explanation": "The specification calls for a public `get_methods` helper, but the implementation only exposes `get_sign_in_methods`. Callers using the specified name will get an ImportError; export `get_methods` as an alias or use the requested name."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant_client/auth_helpers.py",
+   "line": 380,
+   "explanation": "The new HTTP helpers promise `CannotConnect` for connection failures, but aiohttp's total request timeout raises `TimeoutError`, which is not caught by `except aiohttp.ClientError`. Catch `TimeoutError` as well so callers can consistently handle an unresponsive server."
+  }
+ ],
+ "request_id": "client-408-issue-8095575975",
+ "seconds": 23.13900135900002,
+ "credits": 29.3618
+}
