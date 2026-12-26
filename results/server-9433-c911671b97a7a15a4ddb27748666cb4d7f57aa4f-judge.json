@@ -11,52 +11,52 @@
     ],
     "decision": "downgraded",
     "severity": "minor",
-    "reason": "The gap is real: a commanded level outranks the reported one for 2 seconds, and nothing notifies the source again when it expires. It only shows when someone turns a speaker by hand within 2 seconds of a volume command and then leaves the group volume alone. The base branch never told the source about such a change at all, so this is a narrow leftover, not a regression. The next group volume change corrects it.",
+    "reason": "The path is real: a commanded level outranks the reported one for 2 seconds, and nothing notifies the source when it expires. It needs someone to turn a speaker's own knob within 2 seconds of a volume command, only leaves the source's volume out of step until the next group volume change, and follows from the documented 2-second trade-off that keeps in-between levels away from the source.",
     "file": "music_assistant/controllers/players/state_updates.py",
     "line": 241
    },
    {
     "ids": [
-     "A2",
-     "B1"
+     "B1",
+     "C2"
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The demo plugin's comment still says group volume changes fire once at the group level. The updated hook docstring says it also fires when a single child changed the group volume, and that the same volume can be passed more than once. Only the template comment is outdated.",
+    "reason": "The demo provider still says group volume changes fire once at the group level, while the updated on_volume_change docstring says a single child's change also fires it and the same volume can be passed more than once. This only affects a comment in the template.",
     "file": "music_assistant/providers/_demo_plugin_provider/__init__.py",
     "line": 430
    },
    {
     "ids": [
-     "C2"
+     "A2"
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The private helper sits above the public tests and has a multi-line docstring, while the team's style asks for private functions at the bottom and one-line docstrings on them. This is style only.",
+    "reason": "The private helper sits above the public tests and has a multi-line docstring, while the repository's style puts private functions at the bottom and the team keeps their docstrings to one line. This is style only.",
     "file": "tests/scenarios/test_live_source_volume.py",
     "line": 15
    }
   ],
   "spec": [
    {
-    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now; the trigger in `App.vue` routes here instead of `/settings`.",
+    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now, with the trigger in `App.vue` routing there instead of `/settings`.",
     "status": "not-applicable",
-    "evidence": "backlog#123 appears only as an example in the PR template's comment; this server bugfix does not cover that frontend item."
+    "evidence": "backlog#123 appears only as the example link in the PR template's comment. This PR fixes support issue 7549 and does not cover the onboarding wizard."
    },
    {
     "requirement": "The page renders the current step inline with back, next, skip and progress, without `KeepAlive`, and `?step=` deep-links a step.",
     "status": "not-applicable",
-    "evidence": "backlog#123 appears only as an example in the PR template's comment; this server bugfix does not cover that frontend item."
+    "evidence": "Frontend work from the template's example link, not part of this PR."
    },
    {
-    "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, which hands over to `SetupFlowDialog`; at most one dialog is open on top of the page.",
+    "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, with at most one dialog open on top of the page.",
     "status": "not-applicable",
-    "evidence": "backlog#123 appears only as an example in the PR template's comment; this server bugfix does not cover that frontend item."
+    "evidence": "Frontend work from the template's example link, not part of this PR."
    },
    {
     "requirement": "shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
     "status": "not-applicable",
-    "evidence": "backlog#123 appears only as an example in the PR template's comment; this server bugfix does not cover that frontend item."
+    "evidence": "Frontend work from the template's example link, not part of this PR."
    }
   ],
   "human_points": [],
@@ -68,7 +68,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This looks good. The scenario tests cover volume changes from Music Assistant and the speaker itself, including when a speaker is slow to respond.\n\nA maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good. The lab results confirm that Spotify stays in step when you adjust one speaker and gets just the final volume when you adjust the whole group.\n\nA maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -82,9 +82,9 @@
     "draft": null
    }
   },
-  "summary": "Only minor points remain, so no changes are requested. The author reports a green lab run on this commit and a check against real Spotify with two squeezelite players, but says real speakers with slow volume confirmation and the Spotify app's own slider were not covered."
+  "summary": "No requested changes; three minor points remain. The author reports a green lab run and a check against real Spotify, but notes that real speakers with slow volume confirmation and the Spotify app's own slider were not covered."
  },
- "request_id": "server-9433-refresh-c911671b97a7-2612261634",
- "seconds": 39.647320191999995,
- "credits": 36.66492
+ "request_id": "server-9433-issue-8097907641",
+ "seconds": 37.15880341500001,
+ "credits": 36.37116
 }
