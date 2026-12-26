@@ -89,7 +89,7 @@
  {
   "request_id": "frontend-3798-push-70ef92a5f3de",
   "attempt": 1,
-  "time": "2026-12-26T17:21:56Z",
+  "time": "2026-12-26T17:21:57Z",
   "talk_at": "2026-12-26T17:18:49Z",
   "action": "push",
   "requested_by": "",
@@ -109,7 +109,7 @@
   "verdict": "ready-to-merge",
   "posted": [],
   "said": {},
-  "outcome": "posting",
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "hardware": {
