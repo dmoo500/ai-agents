@@ -922,21 +922,38 @@
  },
  "frontend#3797": {
   "fingerprint": [
-   "2026-12-26T17:31:22Z",
+   "2026-12-26T17:40:16Z",
    "0d2177bb4078ce0377f0e9c937053cd6e2ac60e6",
-   "28fe859d293efec2cb2deae361e09d7f12e29914",
+   "110ac987da42eea98c2efb147149f5ae59e322c4",
    false,
    null,
    null,
    null,
    null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T17:32:51.545995+00:00",
-  "item": null,
+  "read_at": "2026-12-26T17:41:32.148998+00:00",
+  "item": {
+   "pr": "frontend#3797",
+   "url": "https://github.com/music-assistant/frontend/pull/3797",
+   "untrusted_title": "Move the connection logic of the login page into composables",
+   "author": "marcelveldt",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T17:37:26+00:00",
+   "verdict": "ready-to-merge",
+   "size": "XL",
+   "flags": [],
+   "head_sha": "0d2177bb4078ce0377f0e9c937053cd6e2ac60e6"
+  },
   "support": false
  },
  "frontend#3799": {
@@ -1930,8 +1947,8 @@
  },
  "mobile-app#1657": {
   "fingerprint": [
-   "2026-12-26T17:29:48Z",
-   "56177a0a95486b04dd6cbaaca0005a554d9a570a",
+   "2026-12-26T17:37:27Z",
+   "d8cc5b23df016c8e0bbca96a9c16fdc740c77144",
    null,
    false,
    null,
@@ -1943,7 +1960,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:32:51.545995+00:00",
+  "read_at": "2026-12-26T17:41:32.148998+00:00",
   "item": null,
   "support": false
  },
@@ -2041,9 +2058,9 @@
  },
  "models#546": {
   "fingerprint": [
-   "2026-12-26T17:34:14Z",
+   "2026-12-26T17:39:58Z",
    "09c455d6fd2c3c114b89f317ff00b4869bd196ca",
-   null,
+   "c1ecd72ab0cc8d6d40d9d4ac5bb828434420489e",
    false,
    null,
    null,
@@ -2054,8 +2071,23 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:35:17.615430+00:00",
-  "item": null,
+  "read_at": "2026-12-26T17:41:32.148998+00:00",
+  "item": {
+   "pr": "models#546",
+   "url": "https://github.com/music-assistant/models/pull/546",
+   "untrusted_title": "Add the sign-in policy model",
+   "author": "marcelveldt",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T17:39:30+00:00",
+   "verdict": "ready-to-merge",
+   "size": "S",
+   "flags": [],
+   "head_sha": "09c455d6fd2c3c114b89f317ff00b4869bd196ca"
+  },
   "support": false
  },
  "server#7316": {
@@ -3063,40 +3095,6 @@
   },
   "support": true
  },
- "server#9425": {
-  "fingerprint": [
-   "2026-12-26T16:54:33Z",
-   "e01495b1a061397dba82b058a770cf79f35415ee",
-   "e1becb8e890d218dcecc091ddc61aa8b7eb37006",
-   false,
-   "e01495b1a061397dba82b058a770cf79f35415ee",
-   null,
-   null,
-   null,
-   [],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T16:58:33.215941+00:00",
-  "item": {
-   "pr": "server#9425",
-   "url": "https://github.com/music-assistant/server/pull/9425",
-   "untrusted_title": "Ask before a sign-in returns to another address on the local network",
-   "author": "marcelveldt",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "admins"
-   ],
-   "since": "2026-12-26T16:54:33+00:00",
-   "verdict": "ready-to-merge",
-   "size": "L",
-   "flags": [],
-   "head_sha": "e01495b1a061397dba82b058a770cf79f35415ee"
-  },
-  "support": false
- },
  "server#9441": {
   "fingerprint": [
    "2026-12-26T07:19:26Z",
@@ -3299,42 +3297,6 @@
    "head_sha": "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d"
   },
   "support": true
- },
- "server#9457": {
-  "fingerprint": [
-   "2026-12-26T17:22:07Z",
-   "a49571160eb654d9935f8bcc2503d6497ac61d36",
-   "929c9b0e3845a8d9b3a26d05fccaa4348a0f10e3",
-   false,
-   "a49571160eb654d9935f8bcc2503d6497ac61d36",
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T17:22:31.291326+00:00",
-  "item": {
-   "pr": "server#9457",
-   "url": "https://github.com/music-assistant/server/pull/9457",
-   "untrusted_title": "Explain how the AirPlay Receiver works in a README",
-   "author": "marcelveldt",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T17:17:19+00:00",
-   "verdict": "ready-to-merge",
-   "size": "M",
-   "flags": [],
-   "head_sha": "a49571160eb654d9935f8bcc2503d6497ac61d36"
-  },
-  "support": false
  },
  "server#9458": {
   "fingerprint": [
