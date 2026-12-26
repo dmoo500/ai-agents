@@ -47,5 +47,42 @@
    "music_assistant/controllers/webserver/README.md is outside providers"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9450-issue-8096357739",
+  "attempt": 1,
+  "time": "2026-12-26T15:22:30Z",
+  "talk_at": "2026-12-26T15:18:48Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "ebaaa7c407f87ee6d1d0a4ed4ae54569f98319da",
+  "comments": [
+   "issue-8096357739"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "8cba2417a4aa3b75b49e164ff3494a603d29b22d",
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/providers/oidc/README.md:89: start_sign_in_test calls _get_redirect_uri without redirect_target=\"app\", so a test started in the remote app returns to the External URL, else the base URL. The Setup section says it returns where a sign-in from the same browser does, which the"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
  }
 ]
