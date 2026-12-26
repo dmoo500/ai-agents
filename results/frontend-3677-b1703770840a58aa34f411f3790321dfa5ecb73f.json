@@ -1,0 +1,46 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "b1703770840a58aa34f411f3790321dfa5ecb73f",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "src/helpers/wordLyrics.ts",
+   "line": 60,
+   "explanation": "Both timing checks accept a line with any timed word, but the builder only checks the first word for a start time. If the first word is untimed and a later word is timed, the entire line disappears, potentially replacing usable plain lyrics with an empty sheet."
+  },
+  {
+   "severity": "critical",
+   "file": "src/helpers/wordLyrics.ts",
+   "line": 61,
+   "explanation": "A word-only document with text but no timestamps loses every line here. The fullscreen player reports lyrics as available, but the viewer displays no lyrics instead of falling back to readable static text."
+  },
+  {
+   "severity": "problem",
+   "file": "src/helpers/wordLyrics.ts",
+   "line": 140,
+   "explanation": "When a word has no end and the immediately following word is untimed, its highlight extends to the line end even if a later word has a start time. Since findActiveWord returns the first matching word, subsequent timed words never light up during that interval."
+  },
+  {
+   "severity": "problem",
+   "file": "src/helpers/wordLyrics.ts",
+   "line": 70,
+   "explanation": "In a document mixing timed and untimed words, a line whose words all lack timestamps still gets word spans. Every word on that active line is consequently dimmed to 45% opacity with no possible highlight, rather than retaining the normal line-level fallback."
+  },
+  {
+   "severity": "problem",
+   "file": "src/components/LyricsViewer.vue",
+   "line": 540,
+   "explanation": "The internal clock synchronizes immediately during setup, before this non-immediate watcher is registered. Opening lyrics midway through a paused track leaves the sheet positioned offscreen because no animation frame changes the position; synchronize after the display rows mount as well as when the position changes."
+  },
+  {
+   "severity": "minor",
+   "file": "src/composables/lyrics/useWordLyricsClock.ts",
+   "line": 27,
+   "explanation": "The usePlayerClock alias is unused by production callers, which pass wordMode directly to useLyricsElapsedTime. Returning the same computed value under two names adds an unnecessary API and a misleading comment."
+  }
+ ],
+ "request_id": "frontend-3677-push-b1703770840a",
+ "seconds": 30.695653132000018,
+ "credits": 58.6746
+}
