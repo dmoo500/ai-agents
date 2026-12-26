@@ -1,0 +1,54 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "5950876794c3020d7c0e126d061f42746acbcd24",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/playlist_metadata/ai.py",
+   "line": 1022,
+   "explanation": "The earlier point is only partly fixed: with descriptions and the prompt engine both on, one playlist whose name or seeds the engine rejects fails twice in a row, first in `_concept` and then in `_make_description`. The second error carries a 60 second back off, so `_failed_once` is false and descriptions and covers that need a concept pause for 15 minutes for all playlists, with the failure counted as an outage (up to 7 retries instead of 3).",
+   "fix": "Let the shared call tell a rejected prompt or empty reply apart from a connection failure or rate limit, and only pause the engine for the latter two. Add a test where both the concept and the description of one playlist raise `InvalidDataError` and the next playlist is still served."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/smart_playlist/__init__.py",
+   "line": 1600,
+   "explanation": "A description can now wait a minute or more for its turn before the query starts, and `unload` doesn't cancel that task. If the provider is reloaded meanwhile, the old instance later writes its old rules over the shared rules file, so an edit made after the reload can be lost at the next restart.",
+   "fix": "Cancel the `smart_playlist_ai_desc_*` tasks in `unload`."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "This is the only direct call to a plugin's `ai_query` left in the server, so every text feature goes through the shared limits and error handling.",
+   "file": "music_assistant/controllers/ai/controller.py",
+   "line": 155
+  },
+  {
+   "fact": "AI search, the only caller from before this PR, passes no engine and no background flag, so it still asks the default engine and is still refused at once when the engine is busy.",
+   "file": "music_assistant/controllers/ai/search.py",
+   "line": 192
+  },
+  {
+   "fact": "Any engine exception that isn't a cancellation of the caller is turned into a MusicAssistantError, so the callers that now catch only MusicAssistantError still handle plugin and Home Assistant client errors.",
+   "file": "music_assistant/controllers/ai/controller.py",
+   "line": 175
+  },
+  {
+   "fact": "A first error without a requested wait starts no back off, so the second attempt of Trivia and the retry of the troubleshooter still reach the engine.",
+   "file": "music_assistant/controllers/ai/helpers.py",
+   "line": 115
+  },
+  {
+   "fact": "A clip refused as busy is marked unplayable without counting as a render failure, so AI Radio neither renders it again nor pauses its breaks for it.",
+   "file": "music_assistant/providers/ai_radio/rendering.py",
+   "line": 469
+  }
+ ],
+ "unread": [],
+ "summary": "One problem and one minor point. A single rejected playlist can still pause AI descriptions and concept-based covers for all playlists, and a waiting smart playlist description can outlive a provider reload.",
+ "request_id": "server-9449-issue-8094946949",
+ "seconds": 137.198451995,
+ "credits": 126.74982
+}
