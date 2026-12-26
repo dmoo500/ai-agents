@@ -1,0 +1,39 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "8cba2417a4aa3b75b49e164ff3494a603d29b22d",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/oidc/README.md",
+   "line": 106,
+   "explanation": "This still says every Google sign-in returns to the External URL, which contradicts the new text above it. `get_auth_callback_base` returns the remote app address before it checks `https_only`, so a Google client registered with only the External URL gets its remote app sign-ins refused.",
+   "fix": "Say that every sign-in except one started by the remote app returns to the External URL, and that the remote app address must be registered too."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/oidc/README.md",
+   "line": 188,
+   "explanation": "The troubleshooting entry for an administrator's email address still says to link in the profile only on a secure address (https or localhost). The updated text at line 59 says the profile also links through the remote app.",
+   "fix": "Add the remote app as a place to link the sign-in, for a method that can return there."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "Only two README files change, so no runtime behavior changes. The documented callback matches the code: a sign-in over Remote Access with redirect_target \"app\" returns to the remote app address, for every provider.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 363
+  },
+  {
+   "fact": "The setup flow adds the remote app address to the redirect URIs only for a public issuer, as the OpenID Connect README says.",
+   "file": "music_assistant/providers/oidc/setup_flow.py",
+   "line": 488
+  }
+ ],
+ "unread": [],
+ "summary": "The new remote app descriptions match the server code, but the OpenID Connect README keeps one contradicting statement about Google and one outdated linking instruction. The profile's linking through the remote app depends on the companion frontend PR, which could not be checked here.",
+ "request_id": "server-9450-issue-8096106326",
+ "seconds": 44.107122774000004,
+ "credits": 54.97456
+}
