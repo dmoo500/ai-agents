@@ -1,0 +1,28 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "3c94beeaaf2b46ba734f21425ff4e6f99d620455",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/playlist_metadata/ai.py",
+   "line": 955,
+   "explanation": "The shared controller wraps even a first ordinary engine failure or an expired deadline in ResourceTemporarilyUnavailable with backoff_time=0. Passing that to _failed now pauses all descriptions and covers requiring a concept for 15 minutes, despite the controller allowing an immediate retry; distinguish zero-backoff text failures from actual outages."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/playlist_metadata/ai.py",
+   "line": 1250,
+   "explanation": "Keep the private _write_description docstring to one line rather than adding a parameter list."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/playlist_metadata/ai.py",
+   "line": 1319,
+   "explanation": "Keep the private _concept docstring to one line rather than adding a parameter list."
+  }
+ ],
+ "request_id": "server-9449-issue-8094675119",
+ "seconds": 19.186090073000003,
+ "credits": 45.63432
+}
