@@ -13,20 +13,6 @@
    "started_at": "2026-12-26T15:31:03.681146+00:00",
    "moved": 0,
    "tries": 0
-  },
-  "frontend-3795-push-83b7c6fa82a6": {
-   "repo": "frontend",
-   "pr": 3795,
-   "action": "push",
-   "head_sha": "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
-   "requested_by": "",
-   "comments": [],
-   "status": "started",
-   "attempt": 1,
-   "queued_at": "2026-12-26T15:31:03.681146+00:00",
-   "started_at": "2026-12-26T15:31:03.681146+00:00",
-   "moved": 0,
-   "tries": 0
   }
  },
  "starts": [
@@ -72,26 +58,6 @@
   }
  ],
  "ended": [
-  {
-   "request": {
-    "repo": "frontend",
-    "pr": 3776,
-    "action": "push",
-    "head_sha": "13278f3d764b90195dd8ab6c70261d7396492b32",
-    "requested_by": "",
-    "comments": [],
-    "status": "started",
-    "attempt": 1,
-    "queued_at": "2026-12-25T12:15:57.797649+00:00",
-    "started_at": "2026-12-25T12:15:57.797649+00:00",
-    "moved": 0,
-    "tries": 0,
-    "judge": "ok"
-   },
-   "time": "2026-12-25T12:22:54.842968+00:00",
-   "outcome": "done",
-   "judge": "ok"
-  },
   {
    "request": {
     "repo": "frontend",
@@ -2071,6 +2037,26 @@
    "time": "2026-12-26T15:16:11.876589+00:00",
    "outcome": "done",
    "judge": "ok"
+  },
+  {
+   "request": {
+    "repo": "frontend",
+    "pr": 3795,
+    "action": "push",
+    "head_sha": "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
+    "requested_by": "",
+    "comments": [],
+    "status": "started",
+    "attempt": 1,
+    "queued_at": "2026-12-26T15:31:03.681146+00:00",
+    "started_at": "2026-12-26T15:31:03.681146+00:00",
+    "moved": 0,
+    "tries": 0,
+    "judge": "ok"
+   },
+   "time": "2026-12-26T15:34:46.506309+00:00",
+   "outcome": "done",
+   "judge": "ok"
   }
  ],
  "cutoffs": {
@@ -2097,39 +2083,6 @@
   "frontend#3654": "2026-12-15T15:45:14+00:00"
  },
  "attempts": [
-  {
-   "request": {
-    "repo": "frontend",
-    "pr": 3776,
-    "action": "push",
-    "head_sha": "13278f3d764b90195dd8ab6c70261d7396492b32",
-    "requested_by": "",
-    "comments": [],
-    "status": "started",
-    "attempt": 1,
-    "queued_at": "2026-12-25T12:15:57.797649+00:00",
-    "started_at": "2026-12-25T12:15:57.797649+00:00",
-    "moved": 0,
-    "tries": 0
-   },
-   "entry": {
-    "attempt": 1,
-    "outcome": "done",
-    "legs": {
-     "claude": "ok",
-     "grok": "ok",
-     "sage": "ok"
-    },
-    "reused": [
-     "claude",
-     "grok",
-     "sage"
-    ],
-    "judge": "ok",
-    "posted": []
-   },
-   "time": "2026-12-25T12:22:54.842968+00:00"
-  },
   {
    "request": {
     "repo": "frontend",
@@ -5031,6 +4984,39 @@
     "posted": []
    },
    "time": "2026-12-26T15:16:11.876589+00:00"
+  },
+  {
+   "request": {
+    "repo": "frontend",
+    "pr": 3795,
+    "action": "push",
+    "head_sha": "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
+    "requested_by": "",
+    "comments": [],
+    "status": "started",
+    "attempt": 1,
+    "queued_at": "2026-12-26T15:31:03.681146+00:00",
+    "started_at": "2026-12-26T15:31:03.681146+00:00",
+    "moved": 0,
+    "tries": 0
+   },
+   "entry": {
+    "attempt": 1,
+    "outcome": "done",
+    "legs": {
+     "claude": "ok",
+     "grok": "ok",
+     "sage": "ok"
+    },
+    "reused": [
+     "claude",
+     "grok",
+     "sage"
+    ],
+    "judge": "ok",
+    "posted": []
+   },
+   "time": "2026-12-26T15:34:46.506309+00:00"
   }
  ],
  "refreshes": {},
