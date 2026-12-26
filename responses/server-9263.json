@@ -1068,7 +1068,7 @@
  {
   "request_id": "server-9263-review-5061953177",
   "attempt": 1,
-  "time": "2026-12-26T17:47:45Z",
+  "time": "2026-12-26T17:47:55Z",
   "action": "reply",
   "requested_by": "Schnurzel700",
   "head_sha": "3f1e452d12298c86577069b884d98c3cf8d9dd8b",
@@ -1078,9 +1078,12 @@
   ],
   "writer": "ok",
   "credits": 11.4854,
-  "outcome": "posting",
-  "summary": "",
+  "outcome": "done",
+  "summary": "Writer: Verified the API schema version bump from 143 to 144. No requested changes remain open.",
   "still_open": [],
-  "posted": []
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9263#discussion_r5061973253",
+   "https://github.com/music-assistant/server/pull/9263#issuecomment-8099387532"
+  ]
  }
 ]
