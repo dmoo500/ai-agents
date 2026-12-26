@@ -1,0 +1,54 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "e4e0a89399d85750a071650a8229b353c2690536",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/webserver/sign_in_policy.py",
+   "line": 49,
+   "explanation": "get_policy returns None for a stored auto-launch provider that is not loaded, while auth/policy/update requires both values. A client that sends back the policy it read to change only the password setting while that provider is down therefore erases the stored choice, although the README says it is kept.",
+   "fix": "Let auth/policy return the stored id (auth/signin_methods already hides an unusable one) and accept an unchanged id in update_policy, or make the update arguments optional so an omitted one is left alone."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/webserver/sign_in_policy.py",
+   "line": 149,
+   "explanation": "The docstring of the private method _can_sign_in_at spans several lines and has a parameter list, while the review guidelines ask for one line on private methods.",
+   "fix": "Reduce it to the one-line summary."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The rename of _get_auth_provider to get_auth_provider is safe: no reference to the old name is left in the Python code, and the lookup itself is unchanged.",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 1148
+  },
+  {
+   "fact": "auth/providers keeps its order and content: the sort moved unchanged into list_auth_providers, and get_login_providers still skips providers whose sign-in is unavailable.",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 1116
+  },
+  {
+   "fact": "Password sign-ins behave as before by default: without a stored policy row passwords stay enabled, and is_password_login_enabled returns True without a query.",
+   "file": "music_assistant/controllers/webserver/sign_in_policy.py",
+   "line": 113
+  },
+  {
+   "fact": "The websocket login and the HTTP login route both go through authenticate_with_credentials, so the check in the built-in provider covers both.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1443
+  },
+  {
+   "fact": "No database migration is needed: the policy is stored as two rows in the existing settings table, and absent rows mean the defaults.",
+   "file": "music_assistant/controllers/webserver/sign_in_policy.py",
+   "line": 41
+  }
+ ],
+ "unread": [],
+ "summary": "Two minor points: a client that sends back the policy it read can erase the stored auto-launch choice, and one private docstring is too long. The models pin is still 1.1.277, so the pin bump named in the description has to land before this is merged.",
+ "request_id": "server-9461-issue-8099636352",
+ "seconds": 105.33154873699999,
+ "credits": 120.46612
+}
