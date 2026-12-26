@@ -179,5 +179,51 @@
    "must touch exactly one provider, touches []"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9425-issue-8095001478",
+  "attempt": 1,
+  "time": "2026-12-26T14:17:11Z",
+  "talk_at": "2026-12-26T14:12:32Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "002fc74029fb454f6c70bd2ddf778c5cd0a24162",
+  "comments": [
+   "issue-8095001478"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "d85d03fd646445f55f20bf19f87f1703db284b39",
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/controllers/webserver/controller.py:176: The sign-in page renders the shared \"login\" text for any untrusted return address. For Home Assistant on its own local address, that text tells the user to cancel a legitimate sign-in, because it is not where they opened Music Assist"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": [
+   {
+    "point": "The confirmation text on the sign-in page can lead users to cancel a legitimate Home Assistant sign-in.",
+    "raised_by": [
+     "Bot-MArley",
+     "Bot-MArley"
+    ],
+    "team": false
+   }
+  ]
  }
 ]
