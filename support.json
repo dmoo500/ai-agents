@@ -1,5 +1,5 @@
 {
- "last_seen": "2026-12-26T16:47:02.950835+00:00",
+ "last_seen": "2026-12-26T16:54:42.632258+00:00",
  "issues": {
   "7160": {
    "body_sha": "69e28fa642210b72fa8f4e2f00d9ad1426015e677b64e32def30eff5844b67de",
@@ -957,12 +957,23 @@
    "muted": false
   },
   "7696": {
-   "body_sha": "9ad1b7d18974f0fcb4f040c6b7df2e3928758acb9d69dba35ccb6912d41f9478",
+   "body_sha": "a023443cd4d7e8db9dad3436715036f29116ae806ca08a85468e582c42e4cdcb",
    "handled_comment": 8097577397,
    "muted": false
   }
  },
- "pending": [],
+ "pending": [
+  {
+   "issue": 7696,
+   "event": "edited",
+   "request_id": "support-7696-edited-a023443cd4d7",
+   "comments": [],
+   "requested_by": null,
+   "reporter": "lbschenkel",
+   "attempt": 0,
+   "newest_at": "2026-12-26T16:54:17Z"
+  }
+ ],
  "started": [],
  "starts": [
   {
