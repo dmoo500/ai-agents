@@ -8389,28 +8389,6 @@
    "moved": 0,
    "tries": 0,
    "author_review": false
-  },
-  "server-8894-review-5060790072": {
-   "repo": "server",
-   "pr": 8894,
-   "action": "reply",
-   "head_sha": "5a68121f347eea6063895c71d64d601c1e15974c",
-   "requested_by": "OzGav",
-   "comments": [
-    {
-     "kind": "review",
-     "id": 5060790072,
-     "thread": 5060644282,
-     "by": "OzGav",
-     "role": "maintainer"
-    }
-   ],
-   "status": "started",
-   "attempt": 1,
-   "queued_at": "2026-12-26T13:38:09.186319+00:00",
-   "started_at": "2026-12-26T13:38:25.291374+00:00",
-   "moved": 0,
-   "tries": 0
   }
  },
  "starts": [
