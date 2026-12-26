@@ -124,5 +124,24 @@
    "must touch exactly one provider, touches []"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9447-review-5060908905",
+  "attempt": 1,
+  "time": "2026-12-26T14:07:52Z",
+  "action": "reply",
+  "requested_by": "marcelveldt",
+  "head_sha": "46c93207c1be4ad6e13f6ea3602c477805b75230",
+  "comments": [
+   "review-5060908905"
+  ],
+  "writer": "ok",
+  "credits": 14.28232,
+  "outcome": "posting",
+  "summary": "",
+  "still_open": [
+   "Not posted: @marcelveldt (review-5060908905): comment 5060874294, \"[PROBLEM] Anyone with permission to manage users can remove their own password here and set a new one without entering the current one. An administrator with no other sign-in method linked can also lo\""
+  ],
+  "posted": []
  }
 ]
