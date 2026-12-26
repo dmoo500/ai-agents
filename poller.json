@@ -2007,16 +2007,6 @@
  ],
  "author_reviews": [
   {
-   "key": "server#8192",
-   "head_sha": "34ba7ba5ece6da8d335743087b6d39b7e27e18a4",
-   "time": "2026-11-26T14:25:02.956630+00:00"
-  },
-  {
-   "key": "server#8193",
-   "head_sha": "873706895e60b5aa8a330c0543f0dd963cfd4b5b",
-   "time": "2026-11-26T14:25:02.956630+00:00"
-  },
-  {
    "key": "server#8855",
    "head_sha": "483b4af95f5dfe37f3f0c8e776c185f65121d4f3",
    "time": "2026-12-09T21:48:04.499508+00:00"
@@ -2103,27 +2093,6 @@
   }
  ],
  "approve_requests": {
-  "server#8186": {
-   "head_sha": "dcff0a61304812b3cb22a8633423a97f72ca2363",
-   "by": "marcelveldt",
-   "kind": "issue",
-   "id": 7194687499,
-   "time": "2026-11-26T14:25:02.956630+00:00"
-  },
-  "server#8175": {
-   "head_sha": "61990cf96d7c2c8ba05eeff5b00f74949e4cd040",
-   "by": "marcelveldt",
-   "kind": "issue",
-   "id": 7194688481,
-   "time": "2026-11-26T14:25:02.956630+00:00"
-  },
-  "server#8187": {
-   "head_sha": "480cf8864e33d00bed301f8aadb4a41d9352a344",
-   "by": "marcelveldt",
-   "kind": "issue",
-   "id": 7194693563,
-   "time": "2026-11-26T14:25:02.956630+00:00"
-  },
   "server#8191": {
    "head_sha": "1a1299e4510930c83bd319cc782bb483ef4666ef",
    "by": "marcelveldt",
