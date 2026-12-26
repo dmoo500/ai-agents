@@ -913,9 +913,9 @@
  },
  "frontend#3794": {
   "fingerprint": [
-   "2026-12-26T15:18:02Z",
+   "2026-12-26T15:21:07Z",
    "26bf3acd2e104111657e3506732ea8871942cf5a",
-   "72b5642eaf55694eab12edf1ec076fcf76089939",
+   "4798fae378b87e8eb4de0f6a291a7abde3040db2",
    false,
    "26bf3acd2e104111657e3506732ea8871942cf5a",
    null,
@@ -928,23 +928,44 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:18:34.442358+00:00",
+  "read_at": "2026-12-26T15:21:56.214959+00:00",
   "item": {
    "pr": "frontend#3794",
    "url": "https://github.com/music-assistant/frontend/pull/3794",
    "untrusted_title": "Sign in with an identity provider in the remote app",
    "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
    "who": [
     "maintainers"
    ],
-   "since": "2026-12-26T15:15:55+00:00",
+   "since": "2026-12-26T15:21:07+00:00",
    "verdict": "ready-to-merge",
    "size": "M",
-   "flags": [],
+   "flags": [
+    "behind"
+   ],
    "head_sha": "26bf3acd2e104111657e3506732ea8871942cf5a"
   },
+  "support": false
+ },
+ "frontend#3795": {
+  "fingerprint": [
+   "2026-12-26T15:21:05Z",
+   "b14bad1c63dc457f5b38f63514316786b6c33639",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T15:21:56.214959+00:00",
+  "item": null,
   "support": false
  },
  "local-audio-addon#69": {
