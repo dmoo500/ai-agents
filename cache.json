@@ -911,48 +911,10 @@
   "item": null,
   "support": false
  },
- "frontend#3794": {
-  "fingerprint": [
-   "2026-12-26T15:21:07Z",
-   "26bf3acd2e104111657e3506732ea8871942cf5a",
-   "4798fae378b87e8eb4de0f6a291a7abde3040db2",
-   false,
-   "26bf3acd2e104111657e3506732ea8871942cf5a",
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T15:21:56.214959+00:00",
-  "item": {
-   "pr": "frontend#3794",
-   "url": "https://github.com/music-assistant/frontend/pull/3794",
-   "untrusted_title": "Sign in with an identity provider in the remote app",
-   "author": "marcelveldt",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T15:21:07+00:00",
-   "verdict": "ready-to-merge",
-   "size": "M",
-   "flags": [
-    "behind"
-   ],
-   "head_sha": "26bf3acd2e104111657e3506732ea8871942cf5a"
-  },
-  "support": false
- },
  "frontend#3795": {
   "fingerprint": [
-   "2026-12-26T15:21:05Z",
-   "b14bad1c63dc457f5b38f63514316786b6c33639",
+   "2026-12-26T15:22:55Z",
+   "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
    null,
    false,
    null,
@@ -964,7 +926,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:21:56.214959+00:00",
+  "read_at": "2026-12-26T15:23:46.077517+00:00",
   "item": null,
   "support": false
  },
@@ -3221,9 +3183,9 @@
  },
  "server#9450": {
   "fingerprint": [
-   "2026-12-26T15:17:31Z",
+   "2026-12-26T15:22:34Z",
    "ebaaa7c407f87ee6d1d0a4ed4ae54569f98319da",
-   "72752142965e91b1d6168240689f487345a278e2",
+   "743e1f1268c32538b122e8383a3fc518bd8bf721",
    false,
    null,
    null,
@@ -3234,7 +3196,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:18:34.442358+00:00",
+  "read_at": "2026-12-26T15:23:46.077517+00:00",
   "item": null,
   "support": false
  },
