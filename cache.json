@@ -39,7 +39,7 @@
   "fingerprint": [
    "2026-12-26T18:01:08Z",
    "9999de9c8d0ef132314d92fa80e20a191e73c22e",
-   "e0b3796269539ad6be54905fa5ededda6c0d4175",
+   "b094436d1c6108e3a039e94a97fac0e9d7b393e7",
    false,
    null,
    null,
@@ -50,7 +50,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T18:01:08.442913+00:00",
+  "read_at": "2026-12-26T18:03:47.639070+00:00",
   "item": {
    "pr": "client#408",
    "url": "https://github.com/music-assistant/client/pull/408",
@@ -61,7 +61,7 @@
    "who": [
     "maintainers"
    ],
-   "since": "2026-12-26T14:48:08+00:00",
+   "since": "2026-12-26T18:03:44+00:00",
    "verdict": "ready-to-merge",
    "size": "L",
    "flags": [],
@@ -990,7 +990,7 @@
  },
  "frontend#3800": {
   "fingerprint": [
-   "2026-12-26T18:03:01Z",
+   "2026-12-26T18:03:27Z",
    "c61947949e9e7a495ca1b524c82720c8152aa9f3",
    null,
    false,
@@ -1003,7 +1003,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T18:03:25.822126+00:00",
+  "read_at": "2026-12-26T18:03:47.639070+00:00",
   "item": null,
   "support": false
  },
