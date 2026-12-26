@@ -1554,5 +1554,38 @@
    "provider airplay_receiver is excluded from auto-approval"
   ],
   "backport_applies": true
+ },
+ {
+  "request_id": "server-9341-push-0b0664fd4b36",
+  "attempt": 1,
+  "time": "2026-12-26T15:39:06Z",
+  "talk_at": "2026-12-26T15:32:13Z",
+  "action": "push",
+  "requested_by": "",
+  "head_sha": "0b0664fd4b367b7be0fcd7e98323af12b981cc10",
+  "comments": [],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "6a4b54ee2fa217d296c7e78ea599c5bf4a5b34a7",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": true,
+   "ok": false
+  },
+  "open_points": []
  }
 ]
