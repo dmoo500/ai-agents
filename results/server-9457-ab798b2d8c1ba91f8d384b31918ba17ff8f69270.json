@@ -1,0 +1,16 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "ab798b2d8c1ba91f8d384b31918ba17ff8f69270",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/airplay_receiver/README.md",
+   "line": 33,
+   "explanation": "The failure description omits the provider-wide failure path: if shairport-sync exits before producing any output, the provider calls `unload_with_error` rather than retrying that receiver. Distinguish initialization failures from the per-receiver restart policy."
+  }
+ ],
+ "request_id": "server-9457-issue-8098577689",
+ "seconds": 16.015934592999997,
+ "credits": 21.09332
+}
