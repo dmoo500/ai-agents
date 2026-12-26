@@ -1,0 +1,39 @@
+[
+ {
+  "request_id": "frontend-3793-issue-8094952827",
+  "attempt": 1,
+  "time": "2026-12-26T14:15:20Z",
+  "talk_at": "2026-12-26T14:09:37Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "c3c592e80e518c2a9c70426bd7f86a8af92a2ba1",
+  "comments": [
+   "issue-8094952827"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": null,
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] src/components/users/CreateUserDialog.vue:345: Submitting the sign-in method choice without an email puts a required error on the email field. Switching back to a password returns before any cleanup, and only editing a field clears its submit error. The resets for the password fields exist",
+   "[problem] src/helpers/sign_in_methods.ts:54: The interface comment says login_methods only holds sign-ins that work right now, so an empty list doesn't show that the user never signed in. A user with an email address and no password, whose identity provider is disabled, gets the wrong label. The cit"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
+ }
+]
