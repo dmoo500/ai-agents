@@ -949,40 +949,6 @@
   "item": null,
   "support": false
  },
- "frontend#3798": {
-  "fingerprint": [
-   "2026-12-26T17:18:01Z",
-   "70ef92a5f3ded4bbd4cd97a793c66929fdc3f12a",
-   "631555be5eab5116e5a6f42f7940f06912f51b19",
-   false,
-   "70ef92a5f3ded4bbd4cd97a793c66929fdc3f12a",
-   null,
-   null,
-   null,
-   [],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T17:19:30.242147+00:00",
-  "item": {
-   "pr": "frontend#3798",
-   "url": "https://github.com/music-assistant/frontend/pull/3798",
-   "untrusted_title": "Show dialogs at their right size in Safari and the macOS app",
-   "author": "marcelveldt",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T17:18:01+00:00",
-   "verdict": "ready-to-merge",
-   "size": "M",
-   "flags": [],
-   "head_sha": "70ef92a5f3ded4bbd4cd97a793c66929fdc3f12a"
-  },
-  "support": true
- },
  "local-audio-addon#69": {
   "fingerprint": [
    "2026-12-19T01:35:02Z",
@@ -2029,18 +1995,20 @@
   "fingerprint": [
    "2026-12-26T17:15:37Z",
    "65638e273dbb5e18fd56ff94351cbddfdc043a48",
-   "b62a255a15a6551c6c0f03206a6b94ed31753ecc",
+   "5299cdeec939c64412f4f877753d4732a813fe1e",
    false,
    null,
    null,
    null,
    null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T17:16:21.646401+00:00",
+  "read_at": "2026-12-26T17:21:21.160013+00:00",
   "item": {
    "pr": "server#6805",
    "url": "https://github.com/music-assistant/server/pull/6805",
@@ -3269,7 +3237,7 @@
  },
  "server#9456": {
   "fingerprint": [
-   "2026-12-26T17:04:20Z",
+   "2026-12-26T17:21:20Z",
    "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d",
    "5ee34bff5f27329948356d079ce6cf49f208c0ae",
    false,
@@ -3282,8 +3250,23 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:08:35.226365+00:00",
-  "item": null,
+  "read_at": "2026-12-26T17:21:21.160013+00:00",
+  "item": {
+   "pr": "server#9456",
+   "url": "https://github.com/music-assistant/server/pull/9456",
+   "untrusted_title": "Keep an Endless Mix from one track going when its similar tracks were played recently",
+   "author": "marcelveldt",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T17:04:22+00:00",
+   "verdict": "ready-to-merge",
+   "size": "M",
+   "flags": [],
+   "head_sha": "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d"
+  },
   "support": true
  },
  "server#9457": {
