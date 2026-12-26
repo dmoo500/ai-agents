@@ -1,0 +1,32 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "d03b0c225140e4a7da0a4442edb2114fc42d17ea",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/wled_audio_sync/bridge.py",
+   "line": 153,
+   "explanation": "The age check uses the clock with the light timing offset added, and that setting goes up to 3000 ms. On a live source sent with little lead, such as radio, an offset more than 2 seconds above that lead makes each new frame count as stale as soon as it is taken, so the lights stay dark while music plays.",
+   "fix": "Compare the frame's time with the clock without `_latency_us`, and keep the offset only for `_drain_pending`."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The change stays inside the WLED provider: only WledProvider creates WledBridge, and the shared SendspinLightBridge base class is unchanged, so other light providers are not affected.",
+   "file": "music_assistant/providers/wled_audio_sync/provider.py",
+   "line": 86
+  },
+  {
+   "fact": "Skipping packets while no frame has been taken is safe because every drained frame sets _last_frame_us, so sending resumes with the next due frame.",
+   "file": "music_assistant/providers/wled_audio_sync/bridge.py",
+   "line": 200
+  }
+ ],
+ "unread": [],
+ "summary": "The timeout and the stop in sending work at the default settings, and the queued-frame test now uses an open mock connection. One minor point: a very high light timing setting can keep the lights dark on live sources.",
+ "request_id": "server-9405-issue-8094900764",
+ "seconds": 53.70274427,
+ "credits": 46.98472
+}
