@@ -1,20 +1,5 @@
 {
- "pushes": {
-  "frontend-3792-push-0f21dbf0fd8d": {
-   "repo": "frontend",
-   "pr": 3792,
-   "action": "push",
-   "head_sha": "0f21dbf0fd8db4593868c55905382433f31adb64",
-   "requested_by": "",
-   "comments": [],
-   "status": "pending",
-   "attempt": 0,
-   "queued_at": "2026-12-26T13:54:16.329707+00:00",
-   "started_at": null,
-   "moved": 0,
-   "tries": 0
-  }
- },
+ "pushes": {},
  "starts": [
   {
    "key": "frontend#3766",
