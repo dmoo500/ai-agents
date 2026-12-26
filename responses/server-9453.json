@@ -103,7 +103,7 @@
  {
   "request_id": "server-9453-issue-8099635989",
   "attempt": 1,
-  "time": "2026-12-26T18:03:03Z",
+  "time": "2026-12-26T18:03:07Z",
   "action": "reply",
   "requested_by": "marcelveldt",
   "head_sha": "4817cbc969d541d9c7ba9f8164fc0dc62e352513",
@@ -112,8 +112,8 @@
   ],
   "writer": "ok",
   "credits": 9.14832,
-  "outcome": "posting",
-  "summary": "",
+  "outcome": "done",
+  "summary": "Writer: Maintainer reported the streams lab gate passed on 4817cbc9. No reply needed.",
   "still_open": [],
   "posted": []
  }
