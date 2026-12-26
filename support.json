@@ -968,19 +968,7 @@
   }
  },
  "pending": [],
- "started": [
-  {
-   "issue": 7697,
-   "event": "new",
-   "request_id": "support-7697-new-634cf70512c9",
-   "comments": [],
-   "requested_by": null,
-   "reporter": "chriguschneider",
-   "attempt": 1,
-   "newest_at": "2026-12-26T17:20:51Z",
-   "at": "2026-12-26T17:26:37.338870+00:00"
-  }
- ],
+ "started": [],
  "starts": [
   {
    "time": "2026-12-26T17:07:51.053574+00:00",
