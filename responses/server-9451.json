@@ -44,5 +44,22 @@
    "provider airplay_receiver is excluded from auto-approval"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9451-issue-8098009535",
+  "attempt": 1,
+  "time": "2026-12-26T16:41:49Z",
+  "action": "reply",
+  "requested_by": "marcelveldt",
+  "head_sha": "8272fc5524caa12ccae2e8b14f3582219669b986",
+  "comments": [
+   "issue-8098009535"
+  ],
+  "writer": "ok",
+  "credits": 8.62724,
+  "outcome": "posting",
+  "summary": "",
+  "still_open": [],
+  "posted": []
  }
 ]
