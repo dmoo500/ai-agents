@@ -270,7 +270,7 @@
  {
   "request_id": "server-9447-refresh-46c93207c1be-2612261718",
   "attempt": 1,
-  "time": "2026-12-26T17:27:09Z",
+  "time": "2026-12-26T17:27:11Z",
   "talk_at": "2026-12-26T17:23:49Z",
   "action": "refresh",
   "requested_by": "",
@@ -290,7 +290,7 @@
   "verdict": "ready-to-merge",
   "posted": [],
   "said": {},
-  "outcome": "posting",
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -303,6 +303,23 @@
    "claude",
    "grok",
    "sage"
-  ]
+  ],
+  "blocked": [
+   "music_assistant/constants.py is outside providers",
+   "music_assistant/controllers/webserver/README.md is outside providers",
+   "music_assistant/controllers/webserver/auth.py is outside providers",
+   "music_assistant/controllers/webserver/controller.py is outside providers",
+   "music_assistant/controllers/webserver/helpers/auth_providers.py is outside providers",
+   "music_assistant/controllers/webserver/identities.py is outside providers",
+   "music_assistant/strings.json is outside providers",
+   "music_assistant/translations/en.json is outside providers",
+   "tests/controllers/webserver/test_auth_identities.py is outside providers",
+   "tests/controllers/webserver/test_auth_provider.py is outside providers",
+   "tests/controllers/webserver/test_provider_pages.py is outside providers",
+   "tests/controllers/webserver/test_roles.py is outside providers",
+   "tests/test_webserver_auth.py is outside providers",
+   "must touch exactly one provider, touches []"
+  ],
+  "backport_applies": false
  }
 ]
