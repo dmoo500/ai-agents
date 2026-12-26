@@ -6,50 +6,52 @@
   "decisions": [
    {
     "ids": [
-     "A1"
+     "C1"
     ],
-    "decision": "confirmed",
-    "severity": "minor",
-    "reason": "The rate is pinned only between `pbeg` and `pend`, and nothing in the repository shows whether a client that stays connected can send `pend` during a long pause. The risk is plausible but unproven, so it stays a point to watch in the real-device test, not a requested change.",
+    "decision": "rejected",
+    "severity": null,
+    "reason": "Nothing in the code shows that a client ends its play stream while it stays connected, and the finding says it can't settle this. The author's Apple TV test points the other way: sound came back after pauses of 20 to 90 seconds, 8 of 8, and the PTP daemon stayed up as long as the Apple TV was connected. An iPhone and longer pauses were not tested, but that alone doesn't show a fault.",
     "file": "music_assistant/providers/airplay_receiver/metadata.py",
     "line": 309
    }
   ],
   "spec": [
    {
-    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now, with the trigger in `App.vue` routing there.",
+    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now; the trigger in `App.vue` routes there instead of `/settings`.",
     "status": "not-applicable",
-    "evidence": "backlog#123 appears only as the example link in the PR template's comment; this PR changes only the AirPlay receiver and its tests."
+    "evidence": "backlog#123 appears only in the PR template's example comment in the description. The PR changes the AirPlay receiver in the server and states no related issue, as a follow-up to #9371."
    },
    {
-    "requirement": "The page renders the current step inline with back, next, skip and progress, without `KeepAlive`, and `?step=` deep-links a step.",
+    "requirement": "The page renders the current step inline with back, next, skip and progress, without `KeepAlive`; `?step=` deep-links a step.",
     "status": "not-applicable",
-    "evidence": "Frontend work from the template's example link; the PR names no related issue other than being a follow-up to #9371."
+    "evidence": "Frontend item, linked only through the PR template's example comment; not part of this PR."
    },
    {
-    "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, with at most one dialog open on top of the page.",
+    "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, which hands over to `SetupFlowDialog`; at most one dialog is open on top of the page.",
     "status": "not-applicable",
-    "evidence": "Frontend work from the template's example link, unrelated to this PR."
+    "evidence": "Frontend item, linked only through the PR template's example comment; not part of this PR."
    },
    {
     "requirement": "shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
     "status": "not-applicable",
-    "evidence": "Frontend work from the template's example link; this PR changes no UI code."
+    "evidence": "Frontend item, linked only through the PR template's example comment; not part of this PR."
    }
   ],
   "human_points": [],
   "hardware": {
    "needed": true,
-   "evidence": []
+   "evidence": [
+    "issue-8098009535"
+   ]
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This looks good. Waiting for the AirPlay 2 session to end rather than just for playback to stop is the right approach here.\n\nNo changes requested. A maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good. Your Apple TV tests confirm that sound returns on both speakers after a long pause and that the clock correction waits until the last AirPlay 2 connection closes.\n\nNo changes requested. A maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
    "author_says_untested": false,
-   "device": "iPhone or Apple TV sending over AirPlay 2",
+   "device": "Apple TV or iPhone",
    "bugfix": true,
    "breaking": false,
    "held": false,
@@ -58,9 +60,9 @@
     "draft": null
    }
   },
-  "summary": "No requested changes: the clock correction now waits for the end of an AirPlay 2 session instead of only the end of streaming. A test with a real AirPlay 2 client, including a long pause, is not confirmed yet."
+  "summary": "No changes needed: the rate correction now waits for the end of the AirPlay 2 session, and the author confirmed the fix on an Apple TV 4K with two speakers. The linked backlog item comes from the PR template's example text and doesn't apply."
  },
- "request_id": "server-9451-issue-8097075018",
- "seconds": 46.157835567999996,
- "credits": 41.27376
+ "request_id": "server-9451-issue-8098010225",
+ "seconds": 29.53434789299996,
+ "credits": 31.22566
 }
