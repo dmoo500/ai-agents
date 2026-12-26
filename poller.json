@@ -8343,52 +8343,6 @@
   "local-audio-addon": "2026-12-26T14:51:10.998308+00:00"
  },
  "requests": {
-  "frontend-3793-issue-8095620256": {
-   "repo": "frontend",
-   "pr": 3793,
-   "action": "review",
-   "head_sha": "4971b72cf90a2d7de1016d257374ffa812a6125f",
-   "requested_by": "marcelveldt",
-   "comments": [
-    {
-     "kind": "issue",
-     "id": 8095620256,
-     "thread": null,
-     "by": "marcelveldt",
-     "role": "maintainer"
-    }
-   ],
-   "status": "started",
-   "attempt": 1,
-   "queued_at": "2026-12-26T14:43:42.526939+00:00",
-   "started_at": "2026-12-26T14:43:59.022615+00:00",
-   "moved": 0,
-   "tries": 0,
-   "author_review": false
-  },
-  "client-408-issue-8095575975": {
-   "repo": "client",
-   "pr": 408,
-   "action": "review",
-   "head_sha": "9999de9c8d0ef132314d92fa80e20a191e73c22e",
-   "requested_by": "marcelveldt",
-   "comments": [
-    {
-     "kind": "issue",
-     "id": 8095575975,
-     "thread": null,
-     "by": "marcelveldt",
-     "role": "maintainer"
-    }
-   ],
-   "status": "started",
-   "attempt": 1,
-   "queued_at": "2026-12-26T14:43:42.526939+00:00",
-   "started_at": "2026-12-26T14:44:02.565406+00:00",
-   "moved": 0,
-   "tries": 0,
-   "author_review": false
-  },
   "server-9425-issue-8095799677": {
    "repo": "server",
    "pr": 9425,
@@ -8404,10 +8358,10 @@
      "role": "maintainer"
     }
    ],
-   "status": "pending",
-   "attempt": 0,
+   "status": "started",
+   "attempt": 1,
    "queued_at": "2026-12-26T14:51:10.998308+00:00",
-   "started_at": null,
+   "started_at": "2026-12-26T14:51:24.428654+00:00",
    "moved": 0,
    "tries": 0,
    "author_review": false
@@ -8663,6 +8617,12 @@
   {
    "key": "client#408",
    "time": "2026-12-26T14:43:42.526939+00:00",
+   "retry": false,
+   "by": "marcelveldt"
+  },
+  {
+   "key": "server#9425",
+   "time": "2026-12-26T14:51:10.998308+00:00",
    "retry": false,
    "by": "marcelveldt"
   }
