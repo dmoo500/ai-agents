@@ -963,25 +963,7 @@
   }
  },
  "pending": [],
- "started": [
-  {
-   "issue": 7696,
-   "event": "reply",
-   "request_id": "support-7696-reply-8097577397",
-   "comments": [
-    {
-     "id": 8097577397,
-     "by": "lbschenkel",
-     "role": "reporter"
-    }
-   ],
-   "requested_by": "lbschenkel",
-   "reporter": "lbschenkel",
-   "attempt": 1,
-   "newest_at": "2026-12-26T16:17:45Z",
-   "at": "2026-12-26T16:20:57.370065+00:00"
-  }
- ],
+ "started": [],
  "starts": [
   {
    "time": "2026-12-26T15:47:38.104815+00:00",
