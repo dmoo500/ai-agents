@@ -1,0 +1,116 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "5a6d9b655e5536498ee14a4079900d7be3dd90eb",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "A1"
+    ],
+    "decision": "downgraded",
+    "severity": "problem",
+    "reason": "Both queue routes call `_resolve_queue_request`, which answers 404 when the output protocol is detached, so segments and playlists are refused during a reload although the audio is kept. It is not critical: the plain stream of the reported Home Assistant case is resolved once and stays open, a player holds some audio ahead, and the player queues README states this limit. The PR description and scenario AWAY-37 still promise that HLS playback can go on.",
+    "file": "music_assistant/controllers/streams/controller.py",
+    "line": 4221
+   },
+   {
+    "ids": [
+     "A2"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The private helper stands above the public tests and has a multi-line docstring with parameters, which the review guidelines list as a minor style point.",
+    "file": "tests/controllers/player_queues/test_detached_player_audio.py",
+    "line": 35
+   },
+   {
+    "ids": [
+     "C1"
+    ],
+    "decision": "confirmed",
+    "severity": "problem",
+    "reason": "`audio_processing.clear` runs before the decision to keep the stream. A flow stream only calls `start_session` when it starts, and later updates return early when the session is missing, so an open flow stream shows no processing details for its current and later tracks. The cited discussion is not in the recorded standards, so this rests on the code alone.",
+    "file": "music_assistant/controllers/player_queues/controller.py",
+    "line": 2033
+   }
+  ],
+  "spec": [
+   {
+    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now; the trigger in `App.vue` routes here instead of `/settings`.",
+    "status": "not-applicable",
+    "evidence": "The item is only the example link in a comment of the PR template; this server bugfix does not cover it."
+   },
+   {
+    "requirement": "The page renders the current step inline with back, next, skip and progress, without `KeepAlive`; `?step=` deep-links a step.",
+    "status": "not-applicable",
+    "evidence": "Frontend work from the template's example link; not part of this PR."
+   },
+   {
+    "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, which hands over to `SetupFlowDialog`; at most one dialog is open on top of the page.",
+    "status": "not-applicable",
+    "evidence": "Frontend work from the template's example link; not part of this PR."
+   },
+   {
+    "requirement": "shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
+    "status": "not-applicable",
+    "evidence": "Frontend work from the template's example link; not part of this PR."
+   }
+  ],
+  "human_points": [
+   {
+    "point": "Also count HLS streams that the speaker still uses between requests when deciding whether to keep the audio.",
+    "raised_by": [
+     "review-5060705501"
+    ],
+    "settled_by": [],
+    "status": "addressed"
+   },
+   {
+    "point": "Update the players README with the exception for a provider that unloads while the speaker still fetches its stream.",
+    "raised_by": [
+     "review-5060705506"
+    ],
+    "settled_by": [],
+    "status": "addressed"
+   }
+  ],
+  "hardware": {
+   "needed": true,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! The fix covers the reported Home Assistant case where the speaker keeps one stream request open. Two issues remain when the queue keeps its audio during a provider reload.\n\nBoth earlier requests are addressed: HLS streams now count as still in use between requests, and the players README explains when the queue keeps its audio.\n\n**Requested changes**\n\n1. [PROBLEM] Audio processing details disappear from an ongoing flow stream and don't return when the provider reconnects (see the comment on `player_queues/controller.py`).\n2. [PROBLEM] HLS playback can still stop if the speaker runs out of buffered audio during a provider reload (see the comment on `streams/controller.py`).\n\nReply here if you'd like the technical details on any of these.",
+  "inline": [
+   {
+    "file": "music_assistant/controllers/player_queues/controller.py",
+    "line": 2046,
+    "body": "[PROBLEM] By the time we decide to keep the stream here, line 2033 has already cleared its audio processing details. An open flow stream never starts tracking them again, so they're missing for the current track and later tracks even after the provider reconnects. Decide whether to keep the stream first and only clear the details if we're releasing it.",
+    "suggestion": null
+   },
+   {
+    "file": "music_assistant/controllers/streams/controller.py",
+    "line": 900,
+    "body": "[PROBLEM] This keeps the HLS audio, but line 4221 still returns a 404 for playlist and segment requests while the playback protocol is disconnected. If the reload takes longer than the audio the speaker has buffered, playback can stop. Either keep serving the existing HLS stream and test a segment request during the reload, or update the PR description and scenario AWAY-37 to explain this limit, as the player queues README already does.",
+    "suggestion": null
+   }
+  ],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "Home Assistant media player",
+   "bugfix": true,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "",
+    "draft": null
+   }
+  },
+  "summary": "Two problems remain: processing details are cleared for a stream that is kept, and HLS requests are refused during a provider reload. Both earlier requested changes are fixed, and no test on a real device is confirmed yet."
+ },
+ "request_id": "server-9445-issue-8095421380",
+ "seconds": 115.74695071299999,
+ "credits": 90.9372
+}
