@@ -1,0 +1,8 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "d85d03fd646445f55f20bf19f87f1703db284b39",
+ "request_id": "server-9425-issue-8094740465",
+ "seconds": 9.517018447000055,
+ "credits": 12.67128
+}
