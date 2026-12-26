@@ -3045,8 +3045,8 @@
  },
  "server#9428": {
   "fingerprint": [
-   "2026-12-26T13:38:27Z",
-   "502a904cdd627c42984ada5ee0d4b64238e97a31",
+   "2026-12-26T13:52:15Z",
+   "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
    "4338ebe3574990b879e9d197ebf350b3db918691",
    false,
    null,
@@ -3058,7 +3058,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:38:44.081761+00:00",
+  "read_at": "2026-12-26T13:53:00.883647+00:00",
   "item": null,
   "support": false
  },
@@ -3284,8 +3284,8 @@
  },
  "server#9447": {
   "fingerprint": [
-   "2026-12-26T13:46:00Z",
-   "dbac8a3d9fc0feb337ea9775f26d5e34d0c576f2",
+   "2026-12-26T13:52:02Z",
+   "faf500e02370572aafe9e57d789c3095ebdf2b1a",
    "40d58e3add5d8aef6083487b059b3fd6611b6b5f",
    false,
    null,
@@ -3297,7 +3297,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:46:56.481351+00:00",
+  "read_at": "2026-12-26T13:53:00.883647+00:00",
   "item": null,
   "support": false
  },
@@ -3305,18 +3305,20 @@
   "fingerprint": [
    "2026-12-26T13:50:24Z",
    "f78f000362117ca7878e2dda03550d393d2beef5",
-   "708678384bc7238e8dbe45453bed3e52bccb9a76",
+   "10d29d0f75201b872e8c2e6bcc9d893b578070d2",
    false,
    null,
    null,
    null,
    null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T13:51:55.682862+00:00",
+  "read_at": "2026-12-26T13:53:00.883647+00:00",
   "item": {
    "pr": "server#9448",
    "url": "https://github.com/music-assistant/server/pull/9448",
@@ -3333,6 +3335,25 @@
    "flags": [],
    "head_sha": "f78f000362117ca7878e2dda03550d393d2beef5"
   },
+  "support": false
+ },
+ "server#9449": {
+  "fingerprint": [
+   "2026-12-26T13:52:46Z",
+   "3c94beeaaf2b46ba734f21425ff4e6f99d620455",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T13:53:00.883647+00:00",
+  "item": null,
   "support": false
  },
  "support#6763": {
