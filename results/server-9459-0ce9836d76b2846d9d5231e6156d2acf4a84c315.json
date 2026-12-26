@@ -1,0 +1,22 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "0ce9836d76b2846d9d5231e6156d2acf4a84c315",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/providers/sendspin/playback.py",
+   "line": 3581,
+   "explanation": "The two-second fade limit is checked only against the estimated start. If the first timed clear is rejected, `_cut_sent_audio` can select a later item using the announcement's three-second allowance, or fall back to the end of buffered audio, leaving music playing at full volume beyond the promised limit. Enforce the pause deadline during placement too."
+  },
+  {
+   "severity": "critical",
+   "file": "music_assistant/providers/sendspin/player.py",
+   "line": 2756,
+   "explanation": "Cancelling the hold task during the fade skips the group stop and session teardown below, even though the player already reports itself stopped. `fade_out` removes the overlay on cancellation, so the existing stream can continue playing behind a paused UI; ensure cancellation tears down the session unless another command has taken ownership."
+  }
+ ],
+ "request_id": "server-9459-issue-8098698678",
+ "seconds": 28.612829516000033,
+ "credits": 36.59568
+}
