@@ -93,7 +93,7 @@
  {
   "request_id": "server-9456-refresh-f2d2fcb62bb8-2612261721",
   "attempt": 1,
-  "time": "2026-12-26T17:27:38Z",
+  "time": "2026-12-26T17:27:40Z",
   "talk_at": "2026-12-26T17:25:21Z",
   "action": "refresh",
   "requested_by": "",
@@ -113,7 +113,7 @@
   "verdict": "ready-to-merge",
   "posted": [],
   "said": {},
-  "outcome": "posting",
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -126,6 +126,10 @@
    "claude",
    "grok",
    "sage"
-  ]
+  ],
+  "blocked": [
+   "tests/integration/test_managed_pool_e2e.py is outside providers"
+  ],
+  "backport_applies": true
  }
 ]
