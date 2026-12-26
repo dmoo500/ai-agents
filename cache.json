@@ -2024,7 +2024,7 @@
   "fingerprint": [
    "2026-12-26T17:43:57Z",
    "09c455d6fd2c3c114b89f317ff00b4869bd196ca",
-   "d63df384eab2beba1e39180c3ac9e366c51838bb",
+   "1248a90d4c64598588be355984403afbeadaf709",
    false,
    "09c455d6fd2c3c114b89f317ff00b4869bd196ca",
    null,
@@ -2037,18 +2037,18 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:44:25.403038+00:00",
+  "read_at": "2026-12-26T17:47:13.134530+00:00",
   "item": {
    "pr": "models#546",
    "url": "https://github.com/music-assistant/models/pull/546",
    "untrusted_title": "Add the sign-in policy model",
    "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
    "who": [
     "maintainers"
    ],
-   "since": "2026-12-26T17:43:47+00:00",
+   "since": "2026-12-26T17:47:08+00:00",
    "verdict": "ready-to-merge",
    "size": "S",
    "flags": [],
