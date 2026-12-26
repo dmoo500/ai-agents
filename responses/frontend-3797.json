@@ -52,7 +52,7 @@
  {
   "request_id": "frontend-3797-issue-8098828058",
   "attempt": 2,
-  "time": "2026-12-26T17:32:21Z",
+  "time": "2026-12-26T17:32:23Z",
   "talk_at": "2026-12-26T17:29:54Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -74,7 +74,7 @@
   "verdict": "ready-to-merge",
   "posted": [],
   "said": {},
-  "outcome": "posting",
+  "outcome": "moved",
   "memory": [],
   "read_all": true,
   "hardware": {
@@ -86,7 +86,8 @@
    "claude",
    "grok",
    "sage"
-  ]
+  ],
+  "backport_applies": false
  },
  {
   "request_id": "frontend-3797-issue-8098865918",
