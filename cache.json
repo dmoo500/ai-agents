@@ -2392,7 +2392,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:44:23.195721+00:00",
+  "read_at": "2026-12-26T15:44:26.998365+00:00",
   "item": {
    "pr": "server#8894",
    "url": "https://github.com/music-assistant/server/pull/8894",
@@ -2407,6 +2407,7 @@
    "verdict": "almost-ready",
    "size": "XL",
    "flags": [
+    "merge-conflict",
     "open-maintainer-point"
    ],
    "head_sha": "5a68121f347eea6063895c71d64d601c1e15974c"
@@ -3169,7 +3170,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:43:40.104485+00:00",
+  "read_at": "2026-12-26T15:44:26.998365+00:00",
   "item": null,
   "support": true
  },
