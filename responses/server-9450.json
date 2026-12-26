@@ -144,7 +144,7 @@
  {
   "request_id": "server-9450-issue-8097129217",
   "attempt": 1,
-  "time": "2026-12-26T16:00:35Z",
+  "time": "2026-12-26T16:00:40Z",
   "talk_at": "2026-12-26T15:56:45Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -159,14 +159,18 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": "acb4aeeceb30b74fdfa8058d9acbfbb10ad1fd9a",
+   "full_head": "a3c889609023fa4e36ae067c64d95cfd0997b3dc",
    "mode": "full"
   },
   "still_open": [],
   "verdict": "ready-to-merge",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9450#pullrequestreview-6515593366"
+  ],
+  "said": {
+   "review": []
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -174,6 +178,11 @@
    "needed": false,
    "ok": true
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "PR must be open and not a draft",
+   "music_assistant/controllers/webserver/README.md is outside providers"
+  ],
+  "backport_applies": false
  }
 ]
