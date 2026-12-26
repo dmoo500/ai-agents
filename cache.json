@@ -1,59 +1,4 @@
 {
- "client#407": {
-  "fingerprint": [
-   "2026-12-26T14:17:30Z",
-   "549c7eb098ddcc2f183c9ab17b18ca612cf3a529",
-   "290cc366d62991951cecc067df99fe6337d531fb",
-   false,
-   null,
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T15:18:34.442358+00:00",
-  "item": {
-   "pr": "client#407",
-   "url": "https://github.com/music-assistant/client/pull/407",
-   "untrusted_title": "⬆ Update music-assistant-models to 1.1.277",
-   "author": "musicassistant-bot[bot]",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "admins"
-   ],
-   "since": "2026-12-26T14:17:30+00:00",
-   "verdict": "ready-to-merge",
-   "size": "S",
-   "flags": [],
-   "head_sha": "549c7eb098ddcc2f183c9ab17b18ca612cf3a529"
-  },
-  "support": false
- },
- "client#408": {
-  "fingerprint": [
-   "2026-12-26T14:48:06Z",
-   "9999de9c8d0ef132314d92fa80e20a191e73c22e",
-   "e0b3796269539ad6be54905fa5ededda6c0d4175",
-   false,
-   null,
-   null,
-   null,
-   null,
-   [],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T14:51:40.239121+00:00",
-  "item": null,
-  "support": false
- },
  "desktop-app#289": {
   "fingerprint": [
    "2026-12-18T12:31:45Z",
@@ -143,6 +88,61 @@
    ],
    "head_sha": "b102fac276c607a503bec29e6e478f8f680ea887"
   },
+  "support": false
+ },
+ "client#407": {
+  "fingerprint": [
+   "2026-12-26T14:17:30Z",
+   "549c7eb098ddcc2f183c9ab17b18ca612cf3a529",
+   "290cc366d62991951cecc067df99fe6337d531fb",
+   false,
+   null,
+   null,
+   null,
+   null,
+   [
+    "done"
+   ],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T15:18:34.442358+00:00",
+  "item": {
+   "pr": "client#407",
+   "url": "https://github.com/music-assistant/client/pull/407",
+   "untrusted_title": "⬆ Update music-assistant-models to 1.1.277",
+   "author": "musicassistant-bot[bot]",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
+   "who": [
+    "admins"
+   ],
+   "since": "2026-12-26T14:17:30+00:00",
+   "verdict": "ready-to-merge",
+   "size": "S",
+   "flags": [],
+   "head_sha": "549c7eb098ddcc2f183c9ab17b18ca612cf3a529"
+  },
+  "support": false
+ },
+ "client#408": {
+  "fingerprint": [
+   "2026-12-26T14:48:06Z",
+   "9999de9c8d0ef132314d92fa80e20a191e73c22e",
+   "e0b3796269539ad6be54905fa5ededda6c0d4175",
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T14:51:40.239121+00:00",
+  "item": null,
   "support": false
  },
  "frontend#2615": {
@@ -905,9 +905,9 @@
  },
  "frontend#3795": {
   "fingerprint": [
-   "2026-12-26T15:22:55Z",
+   "2026-12-26T15:30:27Z",
    "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
-   null,
+   "1171380daf8e1ff6b1c42d1d0d0c109e80cf91ae",
    false,
    null,
    null,
@@ -918,8 +918,23 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:23:46.077517+00:00",
-  "item": null,
+  "read_at": "2026-12-26T15:31:53.212836+00:00",
+  "item": {
+   "pr": "frontend#3795",
+   "url": "https://github.com/music-assistant/frontend/pull/3795",
+   "untrusted_title": "Sign in and link with an identity provider on a plain http address",
+   "author": "marcelveldt",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T15:30:12+00:00",
+   "verdict": "ready-to-merge",
+   "size": "M",
+   "flags": [],
+   "head_sha": "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400"
+  },
   "support": false
  },
  "local-audio-addon#69": {
@@ -3175,9 +3190,9 @@
  },
  "server#9450": {
   "fingerprint": [
-   "2026-12-26T15:24:54Z",
+   "2026-12-26T15:29:44Z",
    "acb4aeeceb30b74fdfa8058d9acbfbb10ad1fd9a",
-   "743e1f1268c32538b122e8383a3fc518bd8bf721",
+   "bee7d392c82024179433f27ef8c1e9bb5086739c",
    false,
    null,
    null,
@@ -3188,7 +3203,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:26:01.182383+00:00",
+  "read_at": "2026-12-26T15:31:53.212836+00:00",
   "item": null,
   "support": false
  },
