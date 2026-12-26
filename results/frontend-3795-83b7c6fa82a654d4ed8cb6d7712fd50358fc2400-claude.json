@@ -1,0 +1,39 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
+ "findings": [],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "createCodeChallenge is now synchronous. Its only non-test caller uses the returned string directly inside openIdentityProvider, which is still async, so its own callers see no change.",
+   "file": "src/composables/useExternalSignIn.ts",
+   "line": 94
+  },
+  {
+   "fact": "canReturnToThisPage now returns true on plain http. For a sign-in, its caller still excludes Home Assistant and other URL schemes, so only the other identity providers move from the token flow to the one-time code there.",
+   "file": "src/composables/useExternalSignIn.ts",
+   "line": 321
+  },
+  {
+   "fact": "For linking, Ingress is refused and Remote Access takes its own branch before canReturnToThisPage is used, so the wider check only affects direct connections.",
+   "file": "src/composables/useLinkSignIn.ts",
+   "line": 88
+  },
+  {
+   "fact": "The code verifier uses crypto.getRandomValues, which is also available on plain http pages, so the whole challenge can be created without crypto.subtle.",
+   "file": "src/helpers/pkce.ts",
+   "line": 11
+  },
+  {
+   "fact": "The renamed translation key is used in only one component, and the old key is gone from the source and all translation files.",
+   "file": "src/components/profile/LinkedSignIns.vue",
+   "line": 94
+  }
+ ],
+ "unread": [],
+ "summary": "No findings: sign-in and linking use the one-time code on plain http pages, and the changed tests match that intended behavior. Whether the server accepts a plain http return address can't be checked from this repository, and the backend PR link in the description is still a placeholder.",
+ "request_id": "frontend-3795-issue-8096427755",
+ "seconds": 48.71586792799998,
+ "credits": 54.27166
+}
