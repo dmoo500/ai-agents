@@ -1,0 +1,49 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "a8884985a67348848d2ffa3c1033a8feb6485aa0",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "src/helpers/sign_in_methods.ts",
+   "line": 62,
+   "explanation": "`login_methods` only holds linked sign-ins that work right now, so it is also empty for a user without a password whose identity provider is disabled. With an email address set, the user list then shows \"No linked sign-in\" even though an account is still linked.",
+   "fix": "Use wording that is true in both cases, such as \"No working sign-in\", or show this badge only when the server confirms that nothing is linked."
+  },
+  {
+   "severity": "minor",
+   "file": "src/components/users/EditUserDialog.vue",
+   "line": 255,
+   "explanation": "The create dialog hides the Administrator and Guest roles for a user without a password, because an identity provider never finds those roles by email address. The edit dialog still offers them, so changing the role before the first sign-in could leave the user unable to sign in; whether the server refuses this can't be seen from this repository.",
+   "fix": "For a user without a password or a linked sign-in, leave out the roles that need a password unless a new password is entered, or confirm that the server refuses the change."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The create user dialog is the only app code that calls `api.createUser`, and it passes the email address before the player filter, matching the new argument order.",
+   "file": "src/components/users/CreateUserDialog.vue",
+   "line": 314
+  },
+  {
+   "fact": "The new user argument of `getUserIdentities` and `unlinkIdentity` is optional and left out of the command when not set, so the profile page still acts on the signed-in user.",
+   "file": "src/plugins/api/account.ts",
+   "line": 114
+  },
+  {
+   "fact": "The onboarding step also uses the create user dialog, but only through its `modelValue` and `created` event, which are unchanged. The dialog loads the sign-in methods itself when it opens.",
+   "file": "src/components/onboarding/steps/InviteMembersStep.vue",
+   "line": 36
+  },
+  {
+   "fact": "The linked sign-ins card still reloads its list after linking an account, through the `reload` function that the extracted list exposes.",
+   "file": "src/components/profile/LinkedSignIns.vue",
+   "line": 75
+  }
+ ],
+ "unread": [],
+ "summary": "One problem: the user list can say \"No linked sign-in\" for a user who still has a linked account. One minor point concerns role changes for users without a password.",
+ "request_id": "frontend-3793-issue-8095252332",
+ "seconds": 87.39514261500003,
+ "credits": 82.35658
+}
