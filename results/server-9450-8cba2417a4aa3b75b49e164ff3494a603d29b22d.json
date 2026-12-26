@@ -1,0 +1,16 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "8cba2417a4aa3b75b49e164ff3494a603d29b22d",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/oidc/README.md",
+   "line": 96,
+   "explanation": "The new remote callback guidance contradicts the Google paragraph below, which says every Google sign-in returns to the External URL. `get_auth_callback_base` selects the app callback before checking `https_only`, so clarify that Google's External URL requirement applies to setup and server-targeted callbacks, not remote app callbacks."
+  }
+ ],
+ "request_id": "server-9450-issue-8096106326",
+ "seconds": 17.231801203999993,
+ "credits": 31.77928
+}
