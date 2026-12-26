@@ -1,0 +1,18 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "0f21dbf0fd8db4593868c55905382433f31adb64",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "src/components/profile/PasswordSettings.vue",
+   "line": 168,
+   "explanation": "`savePassword` compares the signed-in account with `userId` only after the reply. `auth/user/update` is sent without a user id, so if the account changes while this waits behind a pending preference write, the new password is sent for whoever is signed in now, and the current server does not check the current password yet. Check `store.currentUser?.user_id === userId` at the start of the queued task too, as `refreshCurrentUser` and `writeUserPreferences` do, and make sure a skipped save does not show the success toast.",
+   "principle": "Guard UI actions against disconnected, empty or missing state (closest standard: the state an action relies on must still hold when it runs).",
+   "citation_url": "https://github.com/music-assistant/frontend/pull/769#discussion_r1894318897"
+  }
+ ],
+ "request_id": "frontend-3792-issue-8094666931",
+ "seconds": 70.08493855199998,
+ "credits": 64.63956
+}
