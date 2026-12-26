@@ -1,0 +1,22 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "502a904cdd627c42984ada5ee0d4b64238e97a31",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/providers/oidc/setup_flow.py",
+   "line": 299,
+   "explanation": "The finish page reports that the account was linked based on the user's choice, before `link_identity` actually runs. If linking fails, for example because another user claimed the identity in the meantime, the exception is only logged and the user still sees `finish_linked`; select the finish message based on the actual linking outcome."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1687,
+   "explanation": "The new private rendering and failure-handling methods have multiline docstrings with parameter lists, contrary to the review guidelines. Use concise one-line docstrings for these private helpers."
+  }
+ ],
+ "request_id": "server-9428-issue-8094244646",
+ "seconds": 16.476901287999965,
+ "credits": 38.32732
+}
