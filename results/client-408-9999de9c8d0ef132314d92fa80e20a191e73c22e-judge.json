@@ -6,60 +6,60 @@
   "decisions": [
    {
     "ids": [
-     "A1"
+     "B1"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The README's Authentication section describes only token and username/password sign-in, so the order of the new helpers has to be pieced together from their docstrings. Those docstrings do refer to each other, so an example is optional.",
+    "file": "README.md",
+    "line": null
+   },
+   {
+    "ids": [
+     "C1"
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "The helper the backlog item calls get_methods exists as get_sign_in_methods: exported, documented and tested. The name is new and nothing in the repository uses get_methods, so no existing caller breaks. The clearer name is a naming choice, not a missing function.",
+    "reason": "The linked backlog item names the helper `get_sign_in_methods`, which is exactly what the PR implements and exports. It never asks for `get_methods`.",
     "file": "music_assistant_client/auth_helpers.py",
     "line": 245
    },
    {
     "ids": [
-     "A2"
+     "C2"
     ],
     "decision": "downgraded",
     "severity": "minor",
-    "reason": "aiohttp's total timeout does raise a TimeoutError that this except clause misses. A refused or unreachable server normally gives a ClientError, so this needs a server that accepts the connection and then hangs, or a caller's session with a short total timeout. The existing login and get_server_info helpers handle errors the same way, so this is optional hardening for all of them.",
+    "reason": "A total request timeout raises TimeoutError, which this except clause doesn't catch. It needs a server that accepts the connection and then stays silent until the session's total timeout; refused connections are already ClientErrors. The existing login and get_server_info helpers handle errors the same way.",
     "file": "music_assistant_client/auth_helpers.py",
     "line": 380
-   },
-   {
-    "ids": [
-     "B1"
-    ],
-    "decision": "confirmed",
-    "severity": "minor",
-    "reason": "The README's Authentication section covers only tokens and username/password sign-in, not the new identity provider flow. The docstrings explain each step and how they connect, so an example is a nice-to-have.",
-    "file": "README.md",
-    "line": null
    }
   ],
   "spec": [
    {
-    "requirement": "Add generate_pkce_pair, exchange_code, get_methods, get_identities and unlink_identity.",
+    "requirement": "Add `generate_pkce_pair`, `get_sign_in_methods`, `get_authorization_url`, `exchange_code`, `get_identities` and `unlink_identity`.",
     "status": "met",
-    "evidence": "music_assistant_client/auth_helpers.py:232, :245 (get_methods, named get_sign_in_methods) and :313; music_assistant_client/auth.py:139 and :155; covered by tests/test_auth_helpers.py and tests/test_auth.py"
+    "evidence": "music_assistant_client/auth_helpers.py:232, 245, 268 and 314; music_assistant_client/auth.py:139 and 155; covered by tests/test_auth_helpers.py and tests/test_auth.py"
    },
    {
-    "requirement": "create_user(password=None, email=...)",
+    "requirement": "`create_user(password=None, email=...)`.",
     "status": "met",
-    "evidence": "music_assistant_client/auth.py:72; test_user_account_arguments in tests/test_auth.py"
+    "evidence": "music_assistant_client/auth.py:72; covered by the create_without_password and create_with_password_and_email cases in tests/test_auth.py"
    },
    {
-    "requirement": "update_user(current_password=...): changing your own password takes the current one.",
+    "requirement": "`update_user(current_password=...)`: changing your own password takes the current one.",
     "status": "met",
-    "evidence": "music_assistant_client/auth.py:173; the update_own_password case in tests/test_auth.py"
+    "evidence": "music_assistant_client/auth.py:173; covered by the update_own_password case in tests/test_auth.py"
    },
    {
-    "requirement": "models bump",
+    "requirement": "Models bump.",
     "status": "met",
-    "evidence": "pyproject.toml:10 pins music_assistant_models==1.1.277"
+    "evidence": "pyproject.toml:10 moves music_assistant_models from 1.1.274 to 1.1.277"
    },
    {
-    "requirement": "The helpers are additive and nothing that exists changes.",
+    "requirement": "The helpers are additive: nothing that exists changes, and the Home Assistant integration needs no update.",
     "status": "met",
-    "evidence": "New parameters come after the existing ones in music_assistant_client/auth.py:72 and :173, and existing exports are kept in music_assistant_client/__init__.py:15; the create_positional case in tests/test_auth.py covers positional calls"
+    "evidence": "New parameters come after the existing ones in music_assistant_client/auth.py, and existing exports are kept in music_assistant_client/__init__.py; the create_positional case in tests/test_auth.py covers an existing positional call without a schema gate"
    }
   ],
   "human_points": [],
@@ -69,7 +69,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This looks good. It meets all the Python client requirements for music-assistant/backlog#194 and keeps existing calls working.\n\nNo changes requested. A maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good. It covers all the Python client requirements in music-assistant/backlog#194 without breaking existing calls.\n\nNo changes requested. A maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -79,13 +79,13 @@
    "breaking": false,
    "held": false,
    "board": {
-    "covers": "Covers the Python client part of music-assistant/backlog#194: browser sign-in helpers, listing and unlinking identities, the new create_user and update_user arguments, and the models bump.",
+    "covers": "Covers all of music-assistant/backlog#194: the Python client's sign-in and linked sign-in helpers, the new create_user and update_user arguments, and the models bump.",
     "draft": null
    }
   },
-  "summary": "The sign-in helpers and user account changes meet the backlog item and keep existing calls working. Only two optional minor points remain, so no changes are requested."
+  "summary": "The PR meets its whole spec and needs no changes. Two optional points remain: a README example of the sign-in flow and catching request timeouts."
  },
- "request_id": "client-408-issue-8095575975",
- "seconds": 39.706037235,
- "credits": 33.8024
+ "request_id": "client-408-refresh-9999de9c8d0e-2612261800",
+ "seconds": 40.618456648999995,
+ "credits": 34.06458
 }
