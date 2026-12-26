@@ -871,6 +871,25 @@
   "item": null,
   "support": false
  },
+ "frontend#3793": {
+  "fingerprint": [
+   "2026-12-26T14:08:48Z",
+   "c3c592e80e518c2a9c70426bd7f86a8af92a2ba1",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T14:09:20.200822+00:00",
+  "item": null,
+  "support": false
+ },
  "local-audio-addon#69": {
   "fingerprint": [
    "2026-12-19T01:35:02Z",
@@ -2938,7 +2957,7 @@
   "fingerprint": [
    "2026-12-26T14:05:52Z",
    "d03b0c225140e4a7da0a4442edb2114fc42d17ea",
-   "219bfecb4a35679ad36093cd5846cdeffb9eb59b",
+   "3791edd7d1363bd5cffb9a6146be1d78e921c3c2",
    false,
    null,
    null,
@@ -2949,7 +2968,7 @@
    "known",
    false
   ],
-  "read_at": "2026-12-26T14:06:31.448337+00:00",
+  "read_at": "2026-12-26T14:09:20.200822+00:00",
   "item": null,
   "support": false
  },
@@ -3048,9 +3067,9 @@
  },
  "server#9433": {
   "fingerprint": [
-   "2026-12-26T14:00:51Z",
+   "2026-12-26T14:07:31Z",
    "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
-   "d082151313a669b4932df4d5e34b9a3ccf8210ba",
+   "d3eff3bf86581045b1574af2c31a0082ab66a5bc",
    false,
    "e5a96bac18f515501786e10580bd982fa55fe01d",
    null,
@@ -3061,7 +3080,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:01:56.238650+00:00",
+  "read_at": "2026-12-26T14:09:20.200822+00:00",
   "item": null,
   "support": true
  },
@@ -3162,9 +3181,9 @@
  },
  "server#9447": {
   "fingerprint": [
-   "2026-12-26T14:05:14Z",
+   "2026-12-26T14:07:56Z",
    "46c93207c1be4ad6e13f6ea3602c477805b75230",
-   "5dc1af54be2773bb4df6747f2abbbda99d55776f",
+   "16a0d2b58cca43a7904a7be8266a8dc552dd4ea3",
    false,
    null,
    null,
@@ -3175,14 +3194,14 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:06:31.448337+00:00",
+  "read_at": "2026-12-26T14:09:20.200822+00:00",
   "item": null,
   "support": false
  },
  "server#9449": {
   "fingerprint": [
-   "2026-12-26T14:02:48Z",
-   "fe03ae4719fa43dbcbd8f058915ace1f0f193b03",
+   "2026-12-26T14:08:12Z",
+   "5950876794c3020d7c0e126d061f42746acbcd24",
    "d6c1b29dc4153c66401b826d26aaef621012394d",
    false,
    null,
@@ -3194,7 +3213,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:04:17.305831+00:00",
+  "read_at": "2026-12-26T14:09:20.200822+00:00",
   "item": null,
   "support": false
  },
