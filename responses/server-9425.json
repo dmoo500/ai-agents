@@ -183,7 +183,7 @@
  {
   "request_id": "server-9425-issue-8095001478",
   "attempt": 1,
-  "time": "2026-12-26T14:17:11Z",
+  "time": "2026-12-26T14:17:13Z",
   "talk_at": "2026-12-26T14:12:32Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -207,7 +207,7 @@
   "verdict": "almost-ready",
   "posted": [],
   "said": {},
-  "outcome": "posting",
+  "outcome": "moved",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -224,6 +224,7 @@
     ],
     "team": false
    }
-  ]
+  ],
+  "backport_applies": false
  }
 ]
