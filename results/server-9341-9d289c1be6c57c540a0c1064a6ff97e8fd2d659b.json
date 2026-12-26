@@ -1,0 +1,40 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "9d289c1be6c57c540a0c1064a6ff97e8fd2d659b",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/providers/ytmusic/helpers.py",
+   "line": 676,
+   "explanation": "The paced session returns HTTP 429 responses without honoring Retry-After. The gate subsequently converts the error to RateLimited without the requested backoff, so retries can reach YouTube Music before its requested wait expires."
+  },
+  {
+   "severity": "critical",
+   "file": "music_assistant/providers/spotify/provider.py",
+   "line": 2393,
+   "explanation": "The page cache considers an unchanged ETag sufficient even when the total changed, although the new sync marker explicitly handles that case. A removal below the first page can therefore trigger a sync that reads stale pages and then records the new marker, leaving the removed song in the library."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/spotify/provider.py",
+   "line": 457,
+   "explanation": "The saved-album generator still processes an arbitrarily large cached listing without suspending per item. Add a cooperative yield here and in the saved-show generator, or centralize it in `_get_all_items`, as required by the repository's event-loop standard."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/plex_connect/timeline.py",
+   "line": 290,
+   "explanation": "Every distinct polling controller identifier is retained indefinitely, including controllers that never subscribe or have disconnected. Bound or expire the revision entries so a long-running server does not accumulate obsolete clients."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/config/migrations.py",
+   "line": 1984,
+   "explanation": "The new private migration helper has a lengthy docstring explaining implementation details. Keep its docstring to one line and move necessary rationale beside the relevant logic."
+  }
+ ],
+ "request_id": "server-9341-push-9d289c1be6c5",
+ "seconds": 24.882704786999966,
+ "credits": 250.41308
+}
