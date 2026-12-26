@@ -997,5 +997,48 @@
    "provider sendspin is excluded from auto-approval"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9263-push-00e6cb62a642",
+  "attempt": 1,
+  "time": "2026-12-26T17:19:24Z",
+  "talk_at": "2026-12-26T17:12:47Z",
+  "action": "push",
+  "requested_by": "",
+  "head_sha": "00e6cb62a64292817759e6a2ceea542ba4b1e946",
+  "comments": [],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "c931d2021fee9c5e5d66a7fc5b650d39ab0b2d07",
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/constants.py:75: The PR sends the new word_lyrics field and turns the get_track_lyrics result from two items into three, but its diff no longer changes API_SCHEMA_VERSION, so the merged value is dev's own 143. The project standard asks for a bump here. Under the rule one-ap"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": true,
+   "ok": true
+  },
+  "open_points": [
+   {
+    "point": "Bump API_SCHEMA_VERSION for the new lyrics format. The earlier bump is no longer in the diff.",
+    "raised_by": [
+     "Bot-MArley"
+    ],
+    "team": false
+   }
+  ]
  }
 ]
