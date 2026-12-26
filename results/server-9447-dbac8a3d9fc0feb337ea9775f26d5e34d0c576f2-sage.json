@@ -1,0 +1,26 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "dbac8a3d9fc0feb337ea9775f26d5e34d0c576f2",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 2096,
+   "explanation": "The password is written before `update_user_role` runs its last-administrator check. If the only enabled admin sends a new password (with the correct current one) and a lower role, the call fails with `last_admin` but the password has already changed, contrary to the PR's claim that a refused update leaves the account as it was; check this before the first write and add a test.",
+   "principle": "Prior project decision: validate the whole request up front and only start applying changes once all of it is proven valid, so a refused request is never partially applied.",
+   "citation_url": "https://github.com/music-assistant/server/pull/5729#discussion_r3793565638"
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 2090,
+   "explanation": "This ownership check also runs when the submitted role is the one the user already has, a case `update_user_role` accepts as a no-op. A source owner whose custom role later lost `config.providers.own` (a state the role tests explicitly allow) now gets `role_can_not_own_music_sources` on any update that includes the unchanged role, so only run the check when `role != target_user.role`.",
+   "principle": "Review for correctness and bugs: a change must not break existing working behavior.",
+   "citation_url": "https://github.com/music-assistant/server/blob/HEAD/.github/copilot-instructions.md"
+  }
+ ],
+ "request_id": "server-9447-issue-8094378833",
+ "seconds": 72.70678204699999,
+ "credits": 104.41242
+}
