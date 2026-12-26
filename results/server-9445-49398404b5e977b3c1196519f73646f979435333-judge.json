@@ -1,0 +1,112 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "49398404b5e977b3c1196519f73646f979435333",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "A1"
+    ],
+    "decision": "rejected",
+    "severity": null,
+    "reason": "This HLS gap was already raised on this PR and a maintainer waived it: HLS speakers can't fetch their next part while the provider is away, so keeping the audio alone doesn't help them. HLS support is left out until someone runs into it. The code matches that decision, and the player queues README limits the behavior to a device that still has a request open.",
+    "file": "music_assistant/controllers/player_queues/controller.py",
+    "line": 2041
+   },
+   {
+    "ids": [
+     "B1"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The private helper sits above the public tests and has a multi-line docstring with parameter descriptions, which the review guidelines list as a minor style point. It has no effect on behavior.",
+    "file": "tests/controllers/player_queues/test_detached_player_audio.py",
+    "line": 35
+   }
+  ],
+  "spec": [
+   {
+    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now; the trigger in `App.vue` routes here instead of `/settings`.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only as an example in the PR template's hidden comment. This PR is a server playback bugfix for support issue 7657."
+   },
+   {
+    "requirement": "The page renders the current step inline with back, next, skip and progress, following `MusicQuizSetupWizard.vue`; no `KeepAlive`; `?step=` deep-links a step.",
+    "status": "not-applicable",
+    "evidence": "Frontend work from a backlog item this PR doesn't actually link; the diff only touches server playback code, docs and tests."
+   },
+   {
+    "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, which hands over to `SetupFlowDialog`; at most one dialog is open on top of the page.",
+    "status": "not-applicable",
+    "evidence": "Frontend work from a backlog item this PR doesn't actually link; the diff only touches server playback code, docs and tests."
+   },
+   {
+    "requirement": "shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
+    "status": "not-applicable",
+    "evidence": "Frontend work from a backlog item this PR doesn't actually link; the diff only touches server playback code, docs and tests."
+   }
+  ],
+  "human_points": [
+   {
+    "point": "Keep HLS playback going during a provider reload, including between segment requests and while the playback protocol is disconnected.",
+    "raised_by": [
+     "review-5060705501",
+     "review-5061086030"
+    ],
+    "settled_by": [
+     "review-5061485043"
+    ],
+    "status": "waived"
+   },
+   {
+    "point": "Update the players README to say when the queue keeps its audio after the playback protocol disconnects.",
+    "raised_by": [
+     "review-5060705506"
+    ],
+    "settled_by": [],
+    "status": "addressed"
+   },
+   {
+    "point": "Decide whether to keep the stream before clearing its audio processing details.",
+    "raised_by": [
+     "review-5061086026"
+    ],
+    "settled_by": [],
+    "status": "addressed"
+   },
+   {
+    "point": "List the new audio processing details test under scenario AWAY-37.",
+    "raised_by": [
+     "review-5061517869"
+    ],
+    "settled_by": [],
+    "status": "addressed"
+   }
+  ],
+  "hardware": {
+   "needed": true,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! This looks good. When the provider unloads, the queue keeps its audio and processing details if the speaker still has a stream request open, and releases both right away otherwise.\n\nThe last requested change is fixed: `SCENARIOS.md` now lists the audio processing details test under AWAY-37.\n\nA maintainer will take it from here.",
+  "inline": [],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "Home Assistant media player",
+   "bugfix": true,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "",
+    "draft": null
+   }
+  },
+  "summary": "No requested changes remain: the earlier points are fixed, and the HLS limitation was waived by a maintainer. A test on real hardware is not confirmed yet."
+ },
+ "request_id": "server-9445-issue-8098303390",
+ "seconds": 40.87042903299999,
+ "credits": 36.67822
+}
