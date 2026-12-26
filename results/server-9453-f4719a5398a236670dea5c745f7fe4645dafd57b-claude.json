@@ -1,0 +1,52 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "f4719a5398a236670dea5c745f7fe4645dafd57b",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/streams/README.md",
+   "line": 329,
+   "explanation": "The README explains how the output bit depth is picked, but only says that audio with more bits than the player takes is brought down. It doesn't cover the new opposite case, and the repository standards ask for the README to be updated in the same PR.",
+   "fix": "Add a sentence: lossless output with fewer bits than the player lists at that sample rate goes out in the lowest bit depth it lists there."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The new minimum only applies to lossless output and uses the depths listed for the chosen sample rate, so a player that lists 16 bit at that rate keeps its old result and lossy codecs stay at 16 bit.",
+   "file": "music_assistant/controllers/streams/audio.py",
+   "line": 6473
+  },
+  {
+   "fact": "item_output_format uses the same _output_format helper as get_output_format, so the WAV file size check sees the raised bit depth too.",
+   "file": "music_assistant/controllers/streams/audio.py",
+   "line": 2101
+  },
+  {
+   "fact": "The flow stream's declared content length is calculated from the chosen output format, so it follows the raised bit depth.",
+   "file": "music_assistant/controllers/streams/controller.py",
+   "line": 2099
+  },
+  {
+   "fact": "The universal group stream takes its response headers and its encoding from the same returned format, so a member that only lists 24 bit gets a matching stream.",
+   "file": "music_assistant/providers/universal_group/player.py",
+   "line": 899
+  },
+  {
+   "fact": "The squeezelite bridge reads the session bit depth as the most bits its next stream has. A higher value for a player that only lists 24 bit matches the formats that player offers.",
+   "file": "music_assistant/providers/squeezelite/sendspin_bridge.py",
+   "line": 1053
+  },
+  {
+   "fact": "Announcement URLs default to MP3, so stereo announcements, which don't go through get_output_format, are not affected.",
+   "file": "music_assistant/controllers/streams/controller.py",
+   "line": 1282
+  }
+ ],
+ "unread": [],
+ "summary": "One problem: the streams README doesn't describe the new bit depth rule. The code change looks correct for all callers, and the edited test fixtures now list 16 bit explicitly without hiding a regression.",
+ "request_id": "server-9453-issue-8097752025",
+ "seconds": 79.99544970599999,
+ "credits": 73.37278
+}
