@@ -312,5 +312,40 @@
   "memory": [],
   "read_all": false,
   "backport_applies": null
+ },
+ {
+  "request_id": "server-9405-issue-8094900764",
+  "attempt": 1,
+  "time": "2026-12-26T14:13:53Z",
+  "talk_at": "2026-12-26T14:09:45Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "d03b0c225140e4a7da0a4442edb2114fc42d17ea",
+  "comments": [
+   "issue-8094900764"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "1113630d1e8f0e8ee8bd9bdcf7a838d31f80ec5b",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": true,
+   "ok": false
+  },
+  "open_points": []
  }
 ]
