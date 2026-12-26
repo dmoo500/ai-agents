@@ -60,9 +60,9 @@
  },
  {
   "request_id": "server-9445-issue-8095421380",
-  "attempt": 1,
-  "time": "2026-12-26T14:35:38Z",
-  "talk_at": "2026-12-26T14:33:30Z",
+  "attempt": 2,
+  "time": "2026-12-26T14:43:22Z",
+  "talk_at": "2026-12-26T14:36:28Z",
   "action": "review",
   "requested_by": "marcelveldt",
   "head_sha": "5a6d9b655e5536498ee14a4079900d7be3dd90eb",
@@ -70,30 +70,32 @@
    "issue-8095421380"
   ],
   "legs": {
-   "claude": "exit",
-   "grok": "exit",
-   "sage": "exit"
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
   },
-  "judge": "no-run",
+  "judge": "ok",
   "review": {
    "full_head": "a1e262dd0660a22d107ef620646020c1ca98c67f",
    "mode": "full"
   },
-  "still_open": [],
-  "verdict": null,
+  "still_open": [
+   "[problem] music_assistant/controllers/streams/controller.py:4221: Both queue routes call `_resolve_queue_request`, which answers 404 when the output protocol is detached, so segments and playlists are refused during a reload although the audio is kept. It is not critical: the plain stream of the rep",
+   "[problem] music_assistant/controllers/player_queues/controller.py:2033: `audio_processing.clear` runs before the decision to keep the stream. A flow stream only calls `start_session` when it starts, and later updates return early when the session is missing, so an open flow stream shows no processin"
+  ],
+  "verdict": "almost-ready",
   "posted": [
    "https://github.com/music-assistant/server/pull/9445#issuecomment-8095494954"
   ],
   "said": {},
-  "outcome": "incomplete",
+  "outcome": "posting",
   "memory": [],
-  "read_all": false,
+  "read_all": true,
   "schema": {},
-  "errors": {
-   "claude": "refused",
-   "grok": "refused",
-   "sage": "refused"
+  "hardware": {
+   "needed": true,
+   "ok": false
   },
-  "backport_applies": false
+  "open_points": []
  }
 ]
