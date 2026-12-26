@@ -8437,10 +8437,10 @@
      "role": "maintainer"
     }
    ],
-   "status": "pending",
-   "attempt": 0,
+   "status": "started",
+   "attempt": 1,
    "queued_at": "2026-12-26T17:13:57.211376+00:00",
-   "started_at": null,
+   "started_at": "2026-12-26T17:14:14.132761+00:00",
    "moved": 0,
    "tries": 0,
    "author_review": false
@@ -8755,6 +8755,12 @@
   },
   {
    "key": "server#9458",
+   "time": "2026-12-26T17:13:57.211376+00:00",
+   "retry": false,
+   "by": "marcelveldt"
+  },
+  {
+   "key": "server#9459",
    "time": "2026-12-26T17:13:57.211376+00:00",
    "retry": false,
    "by": "marcelveldt"
