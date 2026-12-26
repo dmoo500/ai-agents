@@ -221,7 +221,7 @@
  {
   "request_id": "server-9433-refresh-c911671b97a7-2612261634",
   "attempt": 1,
-  "time": "2026-12-26T16:38:22Z",
+  "time": "2026-12-26T16:38:25Z",
   "talk_at": "2026-12-26T16:35:41Z",
   "action": "refresh",
   "requested_by": "",
@@ -241,7 +241,7 @@
   "verdict": "ready-to-merge",
   "posted": [],
   "said": {},
-  "outcome": "posting",
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -254,6 +254,16 @@
    "claude",
    "grok",
    "sage"
-  ]
+  ],
+  "blocked": [
+   "music_assistant/controllers/players/README.md is outside providers",
+   "music_assistant/controllers/players/SCENARIOS.md is outside providers",
+   "music_assistant/controllers/players/base.py is outside providers",
+   "music_assistant/controllers/players/state_updates.py is outside providers",
+   "music_assistant/models/media_capabilities.py is outside providers",
+   "tests/scenarios/test_live_source_volume.py is outside providers",
+   "must touch exactly one provider, touches []"
+  ],
+  "backport_applies": true
  }
 ]
