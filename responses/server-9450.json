@@ -184,5 +184,45 @@
    "music_assistant/controllers/webserver/README.md is outside providers"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9450-issue-8097411834",
+  "attempt": 1,
+  "time": "2026-12-26T16:13:13Z",
+  "talk_at": "2026-12-26T16:10:40Z",
+  "action": "approve",
+  "requested_by": "marcelveldt",
+  "head_sha": "a3c889609023fa4e36ae067c64d95cfd0997b3dc",
+  "comments": [
+   "issue-8097411834"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "a3c889609023fa4e36ae067c64d95cfd0997b3dc",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "ready-to-merge",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": [],
+  "reused": [
+   "claude",
+   "grok",
+   "sage"
+  ]
  }
 ]
