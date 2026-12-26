@@ -64,5 +64,37 @@
    "https://github.com/music-assistant/frontend/pull/3796#discussion_r5062006923",
    "https://github.com/music-assistant/frontend/pull/3796#discussion_r5062007014"
   ]
+ },
+ {
+  "request_id": "frontend-3796-push-6db22a4c7552",
+  "attempt": 1,
+  "time": "2026-12-26T17:55:49Z",
+  "talk_at": "2026-12-26T17:51:04Z",
+  "action": "push",
+  "requested_by": "",
+  "head_sha": "6db22a4c7552b62e72affd9e3b8e2a359c7193de",
+  "comments": [],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "19a7b94562b4857d98ea301191e1f6363bf6c5ee",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "ready-to-merge",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
  }
 ]
