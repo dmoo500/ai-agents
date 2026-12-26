@@ -1,0 +1,41 @@
+[
+ {
+  "request_id": "server-9454-issue-8097913962",
+  "attempt": 1,
+  "time": "2026-12-26T16:43:19Z",
+  "talk_at": "2026-12-26T16:35:51Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "05c0ee0146975d7c639cd63ec771d61044c31124",
+  "comments": [
+   "issue-8097913962"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": null,
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/controllers/music/media/playlists.py:2475: tracks() goes through _list_provider_playlist, which only logs a page that fails after the first and returns the items read so far. The removal never learns the listing is incomplete, so it reports songs as gone, drops their remova",
+   "[problem] music_assistant/controllers/music/media/playlists.py:2502: _current_positions and _uris_at_positions go over every item of the playlist without suspending. The event loop section of AGENTS.md asks for a suspension in every round of a loop over a long playlist, and the repository's review i",
+   "[problem] music_assistant/controllers/music/media/playlists.py:2510: The example holds: once X and Y are gone from [X, Y, A, B, A], the copies of A are at 1 and 3, and a request for the A listed at 3 picks the last one. It needs a song that is in the playlist twice and a shift of at least two positi"
+  ],
+  "verdict": "not-ready-yet",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
+ }
+]
