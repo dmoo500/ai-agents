@@ -24,13 +24,19 @@
   "request_id": "support-7692-reply-8094169166",
   "issue": 7692,
   "attempt": 1,
-  "time": "2026-12-26T13:40:03Z",
-  "outcome": "posting",
+  "time": "2026-12-26T13:40:10Z",
+  "outcome": "done",
   "verdict": "NEEDS_DECISION",
-  "posted": [],
+  "posted": [
+   "https://github.com/music-assistant/support/issues/7692#issuecomment-8094402471"
+  ],
   "labels": {
-   "added": [],
-   "removed": []
+   "added": [
+    "needs-attention"
+   ],
+   "removed": [
+    "waiting-for-user"
+   ]
   },
   "summary": "Reporter isolated the clipped mobile navigation to Home Assistant's embedded view. Acknowledged the working standalone workaround and flagged the layout issue for frontend review.",
   "credits": 38.28408
