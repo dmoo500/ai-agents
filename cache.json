@@ -931,7 +931,7 @@
   "fingerprint": [
    "2026-12-26T17:21:56Z",
    "4c552655c308ccce6ab74e58693dfe74de11c260",
-   "54d3cc495e64b98e2bfcfbad8c94c88db0e6052f",
+   "7f2cd7d324ca9b03931f574380ffc7ac390bff94",
    false,
    null,
    null,
@@ -942,27 +942,47 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:21:59.398788+00:00",
+  "read_at": "2026-12-26T17:27:26.607451+00:00",
   "item": null,
   "support": false
  },
  "frontend#3799": {
   "fingerprint": [
-   "2026-12-26T17:22:36Z",
+   "2026-12-26T17:26:43Z",
    "004c2a52bf70c5ef27fe823e8715d8d2d5cb4121",
-   null,
+   "802455a19e60b820208f18b8447b6b56d8e06411",
    false,
    null,
    null,
    null,
    null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T17:22:56.329273+00:00",
-  "item": null,
+  "read_at": "2026-12-26T17:27:26.607451+00:00",
+  "item": {
+   "pr": "frontend#3799",
+   "url": "https://github.com/music-assistant/frontend/pull/3799",
+   "untrusted_title": "Don't offer an admin players outside their player filter in the group controls",
+   "author": "chriguschneider",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T17:26:45+00:00",
+   "verdict": "ready-to-merge",
+   "size": "M",
+   "flags": [
+    "behind",
+    "first-time-contributor"
+   ],
+   "head_sha": "004c2a52bf70c5ef27fe823e8715d8d2d5cb4121"
+  },
   "support": false
  },
  "local-audio-addon#69": {
@@ -2011,7 +2031,7 @@
   "fingerprint": [
    "2026-12-26T17:15:37Z",
    "65638e273dbb5e18fd56ff94351cbddfdc043a48",
-   "5299cdeec939c64412f4f877753d4732a813fe1e",
+   "d3b23a07252e4a1b3b9755f09c09863b74cd5309",
    false,
    null,
    null,
@@ -2024,7 +2044,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:21:21.160013+00:00",
+  "read_at": "2026-12-26T17:27:26.607451+00:00",
   "item": {
    "pr": "server#6805",
    "url": "https://github.com/music-assistant/server/pull/6805",
@@ -3145,7 +3165,7 @@
   "fingerprint": [
    "2026-12-26T17:23:05Z",
    "46c93207c1be4ad6e13f6ea3602c477805b75230",
-   "751ccbc42f267c29b33fc9a9a3270c6d832782a8",
+   "48ba8fb36c3a1a2e219e44a3e483cfd4c158a0c4",
    false,
    "46c93207c1be4ad6e13f6ea3602c477805b75230",
    null,
@@ -3156,7 +3176,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:23:24.539586+00:00",
+  "read_at": "2026-12-26T17:27:26.607451+00:00",
   "item": {
    "pr": "server#9447",
    "url": "https://github.com/music-assistant/server/pull/9447",
@@ -3253,9 +3273,9 @@
  },
  "server#9456": {
   "fingerprint": [
-   "2026-12-26T17:21:20Z",
+   "2026-12-26T17:24:44Z",
    "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d",
-   "5ee34bff5f27329948356d079ce6cf49f208c0ae",
+   "fc598f71864fe1fe53ae893995729846bd6ab256",
    false,
    "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d",
    null,
@@ -3266,18 +3286,18 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:21:59.398788+00:00",
+  "read_at": "2026-12-26T17:27:26.607451+00:00",
   "item": {
    "pr": "server#9456",
    "url": "https://github.com/music-assistant/server/pull/9456",
    "untrusted_title": "Keep an Endless Mix from one track going when its similar tracks were played recently",
    "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
    "who": [
-    "maintainers"
+    "admins"
    ],
-   "since": "2026-12-26T17:04:22+00:00",
+   "since": "2026-12-26T17:24:44+00:00",
    "verdict": "ready-to-merge",
    "size": "M",
    "flags": [],
