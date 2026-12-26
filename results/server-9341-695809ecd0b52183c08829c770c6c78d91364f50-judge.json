@@ -1,0 +1,164 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "695809ecd0b52183c08829c770c6c78d91364f50",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "A1"
+    ],
+    "decision": "rejected",
+    "severity": null,
+    "reason": "Already raised on an earlier head and waived by a maintainer, who decided to keep #9346 in 2.11.3: it is a config-only step behind its own flag, with no schema change.",
+    "file": "music_assistant/controllers/config/migrations.py",
+    "line": 756
+   },
+   {
+    "ids": [
+     "A2",
+     "C1"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The diff removes the only caller of can_look_up_recordings, and store_listed_external_item is now called only from tests. These are harmless leftovers with no effect on behaviour.",
+    "file": "music_assistant/controllers/music/media/tracks.py",
+    "line": 809
+   },
+   {
+    "ids": [
+     "B1"
+    ],
+    "decision": "rejected",
+    "severity": null,
+    "reason": "Serving pages under an unchanged ETag with the default cache lifetime is how stable already works, so this is no regression. The weekly interval bounds pages rebuilt after a change: those get a shorter expiration, and the README and tests cover this.",
+    "file": "music_assistant/providers/spotify/provider.py",
+    "line": 2394
+   },
+   {
+    "ids": [
+     "B2",
+     "B3"
+    ],
+    "decision": "downgraded",
+    "severity": "minor",
+    "reason": "The loops lack the per-item yield the event loop standard asks for, but the PR only changes an argument there. Each page of 50 is read from the cache through threads, and the library sync and collect_cooperatively both yield per item, so a long block is not realistic.",
+    "file": "music_assistant/providers/spotify/provider.py",
+    "line": 457
+   },
+   {
+    "ids": [
+     "B4"
+    ],
+    "decision": "downgraded",
+    "severity": "minor",
+    "reason": "The ranking and yielding code is unchanged by the PR, and already ran without a pause once all pages were in. The podcast controller and the recommendations provider yield per episode, and ranking only parses and sorts dates.",
+    "file": "music_assistant/providers/ard_audiothek/__init__.py",
+    "line": 552
+   },
+   {
+    "ids": [
+     "B5"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The private helper has a multi-line docstring that explains internals, against the docstring standard. This is style only.",
+    "file": "music_assistant/controllers/config/migrations.py",
+    "line": 1984
+   }
+  ],
+  "spec": [
+   {
+    "requirement": "backlog#123: route `onboarding` at `/onboarding`, admin only for now, with the trigger in `App.vue` routing there.",
+    "status": "not-applicable",
+    "evidence": "Frontend work; this PR is a server backport of the commits listed in its description."
+   },
+   {
+    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress, and `?step=` deep-links a step.",
+    "status": "not-applicable",
+    "evidence": "Frontend work, outside this server backport."
+   },
+   {
+    "requirement": "backlog#123: a step that adds a provider opens the existing `AddProviderDialog`, with at most one dialog open on top of the page.",
+    "status": "not-applicable",
+    "evidence": "Frontend work, outside this server backport."
+   },
+   {
+    "requirement": "backlog#123: shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
+    "status": "not-applicable",
+    "evidence": "Frontend work, outside this server backport."
+   },
+   {
+    "requirement": "backlog#721: the proxy service, hosted by the Open Home Foundation.",
+    "status": "not-applicable",
+    "evidence": "Already ticked in the backlog item and in a separate repository."
+   },
+   {
+    "requirement": "backlog#721: Music Assistant can send catalog and metadata requests through the proxy.",
+    "status": "not-applicable",
+    "evidence": "Already ticked in the backlog item; this PR does not change the provider proxy controller."
+   },
+   {
+    "requirement": "backlog#721: the MusicBrainz lookups for one item combined into a single request.",
+    "status": "not-applicable",
+    "evidence": "Already ticked in the backlog item and not listed as part of this backport."
+   },
+   {
+    "requirement": "backlog#721: switch the proxy on in the 2.12 beta.",
+    "status": "not-applicable",
+    "evidence": "Already ticked in the backlog item; this PR targets stable."
+   },
+   {
+    "requirement": "backlog#721: explain the proxy in the docs.",
+    "status": "not-applicable",
+    "evidence": "Already ticked in the backlog item and in a separate repository."
+   },
+   {
+    "requirement": "backlog#721: switch the proxy on in the stable release.",
+    "status": "not-applicable",
+    "evidence": "The PR description lists no commit for this, and the diff does not change the provider proxy controller."
+   },
+   {
+    "requirement": "backlog#721: remove the API keys that are built into Music Assistant.",
+    "status": "not-applicable",
+    "evidence": "The PR description lists no commit for this."
+   }
+  ],
+  "human_points": [
+   {
+    "point": "Leave the library sync schedule migration (#9346) out of 2.11.3. A maintainer decided to keep it in this release.",
+    "raised_by": [
+     "review-5054220804"
+    ],
+    "settled_by": [
+     "review-5054238971"
+    ],
+    "status": "waived"
+   }
+  ],
+  "hardware": {
+   "needed": true,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @github-actions[bot]! We\u2019ve reviewed the full backport, and it looks good for the 2.11.3 stable release. Our earlier request to leave out the library sync schedule change (#9346) remains withdrawn because a maintainer decided to keep it in this release.\n\nNo changes requested. A maintainer will take it from here.",
+  "inline": [],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "Sonos or AirPlay speaker",
+   "bugfix": true,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "",
+    "draft": null
+   }
+  },
+  "summary": "The 2.11.3 backport has no blocking findings, only minor leftovers and style points. The earlier migration point was waived by a maintainer, and no test on real hardware is recorded yet."
+ },
+ "request_id": "server-9341-push-695809ecd0b5",
+ "seconds": 98.92363800800001,
+ "credits": 92.27058
+}
