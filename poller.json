@@ -2093,13 +2093,6 @@
   }
  ],
  "approve_requests": {
-  "server#8191": {
-   "head_sha": "1a1299e4510930c83bd319cc782bb483ef4666ef",
-   "by": "marcelveldt",
-   "kind": "issue",
-   "id": 7194973334,
-   "time": "2026-11-26T14:34:23.102534+00:00"
-  },
   "server#8196": {
    "head_sha": "3e0893806216165ec935e058b3377d00e9667d53",
    "by": "marcelveldt",
