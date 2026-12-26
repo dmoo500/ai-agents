@@ -1,12 +1,12 @@
 [
  {
   "request_id": "server-9457-issue-8098577689",
-  "attempt": 1,
-  "time": "2026-12-26T17:13:13Z",
-  "talk_at": "2026-12-26T17:09:01Z",
+  "attempt": 2,
+  "time": "2026-12-26T17:22:04Z",
+  "talk_at": "2026-12-26T17:19:49Z",
   "action": "review",
   "requested_by": "marcelveldt",
-  "head_sha": "ab798b2d8c1ba91f8d384b31918ba17ff8f69270",
+  "head_sha": "a49571160eb654d9935f8bcc2503d6497ac61d36",
   "comments": [
    "issue-8098577689"
   ],
@@ -20,13 +20,11 @@
    "full_head": null,
    "mode": "full"
   },
-  "still_open": [
-   "[problem] music_assistant/providers/airplay_receiver/README.md:33: _handle_runner_exit unloads the whole provider with an error when shairport-sync exits before any of its output is read, and only restarts or gives up a single receiver after output was seen. The README says every exit is restarted a"
-  ],
-  "verdict": "almost-ready",
+  "still_open": [],
+  "verdict": "ready-to-merge",
   "posted": [],
   "said": {},
-  "outcome": "moved",
+  "outcome": "posting",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -35,7 +33,11 @@
    "ok": true
   },
   "open_points": [],
-  "backport_applies": false
+  "reused": [
+   "claude",
+   "grok",
+   "sage"
+  ]
  },
  {
   "request_id": "server-9457-issue-8098626322",
