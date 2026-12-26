@@ -1,0 +1,16 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "ebaaa7c407f87ee6d1d0a4ed4ae54569f98319da",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/oidc/README.md",
+   "line": 97,
+   "explanation": "The remote app callback applies only to sign-ins requesting `redirect_target=\"app\"`. Setup-flow tests started through Remote Access still use the server's External URL because `start_sign_in_test` does not request that target; clarify this exception so administrators register the correct callback for testing."
+  }
+ ],
+ "request_id": "server-9450-issue-8096357739",
+ "seconds": 15.777873301,
+ "credits": 31.4338
+}
