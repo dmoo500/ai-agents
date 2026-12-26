@@ -1,0 +1,44 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "2e10807231712ab7010faa3e969e3966ef538582",
+ "findings": [],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The password sign-in no longer trusts every private address, but it makes no token for an untrusted one until the request holds return_url_confirmed as the JSON value true. The sign-in page handles that answer by asking and posting again.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1464
+  },
+  {
+   "fact": "The sign-in page checks the address with the same function, host and configured URLs as the password sign-in, so the question is on the page whenever the login answer asks for it.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1386
+  },
+  {
+   "fact": "The callback that carries a token already asks for any address in the external category, so private addresses that are not the server's own now get the existing question.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1640
+  },
+  {
+   "fact": "The one-time code callback redirects without asking only for a trusted address and otherwise shows the existing question page, so a local address that is not trusted still has a way to finish.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1686
+  },
+  {
+   "fact": "The setup page has no question and refuses any address that is not trusted. This now includes other local addresses, which the PR description states as intended.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1808
+  },
+  {
+   "fact": "Starting a sign-in through auth/authorization_url only uses the validity result, not the category, so private addresses can still start one.",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 1266
+  }
+ ],
+ "unread": [],
+ "summary": "No open problems found. Local addresses that are not trusted now get the question before a token is handed over, and the new wording also fits a sign-in that returns to Home Assistant.",
+ "request_id": "server-9425-issue-8095001478",
+ "seconds": 82.103126301,
+ "credits": 105.36632
+}
