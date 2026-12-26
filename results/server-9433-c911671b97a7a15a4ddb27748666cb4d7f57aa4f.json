@@ -1,0 +1,22 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/players/state_updates.py",
+   "line": 241,
+   "explanation": "`_group_volume_nudge_base` prefers commanded member levels for two seconds, even after a speaker has confirmed the command. If the user then adjusts that speaker physically within those two seconds, Spotify receives the old target instead of the actual group volume, and target expiry triggers no corrective notification."
+  },
+  {
+   "severity": "minor",
+   "file": "tests/scenarios/test_live_source_volume.py",
+   "line": 15,
+   "explanation": "Move the private `_playing_group` helper below the public tests and shorten its docstring to one line to follow the repository's style guidelines."
+  }
+ ],
+ "request_id": "server-9433-issue-8094794964",
+ "seconds": 21.439700832,
+ "credits": 130.96696
+}
