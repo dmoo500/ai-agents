@@ -10,7 +10,7 @@
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "This is one read of a small local file inside a test. The event-loop rule protects audio playback on the running server, which this never touches, and many existing tests read files the same way. The production page is read with aiofiles.",
+    "reason": "This is a one-off read of a small local template inside a test. The event-loop rule protects the running server and its audio, which this test doesn't touch, and nothing can go wrong in normal use.",
     "file": "tests/controllers/webserver/test_sign_in_page.py",
     "line": 208
    },
@@ -20,9 +20,9 @@
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The private handler's docstring is longer than the one line the review guidelines ask for. It is style only and has no effect on behaviour.",
+    "reason": "The private handler's docstring grew from one line to several, while the team's guidelines ask for one line on private methods. Style only.",
     "file": "music_assistant/controllers/webserver/controller.py",
-    "line": 1400
+    "line": 1401
    },
    {
     "ids": [
@@ -30,7 +30,7 @@
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The comment only restates the condition and assignment right below it. It is style only.",
+    "reason": "The comment only restates the assignment under it, which the names already make clear. Style only.",
     "file": "music_assistant/helpers/resources/login.html",
     "line": 201
    },
@@ -40,51 +40,106 @@
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The private test helpers have multi-line docstrings with parameter lists where the guidelines ask for one line. It is style only.",
+    "reason": "The private test helpers have multi-line docstrings with parameter lists, while the team's guidelines ask for one line on private methods. Style only.",
     "file": "tests/controllers/webserver/test_sign_in_page.py",
-    "line": 213
+    "line": 217
    }
   ],
   "spec": [
    {
     "requirement": "backlog#185: a sign-in asks before it returns to another address on the local network, on the sign-in page too.",
     "status": "met",
-    "evidence": "music_assistant/controllers/webserver/controller.py:1464 and music_assistant/helpers/redirect_validation.py; covered by test_a_password_sign_in_asks_before_it_returns_to_another_address and test_the_callback_asks_before_it_returns_to_another_private_address"
+    "evidence": "music_assistant/controllers/webserver/controller.py:1464 withholds the token until the address is confirmed; covered by test_a_password_sign_in_asks_before_it_returns_to_another_address and test_the_callback_asks_before_it_returns_to_another_private_address."
    },
    {
     "requirement": "backlog#185: the legacy ?code=<jwt> hand-back stays for clients that send no challenge.",
     "status": "met",
-    "evidence": "music_assistant/controllers/webserver/controller.py:1650; covered by test_a_sign_in_without_a_challenge_asks_like_one_with_a_challenge"
+    "evidence": "music_assistant/controllers/webserver/controller.py:1646 still builds the token redirect for these clients; covered by test_a_sign_in_without_a_challenge_asks_like_one_with_a_challenge."
    },
    {
     "requirement": "backlog#185: /login without a return URL opens the app; /setup and /auth/login follow the code rule.",
     "status": "not-applicable",
-    "evidence": "A separate open checklist item that this PR does not claim to cover."
+    "evidence": "A separate open checklist item that this PR doesn't claim to cover."
+   },
+   {
+    "requirement": "backlog#185: AuthProvider base class, loaded before the server runs; an unload drops its pending logins.",
+    "status": "not-applicable",
+    "evidence": "Ticked in the backlog as delivered in server#7826."
+   },
+   {
+    "requirement": "backlog#185: the auth manager lists sign-in methods from loaded auth providers and signs in through them.",
+    "status": "not-applicable",
+    "evidence": "Ticked in the backlog as delivered in server#7872."
+   },
+   {
+    "requirement": "backlog#185: login_flow.py with pending logins, one-time codes, PKCE helpers, ExternalIdentity and AuthTransport.",
+    "status": "not-applicable",
+    "evidence": "Ticked in the backlog as delivered; the one-time codes came in server#9411."
+   },
+   {
+    "requirement": "backlog#185: callback base per transport and one fixed /auth/callback.",
+    "status": "not-applicable",
+    "evidence": "Ticked in the backlog as delivered in server#7873."
+   },
+   {
+    "requirement": "backlog#185: auth/authorization_url with code_challenge, redirect_target and purpose; return URL validated on the websocket path too.",
+    "status": "not-applicable",
+    "evidence": "Ticked in the backlog as delivered in server#9366 and server#9411."
+   },
+   {
+    "requirement": "backlog#185: /auth/callback hands back a one-time code when the client sent a challenge, and errors with the state.",
+    "status": "not-applicable",
+    "evidence": "Ticked in the backlog as delivered in server#9411."
+   },
+   {
+    "requirement": "backlog#185: auth/exchange, including completion over the remote data channel; code_verifier hidden in the API log.",
+    "status": "not-applicable",
+    "evidence": "Ticked in the backlog as delivered in server#9411."
+   },
+   {
+    "requirement": "backlog#185: the hass_auth provider replaces the in-core Home Assistant login.",
+    "status": "not-applicable",
+    "evidence": "Ticked in the backlog as delivered in server#7872."
+   },
+   {
+    "requirement": "backlog#185: hass_auth uses the app origin as client_id on remote sessions, and PKCE towards Home Assistant on every sign-in.",
+    "status": "not-applicable",
+    "evidence": "Ticked in the backlog as delivered in server#7872."
    },
    {
     "requirement": "backlog#185: the server's own sign-in pages look like the other server pages and say what to do next.",
     "status": "not-applicable",
-    "evidence": "Delivered by server#9428, which this PR is stacked on."
+    "evidence": "Ticked in the backlog as delivered in server#9428, which this PR is stacked on."
    },
    {
-    "requirement": "backlog#185: the other checked items (AuthProvider base class, sign-in methods from providers, login_flow.py, callback base and /auth/callback, auth/authorization_url, auth/exchange, the hass_auth provider and its PKCE, test_login_flow.py).",
+    "requirement": "backlog#185: tests in tests/controllers/webserver/test_login_flow.py.",
     "status": "not-applicable",
-    "evidence": "Delivered by the earlier PRs named in the backlog item; outside this PR's scope."
+    "evidence": "Already ticked in the backlog; this PR adds its own tests in test_sign_in_page.py and test_auth_provider.py."
    },
    {
-    "requirement": "backlog#185: the work that moves to #299 (Home Assistant over Remote Access).",
+    "requirement": "backlog#123: route onboarding at /onboarding, with the trigger in App.vue.",
     "status": "not-applicable",
-    "evidence": "The backlog item moves this work to #299."
+    "evidence": "backlog#123 appears only as an example in the PR template's hidden comment; this is frontend work."
    },
    {
-    "requirement": "backlog#123: wizard page at /onboarding (all checklist items).",
+    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress; ?step= deep-links a step.",
     "status": "not-applicable",
-    "evidence": "The number appears only in the example text of the PR template; this PR does not link that item as its own."
+    "evidence": "backlog#123 appears only as an example in the PR template's hidden comment; this is frontend work."
+   },
+   {
+    "requirement": "backlog#123: a step that adds a provider opens the existing AddProviderDialog; at most one dialog is open.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only as an example in the PR template's hidden comment; this is frontend work."
+   },
+   {
+    "requirement": "backlog#123: shadcn/Tailwind from src/components/ui only, no new Vuetify.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only as an example in the PR template's hidden comment; this is frontend work."
    }
   ],
   "human_points": [
    {
-    "point": "Someone who opens Music Assistant at the server's local IP can be asked for confirmation when the base URL differs.",
+    "point": "Someone who opens Music Assistant at another address of the server than its base URL or External URL is asked for confirmation.",
     "raised_by": [
      "review-5057855044"
     ],
@@ -94,11 +149,13 @@
     "status": "waived"
    },
    {
-    "point": "The sign-in test helper should use the real callback address as Host, with a test where the app's address differs from the base URL.",
+    "point": "The sign-in test helper should take the callback's Host from the pending sign-in, with a test where the app's address differs from the base URL.",
     "raised_by": [
      "review-5057855048"
     ],
-    "settled_by": [],
+    "settled_by": [
+     "pullreview-6511371060"
+    ],
     "status": "addressed"
    },
    {
@@ -106,7 +163,9 @@
     "raised_by": [
      "review-5060904279"
     ],
-    "settled_by": [],
+    "settled_by": [
+     "pullreview-6515005945"
+    ],
     "status": "addressed"
    }
   ],
@@ -118,7 +177,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This looks good. The tests cover confirmation before returning to an unrecognised local address, including after a password sign-in, when the server waits for the user's consent before creating a sign-in token.\n\nThe earlier issues with the sign-in tests and confirmation wording are fixed. We've also accepted that asking for confirmation on other addresses of the server is intentional.\n\nA maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good. The tests confirm that users are asked before a sign-in returns to an unrecognised local address and that a password sign-in waits for their consent before creating a sign-in token.\n\nThe earlier issues with the sign-in tests and confirmation wording are fixed. We've accepted that asking for confirmation on other addresses of the server is intentional, as the PR description now explains.\n\nA maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -132,9 +191,9 @@
     "draft": null
    }
   },
-  "summary": "No requested changes: the linked backlog item is met and only minor style points remain. The earlier points are fixed or waived."
+  "summary": "No changes needed: the linked backlog item is met and tested, and the earlier points are fixed or waived. Only minor style remarks remain."
  },
- "request_id": "server-9425-issue-8098230568",
- "seconds": 51.81194496299999,
- "credits": 53.94894
+ "request_id": "server-9425-refresh-e01495b1a061-2612261650",
+ "seconds": 53.576033319000004,
+ "credits": 50.53966
 }
