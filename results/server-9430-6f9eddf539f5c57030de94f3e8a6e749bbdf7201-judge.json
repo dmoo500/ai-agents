@@ -10,9 +10,9 @@
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "_get_flow_position calls _keep_detached_position on every flow-mode update, so the field holds a running position, not only the one from a detach. The comment and name are slightly misleading, but behaviour is not affected.",
-    "file": "music_assistant/controllers/player_queues/state.py",
-    "line": 170
+    "reason": "The unavailable state maps to idle, so a detach right after it saves paused=False and the time away is counted if the player returns paused without a position. This needs a paused player, that state arriving before the connection drops, and a resume in the same stream, so it is a narrow case.",
+    "file": "music_assistant/controllers/player_queues/playback_tracker.py",
+    "line": 626
    },
    {
     "ids": [
@@ -20,7 +20,7 @@
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "Only the Alexa player marks a paused position as reliable, and its reported position is used directly while it is there. A new Alexa player object starts idle and skips position corrections while idle, so it does not come back paused or playing without a position. Home Assistant players never mark their paused position as reliable.",
+    "reason": "While attached, a reported position is used directly, so the saved one only matters after a return without a position. Only the Alexa provider marks paused positions as reliable, and a newly created Alexa player starts idle and skips position correction while idle, so it does not resume tracking from the saved estimate.",
     "file": "music_assistant/providers/alexa/__init__.py",
     "line": 645
    },
@@ -30,9 +30,9 @@
     ],
     "decision": "downgraded",
     "severity": "minor",
-    "reason": "Existing flow tests already cover a reported position winning over the saved one, including 0 s (test_flow_position_jump.py, test_flow_restart_after_end.py). Only the session check lacks a direct test. It is a plain ID comparison, and a Home Assistant player reports 0 s when Music Assistant starts a new stream on it.",
-    "file": "music_assistant/controllers/player_queues/playback_tracker.py",
-    "line": 1526
+    "reason": "Existing flow tests already cover a reported position winning over a later saved one, such as the correction from the second track back to 90 s in the first. The session check has no test of its own, but it is a plain comparison and a new playback gets a new session id, so an extra test is optional.",
+    "file": "tests/controllers/player_queues/test_flow_position_jump.py",
+    "line": 178
    },
    {
     "ids": [
@@ -50,7 +50,7 @@
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The new private test helper sits above public tests and has a parameter list in its docstring. It is placed next to the file's existing private helpers, so this is style only.",
+    "reason": "The new private test helper sits above public tests and has a multi-line docstring with a parameter list. This is style only, and the file already has other private helpers in the same place.",
     "file": "tests/scenarios/test_attach_detach.py",
     "line": 232
    },
@@ -60,9 +60,9 @@
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The comment adds little to the field name `paused`. This is an optional cleanup.",
+    "reason": "The comment adds little to the field name it sits above.",
     "file": "music_assistant/controllers/player_queues/state.py",
-    "line": 88
+    "line": 87
    },
    {
     "ids": [
@@ -70,43 +70,41 @@
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The detach hook can overwrite a saved paused=True with False when the player reads idle at that moment, so the time away would be counted. It needs a paused player that turns unavailable just before the detach and then returns paused without a position. Nothing in the code shows that this sequence happens in normal use.",
+    "reason": "The flow position lookup refreshes this value on every call, not only on a detach, so the comment and name describe it too narrowly. Behaviour is not affected.",
     "file": "music_assistant/controllers/player_queues/playback_tracker.py",
-    "line": 626
+    "line": 634
    }
   ],
   "spec": [
    {
-    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now, with the trigger in `App.vue` routing there instead of `/settings`.",
+    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now, with the trigger in `App.vue` routing there.",
     "status": "not-applicable",
-    "evidence": "The PR does not link this item: backlog#123 appears only as an example in the PR template's hidden comment. This is a server playback fix."
+    "evidence": "backlog#123 appears only as an example in the PR template's comment; this PR fixes support issue 7658."
    },
    {
     "requirement": "The page renders the current step inline with back, next, skip and progress, without `KeepAlive`, and `?step=` deep-links a step.",
     "status": "not-applicable",
-    "evidence": "The PR does not link this item: backlog#123 appears only as an example in the PR template's hidden comment."
+    "evidence": "Unrelated frontend item, named only in the PR template's example comment."
    },
    {
-    "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, which hands over to `SetupFlowDialog`, with at most one dialog open on top of the page.",
+    "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, with at most one dialog open on top of the page.",
     "status": "not-applicable",
-    "evidence": "The PR does not link this item: backlog#123 appears only as an example in the PR template's hidden comment."
+    "evidence": "Unrelated frontend item, named only in the PR template's example comment."
    },
    {
     "requirement": "shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
     "status": "not-applicable",
-    "evidence": "The PR does not link this item: backlog#123 appears only as an example in the PR template's hidden comment."
+    "evidence": "Unrelated frontend item, named only in the PR template's example comment."
    }
   ],
   "human_points": [
    {
-    "point": "Hold the saved position while the player is paused, count on from there when playback resumes, and test pauses before and after the player reconnects.",
+    "point": "Do not count paused time as playback when a player reconnects without a position, and test pauses before and after the reconnect.",
     "raised_by": [
-     "pullreview-6514948335",
-     "review-5060934482"
+     "review-5060934482",
+     "pullreview-6514948335"
     ],
-    "settled_by": [
-     "pullreview-6515107208"
-    ],
+    "settled_by": [],
     "status": "addressed"
    }
   ],
@@ -118,7 +116,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This looks good. The queue stays on the right track when a player keeps playing through a Home Assistant restart and reconnects without reporting its position.\n\nThe earlier pause issue is fixed. The queue now holds its position while paused, and the tests cover pauses both before the player disconnects and after it reconnects.\n\nNo changes requested. A maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good. The queue stays on the right track when a player keeps playing through a Home Assistant restart and reconnects without reporting its position.\n\nThe earlier pause issue is fixed. The queue no longer counts paused time as playback, and the tests cover pauses both before the player disconnects and after it reconnects.\n\nNo changes requested. A maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -132,9 +130,9 @@
     "draft": null
    }
   },
-  "summary": "No critical issues or problems remain, only optional minor points. The earlier pause issue is fixed, and the author reports a green lab run on this commit."
+  "summary": "No changes are needed: the fix holds up against the code and the earlier pause problem is resolved. Only optional minor points remain."
  },
- "request_id": "server-9430-issue-8098084981",
- "seconds": 72.595380092,
- "credits": 63.44354
+ "request_id": "server-9430-refresh-6f9eddf539f5-2612261643",
+ "seconds": 63.925452336000006,
+ "credits": 65.66182
 }
