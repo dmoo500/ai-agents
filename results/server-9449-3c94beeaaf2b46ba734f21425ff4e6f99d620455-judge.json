@@ -1,0 +1,74 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "3c94beeaaf2b46ba734f21425ff4e6f99d620455",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "A1",
+     "B1",
+     "C1"
+    ],
+    "decision": "confirmed",
+    "severity": "problem",
+    "reason": "query_text_engine re-raises every ordinary engine error as ResourceTemporarilyUnavailable, which is in TRANSIENT_ERRORS. A rejected prompt (InvalidDataError) or an empty Home Assistant reply (MusicAssistantError) therefore pauses the text engine for 15 minutes and counts as an outage (7 retries instead of 3), even with backoff_time 0. Before, these only backed off the one playlist. Expired deadlines already counted as transient, so that part is unchanged.",
+    "file": "music_assistant/providers/playlist_metadata/ai.py",
+    "line": 955
+   },
+   {
+    "ids": [
+     "C2"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The private method's one-line docstring grew into a parameter list, which the team's review guidelines flag as minor.",
+    "file": "music_assistant/providers/playlist_metadata/ai.py",
+    "line": 1250
+   },
+   {
+    "ids": [
+     "C3"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The private method's one-line docstring grew into a parameter list, which the team's review guidelines flag as minor.",
+    "file": "music_assistant/providers/playlist_metadata/ai.py",
+    "line": 1319
+   }
+  ],
+  "spec": [],
+  "human_points": [],
+  "hardware": {
+   "needed": false,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! The shared approach makes sense, but there's one regression in how playlist metadata handles errors.\n\n**Requested changes**\n\n1. [PROBLEM] A failed request for one playlist can now pause descriptions and cover generation for all playlists (see the comment on `playlist_metadata/ai.py`).\n\nReply here if you'd like the technical details on any of these.",
+  "inline": [
+   {
+    "file": "music_assistant/providers/playlist_metadata/ai.py",
+    "line": 955,
+    "body": "[PROBLEM] A rejected prompt or an empty reply from Home Assistant now counts as an outage, even when the shared call says there's no need to wait. That pauses descriptions and covers that need a visual concept for all playlists using that engine for 15 minutes, and gives the affected playlist up to 7 retries instead of 3. Keep these failures local to the playlist, including in `_concept` and `_preview_description`, reserve the engine-wide pause for connection failures and rate limits, and add a test where the engine raises `InvalidDataError`.",
+    "suggestion": null
+   }
+  ],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "",
+   "bugfix": false,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "",
+    "draft": null
+   }
+  },
+  "summary": "One problem: a failure for a single playlist now counts as a text engine outage and pauses AI descriptions and concept-based covers for all playlists. The two other confirmed points are minor docstring style."
+ },
+ "request_id": "server-9449-issue-8094675119",
+ "seconds": 38.459597110999994,
+ "credits": 47.08008
+}
