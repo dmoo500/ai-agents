@@ -2989,9 +2989,9 @@
  },
  "server#9425": {
   "fingerprint": [
-   "2026-12-26T14:22:56Z",
+   "2026-12-26T14:26:40Z",
    "2e10807231712ab7010faa3e969e3966ef538582",
-   "e8f97a4503bceb4b5da7c27cf1ad44dfb7d1c734",
+   "26923c76eb68be4b230482e331a75f3e6d6ad857",
    false,
    null,
    null,
@@ -3002,7 +3002,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:24:04.049185+00:00",
+  "read_at": "2026-12-26T14:27:12.520991+00:00",
   "item": null,
   "support": false
  },
