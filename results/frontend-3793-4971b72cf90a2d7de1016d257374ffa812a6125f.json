@@ -1,0 +1,22 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "4971b72cf90a2d7de1016d257374ffa812a6125f",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "src/helpers/sign_in_methods.ts",
+   "line": 49,
+   "explanation": "A listed identity provider without a name silently loses its sign-in badge because `AuthProvider.name` is optional. Fall back to the configured provider ID, as `formatMethodChoice` already does, while still excluding providers that are no longer listed."
+  },
+  {
+   "severity": "problem",
+   "file": "src/helpers/sign_in_methods.ts",
+   "line": 62,
+   "explanation": "Requiring an email to show \u201cNo active sign-in\u201d hides that warning for passwordless accounts whose email an administrator clears and whose last identity is unlinked. An explicitly empty `login_methods` list indicates no active sign-in regardless of the email address; the new tests currently enforce the omission."
+  }
+ ],
+ "request_id": "frontend-3793-issue-8095620256",
+ "seconds": 22.913428921999994,
+ "credits": 49.60852
+}
