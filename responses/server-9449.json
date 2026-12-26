@@ -1,0 +1,39 @@
+[
+ {
+  "request_id": "server-9449-issue-8094675119",
+  "attempt": 1,
+  "time": "2026-12-26T14:00:39Z",
+  "talk_at": "2026-12-26T13:55:51Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "3c94beeaaf2b46ba734f21425ff4e6f99d620455",
+  "comments": [
+   "issue-8094675119"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": null,
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/providers/playlist_metadata/ai.py:955: query_text_engine re-raises every ordinary engine error as ResourceTemporarilyUnavailable, which is in TRANSIENT_ERRORS. A rejected prompt (InvalidDataError) or an empty Home Assistant reply (MusicAssistantError) therefore pauses the t"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
+ }
+]
