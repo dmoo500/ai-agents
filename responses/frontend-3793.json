@@ -52,7 +52,7 @@
  {
   "request_id": "frontend-3793-issue-8095252332",
   "attempt": 1,
-  "time": "2026-12-26T14:32:20Z",
+  "time": "2026-12-26T14:32:28Z",
   "talk_at": "2026-12-26T14:27:29Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -67,16 +67,22 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": "c3c592e80e518c2a9c70426bd7f86a8af92a2ba1",
+   "full_head": "a8884985a67348848d2ffa3c1033a8feb6485aa0",
    "mode": "full"
   },
   "still_open": [
    "[problem] src/helpers/sign_in_methods.ts:62: Still open from the earlier review. login_methods only holds sign-ins that work right now, so it is also empty when a linked provider is disabled. The label changed from \"Not signed in yet\" to \"No linked sign-in\", which is still wrong for a user whose acc"
   ],
   "verdict": "almost-ready",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/frontend/pull/3793#pullrequestreview-6515077520"
+  ],
+  "said": {
+   "review": [
+    "[problem] src/helpers/sign_in_methods.ts:62: Still open from the earlier review. login_methods only holds sign-ins that work right now, so it is also empty when a linked provider is disabled. The label changed from \"Not signed in yet\" to \"No linked sign-in\", which is still wrong for a user whose acc"
+   ]
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "hardware": {
@@ -91,6 +97,13 @@
     ],
     "team": false
    }
-  ]
+  ],
+  "blocked": [
+   "the review doesn't find it ready to merge",
+   "a point in the conversation is still open",
+   "PR must be open and not a draft",
+   "L and XL frontend PRs are never auto-approved"
+  ],
+  "backport_applies": false
  }
 ]
