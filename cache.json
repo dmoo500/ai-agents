@@ -920,42 +920,6 @@
   "item": null,
   "support": false
  },
- "frontend#3797": {
-  "fingerprint": [
-   "2026-12-26T17:40:16Z",
-   "0d2177bb4078ce0377f0e9c937053cd6e2ac60e6",
-   "110ac987da42eea98c2efb147149f5ae59e322c4",
-   false,
-   null,
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T17:41:32.148998+00:00",
-  "item": {
-   "pr": "frontend#3797",
-   "url": "https://github.com/music-assistant/frontend/pull/3797",
-   "untrusted_title": "Move the connection logic of the login page into composables",
-   "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T17:37:26+00:00",
-   "verdict": "ready-to-merge",
-   "size": "XL",
-   "flags": [],
-   "head_sha": "0d2177bb4078ce0377f0e9c937053cd6e2ac60e6"
-  },
-  "support": false
- },
  "frontend#3799": {
   "fingerprint": [
    "2026-12-26T17:26:43Z",
@@ -1487,7 +1451,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:44:05.432357+00:00",
+  "read_at": "2026-12-26T17:44:25.403038+00:00",
   "item": {
    "pr": "mobile-app#1628",
    "url": "https://github.com/music-assistant/mobile-app/pull/1628",
@@ -1521,7 +1485,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:44:05.432357+00:00",
+  "read_at": "2026-12-26T17:44:25.403038+00:00",
   "item": {
    "pr": "mobile-app#1629",
    "url": "https://github.com/music-assistant/mobile-app/pull/1629",
@@ -1623,7 +1587,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:44:05.432357+00:00",
+  "read_at": "2026-12-26T17:44:25.403038+00:00",
   "item": {
    "pr": "mobile-app#1632",
    "url": "https://github.com/music-assistant/mobile-app/pull/1632",
@@ -1799,7 +1763,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:44:05.432357+00:00",
+  "read_at": "2026-12-26T17:44:25.403038+00:00",
   "item": {
    "pr": "mobile-app#1637",
    "url": "https://github.com/music-assistant/mobile-app/pull/1637",
@@ -2058,20 +2022,22 @@
  },
  "models#546": {
   "fingerprint": [
-   "2026-12-26T17:39:58Z",
+   "2026-12-26T17:43:57Z",
    "09c455d6fd2c3c114b89f317ff00b4869bd196ca",
-   "c1ecd72ab0cc8d6d40d9d4ac5bb828434420489e",
+   "d63df384eab2beba1e39180c3ac9e366c51838bb",
    false,
+   "09c455d6fd2c3c114b89f317ff00b4869bd196ca",
    null,
    null,
    null,
-   null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T17:41:32.148998+00:00",
+  "read_at": "2026-12-26T17:44:25.403038+00:00",
   "item": {
    "pr": "models#546",
    "url": "https://github.com/music-assistant/models/pull/546",
@@ -2082,7 +2048,7 @@
    "who": [
     "maintainers"
    ],
-   "since": "2026-12-26T17:39:30+00:00",
+   "since": "2026-12-26T17:43:47+00:00",
    "verdict": "ready-to-merge",
    "size": "S",
    "flags": [],
@@ -3052,12 +3018,14 @@
    null,
    null,
    null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T17:43:27.981656+00:00",
+  "read_at": "2026-12-26T17:44:25.403038+00:00",
   "item": null,
   "support": false
  },
