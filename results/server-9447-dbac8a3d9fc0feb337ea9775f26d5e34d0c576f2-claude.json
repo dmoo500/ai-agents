@@ -1,0 +1,54 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "dbac8a3d9fc0feb337ea9775f26d5e34d0c576f2",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 2090,
+   "explanation": "The music source check now also runs when the given role is the one the user already has; before, update_user_role returned early for an unchanged role. If a custom role lost config.providers.own while a holder owns a source (which update_role allows), any update of that user that includes its current role, such as a new display name, fails with role_can_not_own_music_sources.",
+   "fix": "Only run this check when role differs from target_user.role, and add a test for an update with an unchanged role."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 2096,
+   "explanation": "The password is written before update_user_role checks for the last administrator. If the only administrator sends a new password with a lower role, the call fails with last_admin but the password has already changed, so a retry with the old current password is refused too; the description says a refused update leaves the account as it was.",
+   "fix": "Check for the last administrator before writing the password when the role changes, keep the locked check in update_user_role, and add a test for this combination."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "_user_from_row now needs the has_password column. All its callers (get_user, list_users, update_user_role, disable_user, delete_user) read their row through USER_ROWS_QUERY, so none passes a plain users row.",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 3056
+  },
+  {
+   "fact": "_exchange_join_code now returns the token and the user instead of only the token. Its only caller outside the tests is exchange_join_code, which unpacks both.",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 2403
+  },
+  {
+   "fact": "BuiltinLoginProvider.change_password can now raise RateLimited. Its only caller outside the tests is _update_profile_password, which lets the error reach the API client and documents it.",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 3239
+  },
+  {
+   "fact": "The last sign-in guard keeps its rule: _get_sign_in_method_id returns an id in the same cases where _can_sign_in returned True, including a Home Assistant account in the add-on.",
+   "file": "music_assistant/controllers/webserver/identities.py",
+   "line": 385
+  },
+  {
+   "fact": "The new current_password argument is hidden in the API message logs, because every key that ends in password is redacted.",
+   "file": "music_assistant/helpers/api.py",
+   "line": 67
+  }
+ ],
+ "unread": [],
+ "summary": "Two problems, both in auth/user/update: sending an unchanged role can now be refused, and a last-administrator refusal still changes the password. The API schema bump from 143 to 144 is in place, and no database migration is added.",
+ "request_id": "server-9447-issue-8094378833",
+ "seconds": 105.339335664,
+ "credits": 112.72018
+}
