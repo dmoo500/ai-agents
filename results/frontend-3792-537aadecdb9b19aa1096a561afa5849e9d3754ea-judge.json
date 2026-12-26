@@ -12,7 +12,7 @@
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "Already raised on this same commit, and a maintainer waived it: the default stays. A server that leaves out has_password also ignores current_password, so any text in that field lets the change through and nobody is stuck. It is not a critical or security issue, so the waiver holds.",
+    "reason": "Already raised on this same commit and waived by a maintainer, who is keeping the default: a server that leaves out has_password also ignores current_password, so nobody gets stuck.",
     "file": "src/helpers/users.ts",
     "line": 15
    },
@@ -22,83 +22,92 @@
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "Not plausible in normal use. Signing out reloads the page or returns to the companion app's launcher, which drops the queued change, and a reconnect signs in again with the same stored token. The queue only waits for short preference writes, and a dropped connection rejects those.",
+    "reason": "Not plausible in normal use: signing out clears the session and reloads the page (or hands over to the companion app), and a reconnect signs in again with the same stored token. Another account would have to be signed in within the same page during the short wait for a preference write.",
     "file": "src/plugins/auth.ts",
-    "line": 292
+    "line": 326
    }
   ],
   "spec": [
    {
     "requirement": "backlog#186: a self password change asks the current password",
     "status": "met",
-    "evidence": "Frontend part: src/components/profile/PasswordSettings.vue:25 asks for it and line 168 sends it; covered by tests/components/profile/PasswordSettings.test.ts and tests/plugins/api/index.test.ts. The PR leaves the server check to a follow-up."
+    "evidence": "Frontend part: src/components/profile/PasswordSettings.vue:25 asks for it and line 168 sends it; covered by tests/components/profile/PasswordSettings.test.ts. The PR leaves the server check to a follow-up."
    },
    {
     "requirement": "backlog#186: auth/user/create without a password, has_password, login_methods on auth/users, e-mail editable by admins only",
     "status": "not-applicable",
-    "evidence": "Server work outside this PR. The profile already reads has_password when it is sent (src/helpers/users.ts:15)."
+    "evidence": "Server work outside this PR; the frontend only reads has_password in src/helpers/users.ts:15."
    },
    {
-    "requirement": "backlog#186: auth.db v7 with users.email, user_identities, delete and prune lists, idempotent migration",
+    "requirement": "backlog#186: accounts get an e-mail and linked identities, attached by issuer and subject, verified e-mail or explicit link, never by username",
     "status": "not-applicable",
-    "evidence": "Server work, ticked as done in server#9366."
+    "evidence": "Server work outside this PR."
    },
    {
-    "requirement": "backlog#186: resolve_federated_user by subject, explicit link or verified e-mail, with account creation",
+    "requirement": "backlog#186: admins can create an account without a password and switch password sign-in off once an admin has a linked identity",
     "status": "not-applicable",
-    "evidence": "Server work, ticked as done in server#9366."
+    "evidence": "Outside this PR, which covers only changing or setting your own password."
+   },
+   {
+    "requirement": "backlog#186: auth.db v7 with users.email, user_identities, delete and prune lists, and an idempotent migration",
+    "status": "not-applicable",
+    "evidence": "Server work, ticked in the backlog item as done in server#9366."
+   },
+   {
+    "requirement": "backlog#186: resolve_federated_user",
+    "status": "not-applicable",
+    "evidence": "Server work, ticked in the backlog item as done in server#9366."
    },
    {
     "requirement": "backlog#186: auth/user/identities and auth/user/identity/unlink with the last-method guard",
     "status": "not-applicable",
-    "evidence": "Server work, ticked as done in server#9416."
+    "evidence": "Server work, ticked in the backlog item as done in server#9416."
    },
    {
     "requirement": "backlog#186: sign-in policy commands, guard, fail-open and admins-only break-glass",
     "status": "not-applicable",
-    "evidence": "Server work outside this PR's stated scope."
+    "evidence": "Server work outside this PR."
    },
    {
     "requirement": "backlog#186: auth/signin_methods plus an update event; auth/providers gains name and icon",
     "status": "not-applicable",
-    "evidence": "Server work outside this PR's stated scope."
+    "evidence": "Server work outside this PR."
    },
    {
     "requirement": "backlog#186: next free API_SCHEMA_VERSION",
     "status": "not-applicable",
-    "evidence": "A server constant; this is a frontend PR."
+    "evidence": "Server work outside this PR."
    },
    {
-    "requirement": "backlog#186: tests for migration, linking matrix and policy",
+    "requirement": "backlog#186: tests for the migration, linking matrix and policy",
     "status": "not-applicable",
-    "evidence": "Server tests outside this PR's stated scope."
+    "evidence": "Server tests outside this PR."
    },
    {
-    "requirement": "backlog#123: route onboarding at /onboarding, requiresAdmin, with the App.vue trigger routed to it",
+    "requirement": "backlog#123: route onboarding at /onboarding",
     "status": "not-applicable",
-    "evidence": "The PR covers the password card and user management, not the onboarding wizard."
+    "evidence": "backlog#123 appears only as an example in the PR template's comment; this PR does not touch onboarding."
    },
    {
-    "requirement": "backlog#123: the page renders the current step inline with back, next, skip, progress and ?step= deep links",
+    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress",
     "status": "not-applicable",
-    "evidence": "The PR does not touch the onboarding wizard."
+    "evidence": "backlog#123 appears only as an example in the PR template's comment."
    },
    {
-    "requirement": "backlog#123: a step that adds a provider opens AddProviderDialog, with at most one dialog open",
+    "requirement": "backlog#123: a step that adds a provider opens the existing AddProviderDialog",
     "status": "not-applicable",
-    "evidence": "The PR does not touch the onboarding wizard."
+    "evidence": "backlog#123 appears only as an example in the PR template's comment."
    },
    {
-    "requirement": "backlog#123: shadcn/Tailwind from src/components/ui only, no new Vuetify",
+    "requirement": "backlog#123: shadcn/Tailwind only, no new Vuetify",
     "status": "not-applicable",
-    "evidence": "This requirement is for the onboarding wizard, which the PR does not touch."
+    "evidence": "backlog#123 appears only as an example in the PR template's comment."
    }
   ],
   "human_points": [
    {
-    "point": "Make has_password required in User and remove the default that treats a missing value as having a password.",
+    "point": "A missing has_password is treated as having a password; make the field required and drop the default.",
     "raised_by": [
-     "pullreview-6514749099",
      "review-5060766617"
     ],
     "settled_by": [
@@ -113,7 +122,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This looks good, and the tests cover both changing a password and setting one for the first time. Your explanation clears up our earlier concern about older servers, so we're happy to keep the `has_password` default.\n\nNo changes requested. A maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good and covers the frontend part of music-assistant/backlog#186. We've agreed to keep the `has_password` fallback, so there are no outstanding changes.\n\nA maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -123,13 +132,13 @@
    "breaking": false,
    "held": false,
    "board": {
-    "covers": "The frontend part of music-assistant/backlog#186: changing your own password asks for the current one, and an account without a password can set one.",
+    "covers": "The frontend part of backlog#186's self password change: the profile asks for the current password, and an account without one can set it there.",
     "draft": null
    }
   },
-  "summary": "No changes requested: the has_password default was waived by a maintainer, and the account-switch concern is not plausible in normal use. The frontend part of backlog#186 is met."
+  "summary": "No requested changes: the has_password default was already waived by a maintainer, and the account-switch concern is not plausible in normal use. The frontend part of the linked backlog item is met."
  },
- "request_id": "frontend-3792-issue-8094510502",
- "seconds": 64.512681039,
- "credits": 53.22798
+ "request_id": "frontend-3792-push-537aadecdb9b",
+ "seconds": 44.610919280999994,
+ "credits": 48.12596
 }
