@@ -1,5 +1,20 @@
 {
- "pushes": {},
+ "pushes": {
+  "server-9341-push-0b0664fd4b36": {
+   "repo": "server",
+   "pr": 9341,
+   "action": "push",
+   "head_sha": "0b0664fd4b367b7be0fcd7e98323af12b981cc10",
+   "requested_by": "",
+   "comments": [],
+   "status": "pending",
+   "attempt": 0,
+   "queued_at": "2026-12-26T14:42:24.336508+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0
+  }
+ },
  "starts": [
   {
    "key": "server#8894",
@@ -5677,15 +5692,6 @@
    "server": "2026-12-22T19:41:25.937531+00:00"
   },
   "prs": {
-   "server#9405": {
-    "head": "d03b0c225140e4a7da0a4442edb2114fc42d17ea",
-    "digest": "d7a2217f3a1a42f2",
-    "status": "known",
-    "kind": "bugfix",
-    "reviews": 0,
-    "votes": null,
-    "at": "2026-12-25T07:20:37.211597+00:00"
-   },
    "server#9441": {
     "head": "07f3e15a059566ebb9d1fd096e5fe63e3e96fa36",
     "digest": "5ff03f680727fcf8",
