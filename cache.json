@@ -2448,7 +2448,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:45:08.281567+00:00",
+  "read_at": "2026-12-26T17:46:18.141480+00:00",
   "item": {
    "pr": "server#8894",
    "url": "https://github.com/music-assistant/server/pull/8894",
@@ -2885,23 +2885,38 @@
  },
  "server#9263": {
   "fingerprint": [
-   "2026-12-26T17:19:32Z",
-   "00e6cb62a64292817759e6a2ceea542ba4b1e946",
+   "2026-12-26T17:45:17Z",
+   "3f1e452d12298c86577069b884d98c3cf8d9dd8b",
    "52ed77a643659a77c5280d2e0a61b5854b12568d",
    false,
    null,
    null,
    null,
    null,
-   [
-    "done"
-   ],
+   [],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T17:20:04.540492+00:00",
-  "item": null,
+  "read_at": "2026-12-26T17:46:18.141480+00:00",
+  "item": {
+   "pr": "server#9263",
+   "url": "https://github.com/music-assistant/server/pull/9263",
+   "untrusted_title": "Support word-level lyrics",
+   "author": "Schnurzel700",
+   "needs": "answer-author",
+   "why": "The author wrote something that nobody has answered yet.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T17:45:17+00:00",
+   "verdict": null,
+   "size": "XL",
+   "flags": [
+    "first-time-contributor"
+   ],
+   "head_sha": "3f1e452d12298c86577069b884d98c3cf8d9dd8b"
+  },
   "support": false
  },
  "server#9273": {
