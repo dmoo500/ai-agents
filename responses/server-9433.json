@@ -204,7 +204,7 @@
  {
   "request_id": "server-9433-issue-8097906848",
   "attempt": 1,
-  "time": "2026-12-26T16:36:58Z",
+  "time": "2026-12-26T16:37:01Z",
   "action": "reply",
   "requested_by": "marcelveldt",
   "head_sha": "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
@@ -213,8 +213,8 @@
   ],
   "writer": "ok",
   "credits": 9.26716,
-  "outcome": "posting",
-  "summary": "",
+  "outcome": "done",
+  "summary": "Writer: Maintainer reported passing lab tests with real Spotify and two Squeezelite players. No reply needed.",
   "still_open": [],
   "posted": []
  }
