@@ -1,0 +1,22 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "5950876794c3020d7c0e126d061f42746acbcd24",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/ai/controller.py",
+   "line": 144,
+   "explanation": "The background gate consumes both rate-limit slots before checking whether the engine still exists. If a plugin is unloaded while requests are queued, those requests consume quota without making calls and can keep the remaining queue waiting for additional minutes; validate availability before committing the slots."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/playlist_metadata/ai.py",
+   "line": 1250,
+   "explanation": "The expanded private-method docstring for `_write_description` includes a parameter list despite the project's one-line convention for private methods. Keep the concise description, and apply the same convention to `_concept` below."
+  }
+ ],
+ "request_id": "server-9449-issue-8094946949",
+ "seconds": 19.724603072000008,
+ "credits": 50.04872
+}
