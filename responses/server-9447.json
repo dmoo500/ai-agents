@@ -66,7 +66,7 @@
  {
   "request_id": "server-9447-issue-8094627453",
   "attempt": 1,
-  "time": "2026-12-26T13:58:26Z",
+  "time": "2026-12-26T13:58:39Z",
   "talk_at": "2026-12-26T13:53:11Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -81,16 +81,22 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": "dbac8a3d9fc0feb337ea9775f26d5e34d0c576f2",
+   "full_head": "faf500e02370572aafe9e57d789c3095ebdf2b1a",
    "mode": "full"
   },
   "still_open": [
    "[problem] music_assistant/controllers/webserver/auth.py:2202: unlink_provider deletes the builtin row without checking whose it is or whether another sign-in is left. A caller with users.manage can remove their own password and then set a new one without current_password, because has_password is the"
   ],
   "verdict": "almost-ready",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9447#pullrequestreview-6514876168"
+  ],
+  "said": {
+   "review": [
+    "[problem] music_assistant/controllers/webserver/auth.py:2202: unlink_provider deletes the builtin row without checking whose it is or whether another sign-in is left. A caller with users.manage can remove their own password and then set a new one without current_password, because has_password is the"
+   ]
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -98,6 +104,25 @@
    "needed": false,
    "ok": true
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "the review doesn't find it ready to merge",
+   "PR must be open and not a draft",
+   "music_assistant/constants.py is outside providers",
+   "music_assistant/controllers/webserver/README.md is outside providers",
+   "music_assistant/controllers/webserver/auth.py is outside providers",
+   "music_assistant/controllers/webserver/controller.py is outside providers",
+   "music_assistant/controllers/webserver/helpers/auth_providers.py is outside providers",
+   "music_assistant/controllers/webserver/identities.py is outside providers",
+   "music_assistant/strings.json is outside providers",
+   "music_assistant/translations/en.json is outside providers",
+   "tests/controllers/webserver/test_auth_identities.py is outside providers",
+   "tests/controllers/webserver/test_auth_provider.py is outside providers",
+   "tests/controllers/webserver/test_provider_pages.py is outside providers",
+   "tests/controllers/webserver/test_roles.py is outside providers",
+   "tests/test_webserver_auth.py is outside providers",
+   "must touch exactly one provider, touches []"
+  ],
+  "backport_applies": false
  }
 ]
