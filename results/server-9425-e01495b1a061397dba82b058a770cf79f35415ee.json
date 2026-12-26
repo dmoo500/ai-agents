@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "e01495b1a061397dba82b058a770cf79f35415ee",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "tests/controllers/webserver/test_sign_in_page.py",
+   "line": 208,
+   "explanation": "The asynchronous test reads the template synchronously with `read_text()`, contrary to the repository's event-loop guidelines. Use `asyncio.to_thread` or `aiofiles` for this read."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1401,
+   "explanation": "The expanded private-method docstring exceeds the project's one-line convention. Summarize the confirmation requirement in one line."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/helpers/resources/login.html",
+   "line": 201,
+   "explanation": "The comment restates the immediately following assignment to `return_url_confirmed`; remove it to keep comments focused on non-obvious behavior."
+  },
+  {
+   "severity": "minor",
+   "file": "tests/controllers/webserver/test_sign_in_page.py",
+   "line": 217,
+   "explanation": "The new private test helpers `_post_login`, `_get_login_page`, `_count_tokens` and `_json` have multi-line docstrings with parameter lists. Use single-line docstrings for these straightforward helpers."
+  }
+ ],
+ "request_id": "server-9425-issue-8095799677",
+ "seconds": 22.346217608000003,
+ "credits": 89.55228
+}
