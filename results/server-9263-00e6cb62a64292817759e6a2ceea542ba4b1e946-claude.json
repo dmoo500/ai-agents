@@ -1,0 +1,66 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "00e6cb62a64292817759e6a2ceea542ba4b1e946",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/constants.py",
+   "line": 75,
+   "explanation": "The API version bump made earlier in this PR is gone: the diff no longer changes this file, so the merged number is dev's own 143. The server now sends the new `word_lyrics` field and a third item from `metadata/get_track_lyrics`, and separately released clients can't tell from the version when to expect them.",
+   "fix": "Set `API_SCHEMA_VERSION` to 144. This is only unnecessary if 143 has not been in any release yet, nightlies included (https://github.com/music-assistant/server/pull/7930#issuecomment-6993863191)."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/helpers/lyrics.py",
+   "line": 103,
+   "explanation": "The docstring says a line with several timestamps keeps only the first one, but the code now returns one line per timestamp with shifted word timings.",
+   "fix": "Say that such a line is repeated for each timestamp, with its word timings shifted to match."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/metadata/controller.py",
+   "line": 32,
+   "explanation": "The `media_items` import is split over several lines without any name being added, which is churn this PR doesn't need.",
+   "fix": "Restore the original single-line import."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "AI radio is the only caller in the server that unpacks the result of `metadata.get_track_lyrics`, and it now takes three items.",
+   "file": "music_assistant/providers/ai_radio/rendering.py",
+   "line": 806
+  },
+  {
+   "fact": "Music Quiz calls `get_track_lyrics` only to prefetch and ignores the result, so the third item doesn't affect it.",
+   "file": "music_assistant/providers/music_quiz/__init__.py",
+   "line": 1574
+  },
+  {
+   "fact": "`normalize_lrc_lyrics` now applies the offset tag, but FeiNiu drops that tag while shifting its own timestamps, so its synced lyrics are not shifted twice.",
+   "file": "music_assistant/providers/feiniu_music/lyrics.py",
+   "line": 81
+  },
+  {
+   "fact": "Normalizing removes the offset tag from the output along with the other ID tags, so normalizing stored synced lyrics again does not shift them a second time.",
+   "file": "music_assistant/helpers/lyrics.py",
+   "line": 67
+  },
+  {
+   "fact": "`replace_metadata` serializes the whole updated metadata object, so a forced refresh stores or clears `word_lyrics` together with the other lyrics fields.",
+   "file": "music_assistant/controllers/music/media/base.py",
+   "line": 2107
+  },
+  {
+   "fact": "No other code in the server reads `PlayerFeature.ACCURATE_TIME`, so declaring it on Sendspin players only changes what clients are told.",
+   "file": "music_assistant/providers/sendspin/player.py",
+   "line": 1531
+  }
+ ],
+ "unread": [],
+ "summary": "One problem: the API version bump agreed earlier was lost and needs to be made again on top of dev's 143. Two minor points cover an outdated docstring and an unneeded import change.",
+ "request_id": "server-9263-push-00e6cb62a642",
+ "seconds": 127.49399956700002,
+ "credits": 126.14306
+}
