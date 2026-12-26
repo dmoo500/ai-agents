@@ -1,0 +1,90 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "acb4aeeceb30b74fdfa8058d9acbfbb10ad1fd9a",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "B1"
+    ],
+    "decision": "downgraded",
+    "severity": "minor",
+    "reason": "The entry leaves out the remote app, which lines 58-60 now name, but its advice isn't wrong: the remote app is itself on an https address, and the entry also offers reconfiguring the provider and linking through the test. Naming the remote app would be a small consistency gain; nobody is led into an error.",
+    "file": "music_assistant/providers/oidc/README.md",
+    "line": 189
+   }
+  ],
+  "spec": [
+   {
+    "requirement": "backlog#188: `https://app.music-assistant.io/auth/callback/` listed everywhere a callback URL is shown (setup flow and READMEs)",
+    "status": "met",
+    "evidence": "music_assistant/providers/oidc/README.md:97-104 and 171-173, music_assistant/controllers/webserver/README.md:325; the setup flow already lists it for a public issuer (music_assistant/providers/oidc/setup_flow.py:488-490, covered by tests/providers/oidc/test_setup_flow.py:456)"
+   },
+   {
+    "requirement": "backlog#188: `auth/callback/` static page in the portal repo, which hands the result to the open app window and never redirects to an address taken from the URL",
+    "status": "not-applicable",
+    "evidence": "Belongs to the portal repository; this PR only covers the server READMEs."
+   },
+   {
+    "requirement": "backlog#188: verify the portal root forwarding",
+    "status": "not-applicable",
+    "evidence": "Portal work, already ticked in the backlog item; this PR only covers the server READMEs."
+   },
+   {
+    "requirement": "backlog#188: frontend remote completion over the data channel, with the login page and profile offering every method that can return to the remote app",
+    "status": "not-applicable",
+    "evidence": "Frontend work, already ticked in the backlog item and linked as frontend#3794."
+   },
+   {
+    "requirement": "backlog#123: wizard page at /onboarding (all checklist items)",
+    "status": "not-applicable",
+    "evidence": "The number only appears as an example in the PR template's hidden comment; the PR's related issue is backlog#188."
+   }
+  ],
+  "human_points": [
+   {
+    "point": "The Google instructions said every sign-in returns to the External URL, also one started in the remote app.",
+    "raised_by": [
+     "pullreview-6515330154",
+     "review-5061261480"
+    ],
+    "settled_by": [],
+    "status": "addressed"
+   },
+   {
+    "point": "Both READMEs gave the wrong return address for a sign-in test started in the remote app.",
+    "raised_by": [
+     "pullreview-6515390220",
+     "review-5061315088"
+    ],
+    "settled_by": [],
+    "status": "addressed"
+   }
+  ],
+  "hardware": {
+   "needed": false,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! This looks good. Both READMEs now match how remote sign-in works and cover the documentation part of backlog#188.\n\nBoth earlier requests are fixed. The Google instructions now make clear that the External URL applies only to sign-ins started outside the remote app, and both READMEs explain that the setup test always returns to the server, even when started from the remote app.\n\nA maintainer will take it from here.",
+  "inline": [],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "",
+   "bugfix": false,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "The README part of backlog#188: the remote app's callback address is now documented for every sign-in method that can return there.",
+    "draft": null
+   }
+  },
+  "summary": "Documentation-only change that matches the code; both earlier requested changes are fixed. The one new finding is minor, so nothing is requested."
+ },
+ "request_id": "server-9450-issue-8096504409",
+ "seconds": 41.85875417,
+ "credits": 40.35186
+}
