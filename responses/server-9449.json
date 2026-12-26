@@ -58,5 +58,51 @@
    "must touch exactly one provider, touches ['ai_radio', 'music_quiz', 'playlist_metadata', 'smart_playlist']"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9449-issue-8094946949",
+  "attempt": 1,
+  "time": "2026-12-26T14:15:39Z",
+  "talk_at": "2026-12-26T14:09:36Z",
+  "action": "review_again",
+  "requested_by": "marcelveldt",
+  "head_sha": "5950876794c3020d7c0e126d061f42746acbcd24",
+  "comments": [
+   "issue-8094946949"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "3c94beeaaf2b46ba734f21425ff4e6f99d620455",
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/providers/smart_playlist/__init__.py:1601: unload() only unregisters handles, and unload_provider in mass.py does not cancel the smart_playlist_ai_desc_* tasks either. The background call can now wait a minute or more for its turn, on top of its 60 second timeout. After a r",
+   "[problem] music_assistant/providers/playlist_metadata/ai.py:1022: _process makes the cover first, so a rejected concept marks the engine's last call as failed. The description of the same playlist then fails as the second error in a row, and report_error returns a 60 second back off. _failed_once is"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": [
+   {
+    "point": "Keep a rejected prompt or empty reply local to its playlist, and pause the text engine for all playlists only on connection failures and rate limits.",
+    "raised_by": [
+     "Bot-MArley"
+    ],
+    "team": false
+   }
+  ]
  }
 ]
