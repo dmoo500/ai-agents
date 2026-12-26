@@ -1,0 +1,46 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "05c0ee0146975d7c639cd63ec771d61044c31124",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 560,
+   "explanation": "The position-only removal checks that the playlist is idle but does not hold the order lock while awaiting the URI lookup. A move or another removal can start during that lookup, so the request can resolve positions against a changed order and remove the wrong song; hold the lock through lookup and task registration."
+  },
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2510,
+   "explanation": "Choosing the nearest occurrence can remove the wrong duplicate after an earlier queued removal. For example, removing X and Y from [X, Y, A, B, A] while requesting the first A at position 3 leaves [A, B, A], and this code removes the second A instead; account for known position shifts when resolving queued entries."
+  },
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2475,
+   "explanation": "`tracks()` returns a partial listing when a provider page fails after the first, so a transient fetch failure is reported as songs being gone and can even cause a different duplicate in an earlier page to be removed. Use `collect_cooperatively(self.iter_tracks(...))` with a forced refresh so an incomplete lookup fails before modifying the playlist."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2502,
+   "explanation": "The new position-resolution loops traverse potentially long playlists without yielding to the event loop, and repeatedly scanning duplicate candidates can make this quadratic. Make the lookup cooperative, including the full-playlist comprehension in `_uris_at_positions`, as required by the repository's event-loop standard."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 585,
+   "explanation": "`_removals` retains a background task for every playlist/user pair indefinitely, including all requested items when a task fails or is cancelled. Remove settled entries with an identity check so cleanup cannot discard a newer task for the same pair."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2438,
+   "explanation": "The expanded private-method docstring and those on the new removal helpers include parameter lists and implementation details. Keep private-method docstrings to one line describing their purpose."
+  }
+ ],
+ "request_id": "server-9454-issue-8097913962",
+ "seconds": 27.73140724999999,
+ "credits": 127.27432
+}
