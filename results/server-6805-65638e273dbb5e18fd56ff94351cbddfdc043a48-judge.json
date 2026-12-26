@@ -6,11 +6,31 @@
   "decisions": [
    {
     "ids": [
+     "B1"
+    ],
+    "decision": "downgraded",
+    "severity": "problem",
+    "reason": "An unsuffixed Vorbis RATING always goes to stars_from_number, so 0.8 reads as 1 star and 1.0 (5 stars as a fraction) also as 1 star, a dislike by default. Only RATING:<email> is read as a fraction. Not critical: likes from ratings are off by default, the suffixed form is handled, and the unsuffixed fraction needs a tagger set up without a rating email. That tagger behaviour is not shown in the repository.",
+    "file": "music_assistant/helpers/tags.py",
+    "line": 1615
+   },
+   {
+    "ids": [
+     "B2"
+    ],
+    "decision": "rejected",
+    "severity": null,
+    "reason": "The event loop rule protects playback in the running server, and the blocking-call check only scans music_assistant/. Existing async tests in tests/helpers/test_tags.py prepare files the same way, with shutil.copy, mutagen saves and an ffmpeg call for WMA. Nothing else runs on the loop of these tests.",
+    "file": "tests/helpers/test_rating_favorite.py",
+    "line": 211
+   },
+   {
+    "ids": [
      "A1"
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "An unchanged rating goes through record_from_provider, which only fills in missing states, so new thresholds never correct likes or dislikes set earlier. The setting's text and the README don't say so. A maintainer already raised the changed-thresholds case on the PR.",
+    "reason": "With an unchanged rating, _apply_rating only calls record_from_provider, which never replaces an existing state, so stricter thresholds leave earlier likes in place even after reading all files again. The setting's description and the README don't say so. A maintainer already raised changed thresholds on the PR, so it is not raised again.",
     "file": "music_assistant/providers/filesystem_local/__init__.py",
     "line": 3535
    },
@@ -18,37 +38,17 @@
     "ids": [
      "A2"
     ],
-    "decision": "rejected",
-    "severity": null,
-    "reason": "The rule one-api-schema-bump-per-release says to compare the number on dev with the latest release before asking for a bump. The files don't give the released number, so nothing shows that a bump is missing.",
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The PR fills metadata.rating on tracks and leaves API_SCHEMA_VERSION at 143. Under one-api-schema-bump-per-release a bump is only needed if the latest release, nightlies included, already has 143. These files don't show that number, so this is a check for a maintainer and not a proven defect.",
     "file": "music_assistant/constants.py",
     "line": 75
-   },
-   {
-    "ids": [
-     "C1"
-    ],
-    "decision": "downgraded",
-    "severity": "minor",
-    "reason": "A plain RATING of 0.8 is indeed read as stars and rounds to 1. But the per-rater form RATING:<email> is read as a fraction and tested, and a fraction without an email needs an unusual tagger setup. Plain values such as 0.5 and 1 are also ambiguous between stars and a fraction.",
-    "file": "music_assistant/helpers/tags.py",
-    "line": 1615
-   },
-   {
-    "ids": [
-     "C2"
-    ],
-    "decision": "rejected",
-    "severity": null,
-    "reason": "These are small fixture preparations in isolated tests, where no server or playback shares the event loop. tests/helpers/test_tags.py prepares its files with the same direct copies, and the repository's blocking I/O check only covers music_assistant/.",
-    "file": "tests/helpers/test_rating_favorite.py",
-    "line": 211
    }
   ],
   "spec": [],
   "human_points": [
    {
-    "point": "Slim down the overly verbose comments and docstrings.",
+    "point": "Slim down the verbose comments and docstrings.",
     "raised_by": [
      "issue-6097505671"
     ],
@@ -68,14 +68,12 @@
     "status": "addressed"
    },
    {
-    "point": "Reply in your own words instead of posting AI generated text.",
+    "point": "Stop posting AI generated text as responses.",
     "raised_by": [
      "issue-6103391141"
     ],
-    "settled_by": [
-     "issue-7090755140"
-    ],
-    "status": "addressed"
+    "settled_by": [],
+    "status": "open"
    },
    {
     "point": "Could the existing popularity field be used for the rating?",
@@ -88,7 +86,7 @@
     "status": "addressed"
    },
    {
-    "point": "Changing the thresholds in the settings should correct the favourites an earlier import set.",
+    "point": "Changing the thresholds in the settings should correct the likes and dislikes an earlier import set.",
     "raised_by": [
      "issue-6558573240"
     ],
@@ -96,7 +94,7 @@
     "status": "open"
    },
    {
-    "point": "Only an actual change to the rating in a file should win over a favourite set in Music Assistant, not any edit to the file.",
+    "point": "Only an actual change to the rating in a file should replace a favourite set in Music Assistant, not any edit to the file.",
     "raised_by": [
      "issue-6558573240",
      "issue-7090755140",
@@ -106,7 +104,7 @@
     "status": "open"
    },
    {
-    "point": "A favourite the import set should go back to neutral when the rating becomes neutral or is removed, while one set in Music Assistant is left alone.",
+    "point": "A rating that becomes neutral or is removed should clear a favourite the import set, and leave ones set in Music Assistant alone.",
     "raised_by": [
      "issue-7875793556"
     ],
@@ -114,7 +112,7 @@
     "status": "open"
    },
    {
-    "point": "Merging two tracks loses the record of which favourites came from the import.",
+    "point": "Merging two tracks should not stop later imports from updating favourites that came from the import.",
     "raised_by": [
      "issue-7875793556"
     ],
@@ -122,7 +120,7 @@
     "status": "open"
    },
    {
-    "point": "The lint check is failing.",
+    "point": "Fix the failing lint check.",
     "raised_by": [
      "issue-7875793556"
     ],
@@ -130,7 +128,7 @@
     "status": "open"
    },
    {
-    "point": "The threshold descriptions mention albums, but only tracks are handled.",
+    "point": "Correct the settings texts: the thresholds only handle tracks, the scale options need proper names, and the enable setting should describe when the library is read again.",
     "raised_by": [
      "issue-7875793556"
     ],
@@ -138,7 +136,7 @@
     "status": "open"
    },
    {
-    "point": "The scale options need proper names.",
+    "point": "Remove the unused setting name left in constants.py.",
     "raised_by": [
      "issue-7875793556"
     ],
@@ -146,7 +144,7 @@
     "status": "open"
    },
    {
-    "point": "The enable setting's description of when the library is read again is wrong.",
+    "point": "Add tests that read the ratings from MP3, FLAC and M4A files.",
     "raised_by": [
      "issue-7875793556"
     ],
@@ -154,7 +152,7 @@
     "status": "open"
    },
    {
-    "point": "Remove the leftover unused setting name in constants.py.",
+    "point": "Update the PR description, which still described the old approach.",
     "raised_by": [
      "issue-7875793556"
     ],
@@ -162,7 +160,7 @@
     "status": "open"
    },
    {
-    "point": "Add tests that read the ratings from real MP3, FLAC and M4A files.",
+    "point": "Reply to and close the open review conversations.",
     "raised_by": [
      "issue-7875793556"
     ],
@@ -170,23 +168,7 @@
     "status": "open"
    },
    {
-    "point": "Update the PR description, which still describes the old approach.",
-    "raised_by": [
-     "issue-7875793556"
-    ],
-    "settled_by": [],
-    "status": "open"
-   },
-   {
-    "point": "Reply to the open review conversations and close them.",
-    "raised_by": [
-     "issue-7875793556"
-    ],
-    "settled_by": [],
-    "status": "open"
-   },
-   {
-    "point": "Support importing ratings from Windows Media Player, as part of a more flexible rating system.",
+    "point": "Import ratings from Windows Media Player, and offer a more flexible rating system than like and dislike.",
     "raised_by": [
      "issue-7896705900"
     ],
@@ -198,12 +180,21 @@
   ],
   "hardware": {
    "needed": false,
-   "evidence": []
+   "evidence": [
+    "issue-8098185512"
+   ]
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @kiwipaulrob! This looks good. The tests cover both the different rating formats and how likes and dislikes behave when the library syncs.\n\nNo changes requested. A maintainer will take it from here.",
-  "inline": [],
+  "review": "Thanks @kiwipaulrob! The design is sound and the tests cover a lot of ground. There's one rating format that still needs a fix.\n\n**Requested changes**\n\n1. [PROBLEM] A four-star rating in a FLAC or Ogg file can turn into a dislike when the rating tag has no email suffix (see the comment on `tags.py`).\n\nReply here if you'd like the technical details on any of these.",
+  "inline": [
+   {
+    "file": "music_assistant/helpers/tags.py",
+    "line": 1615,
+    "body": "[PROBLEM] When a FLAC or Ogg file stores four stars as `RATING=0.8`, Music Assistant reads it as one star, which counts as a dislike with the default thresholds. Please handle fractions in `RATING` just as you do in `RATING:<email>`. Decide how to interpret `1.0`, which could mean one star or five, and add a test covering both examples.",
+    "suggestion": null
+   }
+  ],
   "memory_candidates": [],
   "triage": {
    "author_says_untested": false,
@@ -216,9 +207,9 @@
     "draft": null
    }
   },
-  "summary": "No blocking findings; two minor points remain. Several points from a maintainer's last review still await that maintainer's confirmation after the rework, and whether API_SCHEMA_VERSION 143 is already in a release could not be checked from these files."
+  "summary": "One problem: a fractional RATING tag without an email suffix is read as too few stars. A maintainer should also check whether the latest release already has API schema version 143, which these files don't show."
  },
- "request_id": "server-6805-issue-8098190430",
- "seconds": 106.21285567300004,
- "credits": 74.91844
+ "request_id": "server-6805-push-65638e273dbb",
+ "seconds": 134.32707799500002,
+ "credits": 84.76044
 }
