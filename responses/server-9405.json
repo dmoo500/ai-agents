@@ -285,5 +285,31 @@
    "my review of this commit raised a critical or a problem that no maintainer waived"
   ],
   "backport_applies": true
+ },
+ {
+  "request_id": "server-9405-refresh-1113630d1e8f-2612261405",
+  "attempt": 1,
+  "time": "2026-12-26T14:08:59Z",
+  "action": "refresh",
+  "requested_by": "",
+  "head_sha": "1113630d1e8f0e8ee8bd9bdcf7a838d31f80ec5b",
+  "comments": [],
+  "legs": {
+   "claude": "no-run",
+   "grok": "no-run",
+   "sage": "no-run"
+  },
+  "judge": "no-run",
+  "review": {
+   "full_head": "1113630d1e8f0e8ee8bd9bdcf7a838d31f80ec5b",
+   "mode": null
+  },
+  "still_open": [],
+  "verdict": null,
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": false
  }
 ]
