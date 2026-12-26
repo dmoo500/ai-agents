@@ -1288,5 +1288,24 @@
    "last": false,
    "earlier_open": false
   }
+ },
+ {
+  "request_id": "server-8894-review-5060790072",
+  "attempt": 1,
+  "time": "2026-12-26T13:40:26Z",
+  "action": "reply",
+  "requested_by": "OzGav",
+  "head_sha": "5a68121f347eea6063895c71d64d601c1e15974c",
+  "comments": [
+   "review-5060790072"
+  ],
+  "writer": "ok",
+  "credits": 10.474,
+  "outcome": "posting",
+  "summary": "",
+  "still_open": [
+   "Not posted: @OzGav (review-5060790072): comment 5060644282, \"[PROBLEM] When someone starts an episode and the host responds with 429 (too many requests), Music Assistant treats the link as ready to play, so the player requests it again immediately. Stop there a\""
+  ],
+  "posted": []
  }
 ]
