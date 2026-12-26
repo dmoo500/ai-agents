@@ -1,7 +1,7 @@
 {
  "client#407": {
   "fingerprint": [
-   "2026-12-26T13:25:31Z",
+   "2026-12-26T14:17:30Z",
    "549c7eb098ddcc2f183c9ab17b18ca612cf3a529",
    "290cc366d62991951cecc067df99fe6337d531fb",
    false,
@@ -16,18 +16,18 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:26:47.634047+00:00",
+  "read_at": "2026-12-26T14:17:50.344230+00:00",
   "item": {
    "pr": "client#407",
    "url": "https://github.com/music-assistant/client/pull/407",
    "untrusted_title": "⬆ Update music-assistant-models to 1.1.277",
    "author": "musicassistant-bot[bot]",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
    "who": [
-    "maintainers"
+    "admins"
    ],
-   "since": "2026-12-26T13:25:33+00:00",
+   "since": "2026-12-26T14:17:30+00:00",
    "verdict": "ready-to-merge",
    "size": "S",
    "flags": [],
@@ -737,7 +737,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:15:28.250822+00:00",
+  "read_at": "2026-12-26T14:17:50.344230+00:00",
   "item": {
    "pr": "frontend#3766",
    "url": "https://github.com/music-assistant/frontend/pull/3766",
@@ -873,9 +873,9 @@
  },
  "frontend#3793": {
   "fingerprint": [
-   "2026-12-26T14:08:48Z",
+   "2026-12-26T14:15:27Z",
    "c3c592e80e518c2a9c70426bd7f86a8af92a2ba1",
-   null,
+   "d784eec15b0c073c1c6f5d606d9b9f19e8cc833c",
    false,
    null,
    null,
@@ -886,7 +886,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:09:20.200822+00:00",
+  "read_at": "2026-12-26T14:17:50.344230+00:00",
   "item": null,
   "support": false
  },
@@ -2953,9 +2953,9 @@
  },
  "server#9405": {
   "fingerprint": [
-   "2026-12-26T14:05:52Z",
+   "2026-12-26T14:16:13Z",
    "d03b0c225140e4a7da0a4442edb2114fc42d17ea",
-   "3791edd7d1363bd5cffb9a6146be1d78e921c3c2",
+   "eb6725df439352799e7740abfa014d1c6bfb9c9f",
    false,
    null,
    null,
@@ -2966,15 +2966,30 @@
    "known",
    false
   ],
-  "read_at": "2026-12-26T14:09:20.200822+00:00",
-  "item": null,
+  "read_at": "2026-12-26T14:17:50.344230+00:00",
+  "item": {
+   "pr": "server#9405",
+   "url": "https://github.com/music-assistant/server/pull/9405",
+   "untrusted_title": "Stop WLED Audio Sync repeating the last frame when frames stop coming",
+   "author": "Rustam751",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
+   "who": [
+    "netmindz"
+   ],
+   "since": "2026-12-26T14:16:11+00:00",
+   "verdict": "almost-ready",
+   "size": "M",
+   "flags": [],
+   "head_sha": "d03b0c225140e4a7da0a4442edb2114fc42d17ea"
+  },
   "support": false
  },
  "server#9425": {
   "fingerprint": [
-   "2026-12-26T14:11:07Z",
-   "002fc74029fb454f6c70bd2ddf778c5cd0a24162",
-   "8573ffa476a1de0a9cdf759b2cc4fbf3de4e5910",
+   "2026-12-26T14:16:52Z",
+   "2e10807231712ab7010faa3e969e3966ef538582",
+   "6366d164f502400c8b745b5f36aa650ad4a94af7",
    false,
    null,
    null,
@@ -2985,17 +3000,17 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:11:19.885531+00:00",
+  "read_at": "2026-12-26T14:17:50.344230+00:00",
   "item": null,
   "support": false
  },
  "server#9428": {
   "fingerprint": [
-   "2026-12-26T13:58:40Z",
+   "2026-12-26T14:17:18Z",
    "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
    "5497047381b91990e70b70111282779b6bcda4a6",
    false,
-   null,
+   "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
    null,
    null,
    null,
@@ -3004,8 +3019,23 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:59:00.817885+00:00",
-  "item": null,
+  "read_at": "2026-12-26T14:17:50.344230+00:00",
+  "item": {
+   "pr": "server#9428",
+   "url": "https://github.com/music-assistant/server/pull/9428",
+   "untrusted_title": "Tidy up the pages and texts of signing in with an identity provider",
+   "author": "marcelveldt",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T13:58:41+00:00",
+   "verdict": "ready-to-merge",
+   "size": "XL",
+   "flags": [],
+   "head_sha": "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d"
+  },
   "support": false
  },
  "server#9430": {
@@ -3198,9 +3228,9 @@
  },
  "server#9449": {
   "fingerprint": [
-   "2026-12-26T14:08:12Z",
+   "2026-12-26T14:15:44Z",
    "5950876794c3020d7c0e126d061f42746acbcd24",
-   "d6c1b29dc4153c66401b826d26aaef621012394d",
+   "533419d728cd29613d340a50cd868e08f333be00",
    false,
    null,
    null,
@@ -3211,7 +3241,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:09:20.200822+00:00",
+  "read_at": "2026-12-26T14:17:50.344230+00:00",
   "item": null,
   "support": false
  },
