@@ -1,0 +1,37 @@
+[
+ {
+  "request_id": "server-9456-issue-8098390065",
+  "attempt": 1,
+  "time": "2026-12-26T17:04:14Z",
+  "talk_at": "2026-12-26T16:59:37Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d",
+  "comments": [
+   "issue-8098390065"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": null,
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "ready-to-merge",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
+ }
+]
