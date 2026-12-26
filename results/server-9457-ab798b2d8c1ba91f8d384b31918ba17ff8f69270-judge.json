@@ -1,0 +1,74 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "ab798b2d8c1ba91f8d384b31918ba17ff8f69270",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "A1",
+     "B1"
+    ],
+    "decision": "confirmed",
+    "severity": "problem",
+    "reason": "_handle_runner_exit unloads the whole provider with an error when shairport-sync exits before any of its output is read, and only restarts or gives up a single receiver after output was seen. The README says every exit is restarted and only that receiver is given up, so it is wrong for this deliberate, tested path.",
+    "file": "music_assistant/providers/airplay_receiver/README.md",
+    "line": 33
+   }
+  ],
+  "spec": [
+   {
+    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now; the trigger in `App.vue` routes here instead of `/settings`.",
+    "status": "not-applicable",
+    "evidence": "The PR only mentions backlog#123 as the example in the PR template's comment; it names no related issue and changes only the AirPlay Receiver READMEs."
+   },
+   {
+    "requirement": "The page renders the current step inline with back, next, skip and progress, without `KeepAlive`, and `?step=` deep-links a step.",
+    "status": "not-applicable",
+    "evidence": "Frontend work, unrelated to this documentation PR; backlog#123 is only the PR template's example."
+   },
+   {
+    "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, which hands over to `SetupFlowDialog`; at most one dialog is open on top of the page.",
+    "status": "not-applicable",
+    "evidence": "Frontend work, unrelated to this documentation PR; backlog#123 is only the PR template's example."
+   },
+   {
+    "requirement": "shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
+    "status": "not-applicable",
+    "evidence": "Frontend work, unrelated to this documentation PR; backlog#123 is only the PR template's example."
+   }
+  ],
+  "human_points": [],
+  "hardware": {
+   "needed": false,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! The README is clear overall, with one correction needed in the description of how receivers recover from failures.\n\n**Requested changes**\n\n1. [PROBLEM] The failure section overlooks a case where all receivers stop instead of just one (see the comment on `airplay_receiver/README.md`).\n\nReply here if you'd like the technical details on any of these.",
+  "inline": [
+   {
+    "file": "music_assistant/providers/airplay_receiver/README.md",
+    "line": 33,
+    "body": "[PROBLEM] If shairport-sync exits before Music Assistant reads any of its output, Music Assistant unloads the whole provider with an error, stopping all receivers without trying to restart it. Please make clear that restarting and eventually giving up on just that receiver only happens once Music Assistant has read some output.",
+    "suggestion": "- **Failure.** A shairport-sync that exits before any of its output is read unloads the whole\n  provider with an error, as every receiver would fail alike. One that exits later is started\n  again, five times at most. After that only"
+   }
+  ],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "",
+   "bugfix": false,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "",
+    "draft": null
+   }
+  },
+  "summary": "One problem: the new README leaves out that a shairport-sync that exits before any output unloads the whole provider. The PR links no backlog item that applies."
+ },
+ "request_id": "server-9457-issue-8098577689",
+ "seconds": 44.68000936599998,
+ "credits": 34.77468
+}
