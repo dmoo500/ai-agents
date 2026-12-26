@@ -1,0 +1,134 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "0d2177bb4078ce0377f0e9c937053cd6e2ac60e6",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "C1"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "clearPendingGuestAuth removes the same two keys that clearGuestSessionStorage also removes. Both paths are correct today, so sharing the code is an optional cleanup.",
+    "file": "src/helpers/guest_session.ts",
+    "line": 62
+   }
+  ],
+  "spec": [
+   {
+    "requirement": "backlog#187, parity PR 1: the login logic moves into useConnectFlow, no visual change",
+    "status": "met",
+    "evidence": "src/composables/useConnectFlow.ts:38 holds the connection flow and src/views/Login.vue:512 uses it. The diff of Login.vue only touches the script block, not the template or styles."
+   },
+   {
+    "requirement": "backlog#187: the three emits towards App.vue stay as they are",
+    "status": "met",
+    "evidence": "src/composables/login/useConnectState.ts:17 keeps the same three events and payloads; src/App.vue:20-22 still listens to them."
+   },
+   {
+    "requirement": "backlog#187: tests, for the part this PR covers",
+    "status": "met",
+    "evidence": "src/helpers/server_connection.test.ts, src/helpers/server_address.test.ts, src/helpers/remembered_connection.test.ts and tests/composables/login/useQrScanner.test.ts; the diff doesn't change the existing login tests."
+   },
+   {
+    "requirement": "backlog#187, parity PR 2: the template in shadcn with the same features as today (screenshots)",
+    "status": "not-applicable",
+    "evidence": "The PR says it is only the first step of the rebuild."
+   },
+   {
+    "requirement": "backlog#187: helpers/pkce.ts, helpers/external_login.ts, API wrappers and types, with the one-time code on a direct connection",
+    "status": "not-applicable",
+    "evidence": "Already delivered in frontend#3780 according to the backlog item."
+   },
+   {
+    "requirement": "backlog#187: a button for every sign-in method the server offers, on a direct connection",
+    "status": "not-applicable",
+    "evidence": "Already delivered in frontend#3772 and frontend#3774 according to the backlog item."
+   },
+   {
+    "requirement": "backlog#187: the one-time code on a plain http address too",
+    "status": "not-applicable",
+    "evidence": "Already delivered in frontend#3795 according to the backlog item."
+   },
+   {
+    "requirement": "backlog#187: Home Assistant on the same path, hand-back with state, length-8 rule removed, ?local=1, auto-launch with an escape hatch, error states",
+    "status": "not-applicable",
+    "evidence": "Later work on the item; this PR only moves the existing logic."
+   },
+   {
+    "requirement": "backlog#187: land or close frontend#2896, frontend#2617 and frontend#2898 before the parity PRs",
+    "status": "not-applicable",
+    "evidence": "A planning step outside the code of this PR; the state of those PRs is not in the files provided."
+   },
+   {
+    "requirement": "backlog#123: route onboarding at /onboarding, with the trigger in App.vue routing there",
+    "status": "not-applicable",
+    "evidence": "backlog#123 only appears as an example in the PR template's comment; the PR links backlog#187."
+   },
+   {
+    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress, and ?step= deep-links a step",
+    "status": "not-applicable",
+    "evidence": "backlog#123 only appears as an example in the PR template's comment; the PR links backlog#187."
+   },
+   {
+    "requirement": "backlog#123: a step that adds a provider opens the existing AddProviderDialog, with at most one dialog open",
+    "status": "not-applicable",
+    "evidence": "backlog#123 only appears as an example in the PR template's comment; the PR links backlog#187."
+   },
+   {
+    "requirement": "backlog#123: shadcn/Tailwind from src/components/ui only, no new Vuetify",
+    "status": "not-applicable",
+    "evidence": "backlog#123 only appears as an example in the PR template's comment; the PR links backlog#187."
+   }
+  ],
+  "human_points": [
+   {
+    "point": "Add tests for the server connection helper: successful, failed and timed-out connections, waiting for server information, and remote connections with and without a guest session.",
+    "raised_by": [
+     "review-5061732357",
+     "pullreview-6515866290"
+    ],
+    "settled_by": [
+     "pullreview-6516031900"
+    ],
+    "status": "addressed"
+   },
+   {
+    "point": "Add tests for the QR scanner: remote IDs, join links with and without a remote ID, an invalid code and a camera error.",
+    "raised_by": [
+     "review-5061732358",
+     "pullreview-6515866290"
+    ],
+    "settled_by": [
+     "pullreview-6516031900"
+    ],
+    "status": "addressed"
+   }
+  ],
+  "hardware": {
+   "needed": false,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! This looks good. The refactor meets the first step of backlog#187, and we found no change in how login works.\n\nBoth earlier requests are now addressed. The server connection tests cover successful connections, failures, timeouts, waiting for server information and remote connections with and without a guest session. The QR scanner tests cover remote IDs, join links with and without a remote ID, invalid codes and camera errors.\n\nA maintainer will take it from here.",
+  "inline": [],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "",
+   "bugfix": false,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "The first step of backlog#187: the login page's connection logic moves into useConnectFlow and smaller composables and helpers, with no visual change.",
+    "draft": null
+   }
+  },
+  "summary": "No changes are needed: the refactor meets the first step of backlog#187 and both earlier test requests are fixed. The only finding is a minor, optional cleanup."
+ },
+ "request_id": "frontend-3797-push-0d2177bb4078",
+ "seconds": 52.245423281,
+ "credits": 48.18102
+}
