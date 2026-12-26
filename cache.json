@@ -16,7 +16,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:19:07.129358+00:00",
+  "read_at": "2026-12-26T17:19:30.242147+00:00",
   "item": {
    "pr": "client#407",
    "url": "https://github.com/music-assistant/client/pull/407",
@@ -466,18 +466,20 @@
   "fingerprint": [
    "2026-12-26T17:11:28Z",
    "b1703770840a58aa34f411f3790321dfa5ecb73f",
-   "77e383285cf635b6a0d6f26019b020581eaf3729",
+   "ba4fdb95c42bb41d299d8e6d27acc2b8890cfd04",
    false,
    null,
    null,
    null,
    null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T17:11:40.114396+00:00",
+  "read_at": "2026-12-26T17:19:30.242147+00:00",
   "item": null,
   "support": false
  },
@@ -756,7 +758,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:19:07.129358+00:00",
+  "read_at": "2026-12-26T17:19:30.242147+00:00",
   "item": {
    "pr": "frontend#3766",
    "url": "https://github.com/music-assistant/frontend/pull/3766",
@@ -831,7 +833,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:18:07.702849+00:00",
+  "read_at": "2026-12-26T17:19:30.242147+00:00",
   "item": {
    "pr": "frontend#3779",
    "url": "https://github.com/music-assistant/frontend/pull/3779",
@@ -949,9 +951,9 @@
  },
  "frontend#3798": {
   "fingerprint": [
-   "2026-12-26T17:14:01Z",
+   "2026-12-26T17:18:01Z",
    "70ef92a5f3ded4bbd4cd97a793c66929fdc3f12a",
-   "0e31ab3fb051a9ce66c7ee1facc4d99fdb6d4b28",
+   "631555be5eab5116e5a6f42f7940f06912f51b19",
    false,
    "70ef92a5f3ded4bbd4cd97a793c66929fdc3f12a",
    null,
@@ -962,18 +964,18 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:14:37.214648+00:00",
+  "read_at": "2026-12-26T17:19:30.242147+00:00",
   "item": {
    "pr": "frontend#3798",
    "url": "https://github.com/music-assistant/frontend/pull/3798",
    "untrusted_title": "Show dialogs at their right size in Safari and the macOS app",
    "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
    "who": [
     "maintainers"
    ],
-   "since": "2026-12-26T17:00:17+00:00",
+   "since": "2026-12-26T17:18:01+00:00",
    "verdict": "ready-to-merge",
    "size": "M",
    "flags": [],
@@ -2890,7 +2892,7 @@
   "fingerprint": [
    "2026-12-26T17:13:01Z",
    "00e6cb62a64292817759e6a2ceea542ba4b1e946",
-   "6c4114aab841ea7ad30ba3d7431c58684902ce46",
+   "cb917ccfc37c9807551503717b75c00eef2b1e75",
    false,
    null,
    null,
@@ -2901,7 +2903,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:13:12.331228+00:00",
+  "read_at": "2026-12-26T17:19:30.242147+00:00",
   "item": null,
   "support": false
  },
@@ -3136,9 +3138,9 @@
  },
  "server#9445": {
   "fingerprint": [
-   "2026-12-26T17:10:45Z",
+   "2026-12-26T17:16:50Z",
    "d07eac489f7d1b0056b68faf1cab45d91b7bbc06",
-   "e5127a70c2ebd4e79cc54a20c5a2890909cd49f8",
+   "db048e5ce95bd1b3cf13c8128a33e3bdc0e41569",
    false,
    null,
    null,
@@ -3149,17 +3151,17 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:11:06.026689+00:00",
+  "read_at": "2026-12-26T17:19:30.242147+00:00",
   "item": null,
   "support": true
  },
  "server#9447": {
   "fingerprint": [
-   "2026-12-26T15:32:19Z",
+   "2026-12-26T17:18:55Z",
    "46c93207c1be4ad6e13f6ea3602c477805b75230",
    "68acbc909bfbe36919a6ed7f5a2329588c5dde63",
    false,
-   null,
+   "46c93207c1be4ad6e13f6ea3602c477805b75230",
    null,
    null,
    null,
@@ -3168,8 +3170,23 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:36:28.267783+00:00",
-  "item": null,
+  "read_at": "2026-12-26T17:19:30.242147+00:00",
+  "item": {
+   "pr": "server#9447",
+   "url": "https://github.com/music-assistant/server/pull/9447",
+   "untrusted_title": "Allow accounts without a password and ask for the current password on a change",
+   "author": "marcelveldt",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T14:12:04+00:00",
+   "verdict": "ready-to-merge",
+   "size": "L",
+   "flags": [],
+   "head_sha": "46c93207c1be4ad6e13f6ea3602c477805b75230"
+  },
   "support": false
  },
  "server#9449": {
@@ -3269,9 +3286,9 @@
  },
  "server#9457": {
   "fingerprint": [
-   "2026-12-26T17:10:12Z",
+   "2026-12-26T17:17:19Z",
    "a49571160eb654d9935f8bcc2503d6497ac61d36",
-   "5dca711dcffa64d3235f251e0b41a0fe2fedb1d3",
+   "cecdfedb4f735cf48e7a99e4a7c55175746e6764",
    false,
    "a49571160eb654d9935f8bcc2503d6497ac61d36",
    null,
@@ -3282,8 +3299,23 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:13:12.331228+00:00",
-  "item": null,
+  "read_at": "2026-12-26T17:19:30.242147+00:00",
+  "item": {
+   "pr": "server#9457",
+   "url": "https://github.com/music-assistant/server/pull/9457",
+   "untrusted_title": "Explain how the AirPlay Receiver works in a README",
+   "author": "marcelveldt",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T17:17:19+00:00",
+   "verdict": "ready-to-merge",
+   "size": "M",
+   "flags": [],
+   "head_sha": "a49571160eb654d9935f8bcc2503d6497ac61d36"
+  },
   "support": false
  },
  "server#9458": {
