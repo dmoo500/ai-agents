@@ -44,7 +44,7 @@
  {
   "request_id": "frontend-3798-issue-8098699562",
   "attempt": 1,
-  "time": "2026-12-26T17:17:57Z",
+  "time": "2026-12-26T17:18:01Z",
   "talk_at": "2026-12-26T17:14:55Z",
   "action": "approve",
   "requested_by": "marcelveldt",
@@ -64,9 +64,13 @@
   },
   "still_open": [],
   "verdict": "ready-to-merge",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/frontend/pull/3798#pullrequestreview-6515980247"
+  ],
+  "said": {
+   "approval": []
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "hardware": {
@@ -78,6 +82,8 @@
    "claude",
    "grok",
    "sage"
-  ]
+  ],
+  "blocked": [],
+  "backport_applies": false
  }
 ]
