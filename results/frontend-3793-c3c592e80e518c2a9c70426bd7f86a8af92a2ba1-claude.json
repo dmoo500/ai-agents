@@ -1,0 +1,49 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "c3c592e80e518c2a9c70426bd7f86a8af92a2ba1",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "src/components/users/CreateUserDialog.vue",
+   "line": 345,
+   "explanation": "Submitting the sign-in method choice without an email puts a \"required\" error on the email field, and switching back to a password returns here without clearing it. The form library refuses to submit while a field has an error, so Create does nothing until the now optional email is edited or the dialog is reopened.",
+   "fix": "Clear the email field's submit error when switching to a password (keeping the typed address), and add a test that submits without an email, switches back and creates the user."
+  },
+  {
+   "severity": "minor",
+   "file": "src/helpers/sign_in_methods.ts",
+   "line": 54,
+   "explanation": "`login_methods` only holds sign-ins that work right now (interfaces.ts line 2395), so an empty list doesn't mean the user never signed in. A user without a password whose identity provider is disabled or removed would be shown as \"Not signed in yet\", even after signing in before.",
+   "fix": "Use a label that fits both cases, such as \"No working sign-in\", or have the server say whether the user has any linked identity."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The new email parameter of createUser sits before playerFilter, and the only caller in the app passes the arguments in the new order.",
+   "file": "src/components/users/CreateUserDialog.vue",
+   "line": 314
+  },
+  {
+   "fact": "The onboarding step also uses CreateUserDialog, but only through v-model and the created event, which are both unchanged.",
+   "file": "src/components/onboarding/steps/InviteMembersStep.vue",
+   "line": 36
+  },
+  {
+   "fact": "The user id of getUserIdentities and unlinkIdentity is optional and left out of the command when missing, so the profile page still acts on the signed-in user.",
+   "file": "src/plugins/api/account.ts",
+   "line": 117
+  },
+  {
+   "fact": "The profile card still reloads its list after linking an account, through the reload function the extracted list exposes.",
+   "file": "src/components/profile/LinkedSignIns.vue",
+   "line": 75
+  }
+ ],
+ "unread": [],
+ "summary": "One problem: a leftover email error can block creating a user after switching back to a password. One minor point about the \"Not signed in yet\" badge.",
+ "request_id": "frontend-3793-issue-8094952827",
+ "seconds": 114.597724995,
+ "credits": 89.50302
+}
