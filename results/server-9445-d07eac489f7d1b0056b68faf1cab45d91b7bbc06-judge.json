@@ -1,0 +1,117 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "d07eac489f7d1b0056b68faf1cab45d91b7bbc06",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "C1"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The private test helper `_start_flow` has a multi-line docstring with parameter descriptions, where the team's style asks for one line. Its place above the tests matches the neighbouring test files, so only the docstring part holds. Style only.",
+    "file": "tests/controllers/player_queues/test_detached_player_audio.py",
+    "line": 35
+   }
+  ],
+  "spec": [
+   {
+    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now; the trigger in `App.vue` routes here instead of `/settings`.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only as an example in the PR template's comment. This server bugfix is for support issue 7657."
+   },
+   {
+    "requirement": "The page renders the current step inline with back, next, skip and progress; no `KeepAlive`; `?step=` deep-links a step.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only as an example in the PR template's comment; the PR changes no frontend code."
+   },
+   {
+    "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, which hands over to `SetupFlowDialog`; at most one dialog is open on top of the page.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only as an example in the PR template's comment; the PR changes no frontend code."
+   },
+   {
+    "requirement": "shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only as an example in the PR template's comment; the PR changes no frontend code."
+   }
+  ],
+  "human_points": [
+   {
+    "point": "The check for a device that still fetches its stream misses HLS playback.",
+    "raised_by": [
+     "review-5060705501"
+    ],
+    "settled_by": [
+     "review-5061485043"
+    ],
+    "status": "waived"
+   },
+   {
+    "point": "The players README should say when the queue keeps its audio.",
+    "raised_by": [
+     "review-5060705506"
+    ],
+    "settled_by": [
+     "pullreview-6515132940"
+    ],
+    "status": "addressed"
+   },
+   {
+    "point": "Audio processing details are cleared before the decision to keep the stream.",
+    "raised_by": [
+     "review-5061086026"
+    ],
+    "settled_by": [
+     "pullreview-6515619649"
+    ],
+    "status": "addressed"
+   },
+   {
+    "point": "HLS playlist and segment requests still fail while the provider is away.",
+    "raised_by": [
+     "review-5061086030"
+    ],
+    "settled_by": [
+     "review-5061485043"
+    ],
+    "status": "waived"
+   },
+   {
+    "point": "The test for audio processing details should be listed under AWAY-37 in SCENARIOS.md.",
+    "raised_by": [
+     "review-5061517869"
+    ],
+    "settled_by": [
+     "pullreview-6515880898"
+    ],
+    "status": "addressed"
+   }
+  ],
+  "hardware": {
+   "needed": true,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! This looks good. When a provider unloads, the track can play to the end if the speaker is still fetching audio, and the queue releases the stream right away otherwise.\n\nThe earlier requests are all addressed: the players README explains when the queue keeps its audio, the audio processing details stay with the stream, and the scenario list includes the new test. HLS support is left for later, as agreed.\n\nA maintainer will take it from here.",
+  "inline": [],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "speaker connected through Home Assistant",
+   "bugfix": true,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "",
+    "draft": null
+   }
+  },
+  "summary": "No changes are needed: the queue keeps its audio only while the provider unloads and the speaker still fetches the stream. A test on a real speaker isn't confirmed yet."
+ },
+ "request_id": "server-9445-issue-8098640477",
+ "seconds": 47.27810960400001,
+ "credits": 43.08982
+}
