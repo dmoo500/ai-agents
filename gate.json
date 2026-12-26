@@ -2,11 +2,6 @@
  "pushes": {},
  "starts": [
   {
-   "key": "frontend#3766",
-   "time": "2026-12-26T12:04:05.176840+00:00",
-   "retry": false
-  },
-  {
    "key": "frontend#3695",
    "time": "2026-12-26T12:13:19.855179+00:00",
    "retry": false
@@ -5020,7 +5015,25 @@
    "time": "2026-12-26T13:54:16.329707+00:00"
   }
  ],
- "refreshes": {},
+ "refreshes": {
+  "server-9405-refresh-1113630d1e8f-2612261405": {
+   "repo": "server",
+   "pr": 9405,
+   "action": "refresh",
+   "head_sha": "1113630d1e8f0e8ee8bd9bdcf7a838d31f80ec5b",
+   "request_id": "server-9405-refresh-1113630d1e8f-2612261405",
+   "requested_by": "",
+   "comments": [],
+   "status": "pending",
+   "attempt": 1,
+   "last": true,
+   "queued_at": "2026-12-26T14:05:49.034256+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0,
+   "since": "2026-12-26T13:18:16.994978+00:00"
+  }
+ },
  "refreshes_ended": {
   "frontend-3553-refresh-528982e1fd39-2612251441": {
    "repo": "frontend",
