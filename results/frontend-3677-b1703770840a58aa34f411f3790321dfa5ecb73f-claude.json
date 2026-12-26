@@ -1,0 +1,54 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "b1703770840a58aa34f411f3790321dfa5ecb73f",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "src/components/LyricsViewer.vue",
+   "line": 322,
+   "explanation": "When a track's only lyrics are a word document without any start times, `!plainLyrics` sends it to `buildWordLyricsLines`, which skips every line without a time. The player then offers a lyrics button but shows \"no lyrics available\", while the track details page shows the text.",
+   "fix": "When the document has no timings, show its line texts as plain, unsynced lyrics."
+  },
+  {
+   "severity": "minor",
+   "file": "src/composables/lyrics/useWordLyricsClock.ts",
+   "line": 27,
+   "explanation": "`usePlayerClock` is only an alias of `accurateTime`, and only the test reads it. Both views take just `accurateTime`, and `LyricsViewer` passes its own `wordMode` to the clock, so the comment above the alias is wrong too.",
+   "fix": "Remove the alias and its comment, and return only `accurateTime`."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "`LyricsViewer` is the only remaining caller of `useLyricsElapsedTime`, and its clock runs only while `active` is true and no `position` is passed.",
+   "file": "src/components/LyricsViewer.vue",
+   "line": 226
+  },
+  {
+   "fact": "The fullscreen player, one of the two views that render `LyricsViewer`, replaces `position` with an `active` flag that is true only while the lyrics panel is on screen.",
+   "file": "src/layouts/default/PlayerOSD/PlayerFullscreen.vue",
+   "line": 222
+  },
+  {
+   "fact": "The party view, the other view that renders `LyricsViewer`, ties `active` to karaoke mode, the same condition that gated its clock before.",
+   "file": "src/views/PartyDashboardView.vue",
+   "line": 624
+  },
+  {
+   "fact": "The third `getTrackLyrics` value is added at the end of the tuple, so callers that read the first two values are unaffected. The track details page also handles a missing third value.",
+   "file": "src/components/track/trackData.ts",
+   "line": 56
+  },
+  {
+   "fact": "The player clock is used only when it is requested and the queue position is not held. Otherwise the clock falls back to the queue position as before.",
+   "file": "src/composables/lyrics/useLyricsElapsedTime.ts",
+   "line": 38
+  }
+ ],
+ "unread": [],
+ "summary": "Word highlighting, the line-by-line fallback and the clock handling hold up, with no blocking issues found. Two minor points remain: word documents without timings show an empty panel, and one composable return value is unused.",
+ "request_id": "frontend-3677-push-b1703770840a",
+ "seconds": 111.547792007,
+ "credits": 109.91962
+}
