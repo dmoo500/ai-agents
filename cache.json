@@ -901,23 +901,38 @@
  },
  "frontend#3796": {
   "fingerprint": [
-   "2026-12-26T16:06:04Z",
-   "19a7b94562b4857d98ea301191e1f6363bf6c5ee",
+   "2026-12-26T17:49:24Z",
+   "6db22a4c7552b62e72affd9e3b8e2a359c7193de",
    "0277baa1d5bea2af35ac39a4e6eba4469a5fdfb0",
    false,
    null,
    null,
    null,
    null,
-   [
-    "done"
-   ],
+   [],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T16:07:56.219599+00:00",
-  "item": null,
+  "read_at": "2026-12-26T17:50:32.117593+00:00",
+  "item": {
+   "pr": "frontend#3796",
+   "url": "https://github.com/music-assistant/frontend/pull/3796",
+   "untrusted_title": "Refactor media thumbnails to use a shared image component",
+   "author": "dmoo500",
+   "needs": "answer-author",
+   "why": "The author wrote something that nobody has answered yet.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T17:49:25+00:00",
+   "verdict": null,
+   "size": "L",
+   "flags": [
+    "behind"
+   ],
+   "head_sha": "6db22a4c7552b62e72affd9e3b8e2a359c7193de"
+  },
   "support": false
  },
  "frontend#3799": {
@@ -2020,42 +2035,6 @@
   },
   "support": false
  },
- "models#546": {
-  "fingerprint": [
-   "2026-12-26T17:43:57Z",
-   "09c455d6fd2c3c114b89f317ff00b4869bd196ca",
-   "1248a90d4c64598588be355984403afbeadaf709",
-   false,
-   "09c455d6fd2c3c114b89f317ff00b4869bd196ca",
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T17:47:13.134530+00:00",
-  "item": {
-   "pr": "models#546",
-   "url": "https://github.com/music-assistant/models/pull/546",
-   "untrusted_title": "Add the sign-in policy model",
-   "author": "marcelveldt",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T17:47:08+00:00",
-   "verdict": "ready-to-merge",
-   "size": "S",
-   "flags": [],
-   "head_sha": "09c455d6fd2c3c114b89f317ff00b4869bd196ca"
-  },
-  "support": false
- },
  "server#7316": {
   "fingerprint": [
    "2026-12-02T15:41:52Z",
@@ -2885,9 +2864,9 @@
  },
  "server#9263": {
   "fingerprint": [
-   "2026-12-26T17:46:29Z",
+   "2026-12-26T17:47:55Z",
    "3f1e452d12298c86577069b884d98c3cf8d9dd8b",
-   "52ed77a643659a77c5280d2e0a61b5854b12568d",
+   "b3518a3aec3f377583e5eed7ed25b3232bfc96c3",
    false,
    null,
    null,
@@ -2898,25 +2877,8 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:46:49.119960+00:00",
-  "item": {
-   "pr": "server#9263",
-   "url": "https://github.com/music-assistant/server/pull/9263",
-   "untrusted_title": "Support word-level lyrics",
-   "author": "Schnurzel700",
-   "needs": "answer-author",
-   "why": "The author wrote something that nobody has answered yet.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T17:45:17+00:00",
-   "verdict": null,
-   "size": "XL",
-   "flags": [
-    "first-time-contributor"
-   ],
-   "head_sha": "3f1e452d12298c86577069b884d98c3cf8d9dd8b"
-  },
+  "read_at": "2026-12-26T17:50:32.117593+00:00",
+  "item": null,
   "support": false
  },
  "server#9273": {
@@ -3025,22 +2987,20 @@
  },
  "server#9341": {
   "fingerprint": [
-   "2026-12-26T17:42:52Z",
-   "9d289c1be6c57c540a0c1064a6ff97e8fd2d659b",
+   "2026-12-26T17:48:13Z",
+   "fb0863e558ff8c4ba5799d716b6f2c3dc0981d79",
    "8b06337d2cc91e2343a3ec367ea38ae3609f3f7b",
    false,
    null,
    null,
    null,
    null,
-   [
-    "done"
-   ],
+   [],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T17:44:25.403038+00:00",
+  "read_at": "2026-12-26T17:50:32.117593+00:00",
   "item": null,
   "support": false
  },
@@ -3137,40 +3097,6 @@
   "item": null,
   "support": true
  },
- "server#9447": {
-  "fingerprint": [
-   "2026-12-26T17:23:05Z",
-   "46c93207c1be4ad6e13f6ea3602c477805b75230",
-   "48ba8fb36c3a1a2e219e44a3e483cfd4c158a0c4",
-   false,
-   "46c93207c1be4ad6e13f6ea3602c477805b75230",
-   null,
-   null,
-   null,
-   [],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T17:27:26.607451+00:00",
-  "item": {
-   "pr": "server#9447",
-   "url": "https://github.com/music-assistant/server/pull/9447",
-   "untrusted_title": "Allow accounts without a password and ask for the current password on a change",
-   "author": "marcelveldt",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "admins"
-   ],
-   "since": "2026-12-26T17:23:05+00:00",
-   "verdict": "ready-to-merge",
-   "size": "L",
-   "flags": [],
-   "head_sha": "46c93207c1be4ad6e13f6ea3602c477805b75230"
-  },
-  "support": false
- },
  "server#9449": {
   "fingerprint": [
    "2026-12-26T16:12:02Z",
@@ -3247,40 +3173,6 @@
   "item": null,
   "support": false
  },
- "server#9456": {
-  "fingerprint": [
-   "2026-12-26T17:24:44Z",
-   "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d",
-   "e789e1ec57651e4923abb4a4bb96b8ddb4bb8a26",
-   false,
-   "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d",
-   null,
-   null,
-   null,
-   [],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T17:32:51.545995+00:00",
-  "item": {
-   "pr": "server#9456",
-   "url": "https://github.com/music-assistant/server/pull/9456",
-   "untrusted_title": "Keep an Endless Mix from one track going when its similar tracks were played recently",
-   "author": "marcelveldt",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "admins"
-   ],
-   "since": "2026-12-26T17:24:44+00:00",
-   "verdict": "ready-to-merge",
-   "size": "M",
-   "flags": [],
-   "head_sha": "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d"
-  },
-  "support": true
- },
  "server#9458": {
   "fingerprint": [
    "2026-12-26T17:22:40Z",
@@ -3321,7 +3213,7 @@
  },
  "server#9460": {
   "fingerprint": [
-   "2026-12-26T17:28:53Z",
+   "2026-12-26T17:47:23Z",
    "46928e3b48970655b5f1fc168500c44c4f5cfbdc",
    "146074e19abc6fab216990474a7ef031fad805f4",
    false,
@@ -3334,7 +3226,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:32:51.545995+00:00",
+  "read_at": "2026-12-26T17:50:32.117593+00:00",
   "item": null,
   "support": true
  },
