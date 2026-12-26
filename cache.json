@@ -3066,7 +3066,7 @@
  },
  "server#9442": {
   "fingerprint": [
-   "2026-12-26T15:56:27Z",
+   "2026-12-26T15:58:27Z",
    "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d",
    "1702a4e8f016f80626e1e6184e65b13a7aa3dc02",
    false,
@@ -3081,18 +3081,18 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:56:49.129253+00:00",
+  "read_at": "2026-12-26T15:59:07.040172+00:00",
   "item": {
    "pr": "server#9442",
    "url": "https://github.com/music-assistant/server/pull/9442",
    "untrusted_title": "Avoid unnecessary lookups after a restart or when a music service was down",
    "author": "OzGav",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
    "who": [
-    "maintainers"
+    "admins"
    ],
-   "since": "2026-12-26T14:02:24+00:00",
+   "since": "2026-12-26T15:58:27+00:00",
    "verdict": "ready-to-merge",
    "size": "L",
    "flags": [],
