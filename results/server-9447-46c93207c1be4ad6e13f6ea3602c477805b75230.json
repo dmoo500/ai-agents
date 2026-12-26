@@ -1,0 +1,40 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "46c93207c1be4ad6e13f6ea3602c477805b75230",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 2097,
+   "explanation": "The password is committed before the role change repeats its last-administrator check under the lock. If two administrators concurrently change their passwords and demote themselves, one demotion is refused after its password has already changed, violating the requirement that refused updates leave the account unchanged."
+  },
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 3258,
+   "explanation": "The password existence check happens outside the password-change lock, and first-password assignments use the unlocked reset path. Two concurrent first-password requests can both observe a passwordless account and overwrite each other without verifying the password established by the first request; serialize the check and write together."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 2092,
+   "explanation": "An administrator can clear the email of a newly created passwordless user before its first identity-provider sign-in, leaving the account with no way to sign in. Validate the resulting account state before accepting an email removal when there is neither a password nor a usable linked identity."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/webserver/identities.py",
+   "line": 336,
+   "explanation": "Listing users now loads every stored identity, deserializes its claims and constructs full identity objects synchronously, even though login_methods only needs the user ID, provider ID and creation order. Select only the required columns and process large results cooperatively to avoid blocking the event loop."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 3011,
+   "explanation": "The new private helper has a multiline docstring with parameter documentation, contrary to the review guidelines. Use a single-line summary here and for the other newly introduced private helpers."
+  }
+ ],
+ "request_id": "server-9447-issue-8094888631",
+ "seconds": 23.486193555,
+ "credits": 45.31432
+}
