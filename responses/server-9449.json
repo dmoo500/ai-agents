@@ -201,5 +201,24 @@
    "must touch exactly one provider, touches ['ai_radio', 'hass', 'music_quiz', 'playlist_metadata', 'smart_playlist']"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9449-issue-8097407289",
+  "attempt": 1,
+  "time": "2026-12-26T16:11:57Z",
+  "action": "recheck",
+  "requested_by": "marcelveldt",
+  "head_sha": "5ae0d4e400e59e485ae6593ae12976d38e782cb7",
+  "comments": [
+   "issue-8097407289"
+  ],
+  "writer": "ok",
+  "credits": 13.50176,
+  "outcome": "posting",
+  "summary": "",
+  "still_open": [
+   "Not posted: @marcelveldt (issue-8097407289): a point without an inline comment; read issue-8097407289."
+  ],
+  "posted": []
  }
 ]
