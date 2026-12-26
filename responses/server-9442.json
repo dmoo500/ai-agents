@@ -319,7 +319,7 @@
  {
   "request_id": "server-9442-refresh-020ffbb153b9-2612261332",
   "attempt": 1,
-  "time": "2026-12-26T13:36:07Z",
+  "time": "2026-12-26T13:36:09Z",
   "talk_at": "2026-12-26T13:33:23Z",
   "action": "refresh",
   "requested_by": "",
@@ -339,7 +339,7 @@
   "verdict": "ready-to-merge",
   "posted": [],
   "said": {},
-  "outcome": "posting",
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -352,6 +352,14 @@
    "claude",
    "grok",
    "sage"
-  ]
+  ],
+  "blocked": [
+   "music_assistant/controllers/metadata/README.md is outside providers",
+   "music_assistant/controllers/metadata/constants.py is outside providers",
+   "music_assistant/controllers/metadata/controller.py is outside providers",
+   "tests/controllers/metadata/test_musicbrainz_link.py is outside providers",
+   "must touch exactly one provider, touches []"
+  ],
+  "backport_applies": false
  }
 ]
