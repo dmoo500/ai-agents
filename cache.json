@@ -2900,20 +2900,22 @@
  },
  "server#9341": {
   "fingerprint": [
-   "2026-12-26T14:22:47Z",
+   "2026-12-26T14:34:30Z",
    "6a4b54ee2fa217d296c7e78ea599c5bf4a5b34a7",
-   "fb85076c695b5bb5bb2a6944b37480228588535c",
+   "1079a08dbe94d2afc9f579ae51e78670bc3861f3",
    false,
    null,
    null,
    null,
    null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T14:24:04.049185+00:00",
+  "read_at": "2026-12-26T14:36:10.448222+00:00",
   "item": null,
   "support": false
  },
@@ -2950,42 +2952,6 @@
    "head_sha": "36f8178bab94fbf0417cb569bbfeeebca334556e"
   },
   "support": true
- },
- "server#9405": {
-  "fingerprint": [
-   "2026-12-26T14:16:13Z",
-   "d03b0c225140e4a7da0a4442edb2114fc42d17ea",
-   "f6b822dd81316e5ed81a06e4198f9e9ce8d39d72",
-   false,
-   null,
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   "known",
-   false
-  ],
-  "read_at": "2026-12-26T14:24:04.049185+00:00",
-  "item": {
-   "pr": "server#9405",
-   "url": "https://github.com/music-assistant/server/pull/9405",
-   "untrusted_title": "Stop WLED Audio Sync repeating the last frame when frames stop coming",
-   "author": "Rustam751",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "netmindz"
-   ],
-   "since": "2026-12-26T14:16:11+00:00",
-   "verdict": "almost-ready",
-   "size": "M",
-   "flags": [],
-   "head_sha": "d03b0c225140e4a7da0a4442edb2114fc42d17ea"
-  },
-  "support": false
  },
  "server#9425": {
   "fingerprint": [
@@ -3158,9 +3124,9 @@
  },
  "server#9445": {
   "fingerprint": [
-   "2026-12-26T14:32:05Z",
+   "2026-12-26T14:35:38Z",
    "5a6d9b655e5536498ee14a4079900d7be3dd90eb",
-   "d8098df2ac9eaa571872f94c39ee8b83883e6b31",
+   "f7f940cab7a5f742a2256ff56075ef31e90e148a",
    false,
    null,
    null,
@@ -3171,7 +3137,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:33:03.734254+00:00",
+  "read_at": "2026-12-26T14:36:10.448222+00:00",
   "item": null,
   "support": true
  },
