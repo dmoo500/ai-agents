@@ -112,7 +112,7 @@
  {
   "request_id": "server-9451-refresh-8272fc5524ca-2612261639",
   "attempt": 1,
-  "time": "2026-12-26T16:46:13Z",
+  "time": "2026-12-26T16:46:16Z",
   "talk_at": "2026-12-26T16:43:52Z",
   "action": "refresh",
   "requested_by": "",
@@ -132,7 +132,7 @@
   "verdict": "ready-to-merge",
   "posted": [],
   "said": {},
-  "outcome": "posting",
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -145,6 +145,10 @@
    "claude",
    "grok",
    "sage"
-  ]
+  ],
+  "blocked": [
+   "provider airplay_receiver is excluded from auto-approval"
+  ],
+  "backport_applies": false
  }
 ]
