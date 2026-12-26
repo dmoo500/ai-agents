@@ -21,10 +21,10 @@
    "head_sha": "a3c889609023fa4e36ae067c64d95cfd0997b3dc",
    "requested_by": "",
    "comments": [],
-   "status": "pending",
-   "attempt": 0,
+   "status": "started",
+   "attempt": 1,
    "queued_at": "2026-12-26T16:10:06.002095+00:00",
-   "started_at": null,
+   "started_at": "2026-12-26T16:10:06.002095+00:00",
    "moved": 0,
    "tries": 0
   }
@@ -63,6 +63,11 @@
   {
    "key": "frontend#3796",
    "time": "2026-12-26T15:59:45.154423+00:00",
+   "retry": false
+  },
+  {
+   "key": "server#9450",
+   "time": "2026-12-26T16:10:06.002095+00:00",
    "retry": false
   }
  ],
@@ -5635,7 +5640,8 @@
   "server#9428": "2026-12-26T14:17:05.548710+00:00",
   "frontend#3794": "2026-12-26T15:12:27.087204+00:00",
   "frontend#3795": "2026-12-26T15:31:03.681146+00:00",
-  "frontend#3796": "2026-12-26T15:59:45.154423+00:00"
+  "frontend#3796": "2026-12-26T15:59:45.154423+00:00",
+  "server#9450": "2026-12-26T16:10:06.002095+00:00"
  },
  "held": {
   "server#8261": [
@@ -5644,6 +5650,9 @@
   "server#9433": [
    "approve requested",
    "reporter replied on support#7549"
+  ],
+  "server#9450": [
+   "approve requested"
   ]
  },
  "fired_at": "2026-12-15T15:44:25.420088+00:00",
