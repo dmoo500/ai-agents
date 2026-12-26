@@ -11,41 +11,41 @@
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The private method `_walk_similar_tracks` has a multi-line docstring with a parameter list, and the review guidelines ask for one line on private methods. This is style only; the behaviour is unaffected.",
+    "reason": "The private method `_walk_similar_tracks` now has a multi-line docstring with a parameter list, while the review guidelines ask for one line on private methods. It has no effect on behaviour.",
     "file": "music_assistant/providers/radio_playlist/__init__.py",
     "line": 294
    },
    {
     "ids": [
-     "B2"
+     "A2"
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The private test helper `_start_track_mix` has a multi-line docstring with a parameter list, against the same guideline. This is style only.",
+    "reason": "The new private test helper `_start_track_mix` has a multi-line docstring with a parameter list, while the review guidelines ask for one line. It is a style point in a test only.",
     "file": "tests/integration/test_managed_pool_e2e.py",
     "line": 90
    }
   ],
   "spec": [
    {
-    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now; the trigger in `App.vue` routes here instead of `/settings`.",
+    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now, with the trigger in `App.vue` routing there.",
     "status": "not-applicable",
-    "evidence": "The PR only names backlog#123 as an example in a template comment of its description. It changes the server's radio playlist provider, not the onboarding wizard."
+    "evidence": "backlog#123 appears only as an example in the PR template's hidden comment in pr.md. This PR fixes the Endless Mix in the server."
    },
    {
-    "requirement": "The page renders the current step inline with back, next, skip and progress, without `KeepAlive`; `?step=` deep-links a step.",
+    "requirement": "The page renders the current step inline with back, next, skip and progress, without `KeepAlive`, and `?step=` deep-links a step.",
     "status": "not-applicable",
-    "evidence": "Frontend work that this server bugfix does not cover; backlog#123 appears only in a template comment."
+    "evidence": "Frontend onboarding work, unrelated to this server bugfix. The item is named only in the PR template's hidden comment."
    },
    {
-    "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, which hands over to `SetupFlowDialog`; at most one dialog is open on top of the page.",
+    "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, with at most one dialog open on top of the page.",
     "status": "not-applicable",
-    "evidence": "Frontend work that this server bugfix does not cover; backlog#123 appears only in a template comment."
+    "evidence": "Frontend onboarding work, unrelated to this server bugfix. The item is named only in the PR template's hidden comment."
    },
    {
     "requirement": "shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
     "status": "not-applicable",
-    "evidence": "Frontend work that this server bugfix does not cover; backlog#123 appears only in a template comment."
+    "evidence": "Frontend onboarding work, unrelated to this server bugfix. The item is named only in the PR template's hidden comment."
    }
   ],
   "human_points": [],
@@ -55,7 +55,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This looks good. The fix keeps other uses of similar tracks unchanged, and the tests cover the cases where an Endless Mix could stop early.\n\nA maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good. The tests cover the case where all similar tracks were played recently, and the fix leaves other uses of similar tracks unchanged.\n\nA maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -69,9 +69,9 @@
     "draft": null
    }
   },
-  "summary": "The fix looks sound and is covered by tests. Only minor docstring style points were found, so no changes are requested."
+  "summary": "The Endless Mix fix holds up against the code and is covered by tests. Only two minor docstring points were found, so no changes are requested."
  },
- "request_id": "server-9456-issue-8098390065",
- "seconds": 28.602032398000006,
- "credits": 31.4669
+ "request_id": "server-9456-issue-8098842691",
+ "seconds": 27.669424886,
+ "credits": 30.83472
 }
