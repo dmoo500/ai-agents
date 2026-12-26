@@ -1,0 +1,18 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "0ce9836d76b2846d9d5231e6156d2acf4a84c315",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/providers/sendspin/player.py",
+   "line": 2756,
+   "explanation": "Awaiting the fade here keeps `hold()` open for a second or more while the player already shows as paused, but `_handle_stop` only clears the queue's `session_id` after `hold()` returns, so `has_lost_paused_stream()` is still false. Pressing play during the fade therefore takes the unpause path instead of `resume()`: `player_queues/play` calls `SendspinPlayer.play()`, which is not implemented and raises `NotImplementedError`, and `players/cmd/play` also bypasses the queue resume; let the queue treat this pause as a lost stream before the fade starts, and test a real resume through the queue controller.",
+   "principle": "Correctness and bugs: broken functionality must be fixed before merge. The change must keep its stated behaviour that a resume during the fade takes over at once.",
+   "citation_url": "https://github.com/music-assistant/server/blob/HEAD/.github/copilot-instructions.md"
+  }
+ ],
+ "request_id": "server-9459-issue-8098698678",
+ "seconds": 176.204067989,
+ "credits": 164.8874
+}
