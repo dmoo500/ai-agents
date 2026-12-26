@@ -3165,6 +3165,42 @@
    "time": "2026-12-26T15:17:06.458081+00:00",
    "outcome": "dispatched",
    "tries": 0
+  },
+  "frontend#3796|board link|123": {
+   "key": "frontend#3796",
+   "action": "board link",
+   "target": "123",
+   "head": "19a7b94562b4857d98ea301191e1f6363bf6c5ee",
+   "time": "2026-12-26T16:16:44.892136+00:00",
+   "outcome": "dispatched",
+   "tries": 0
+  },
+  "frontend#3796|board link|246": {
+   "key": "frontend#3796",
+   "action": "board link",
+   "target": "246",
+   "head": "19a7b94562b4857d98ea301191e1f6363bf6c5ee",
+   "time": "2026-12-26T16:16:44.892136+00:00",
+   "outcome": "dispatched",
+   "tries": 0
+  },
+  "server#9450|board link|123": {
+   "key": "server#9450",
+   "action": "board link",
+   "target": "123",
+   "head": "a3c889609023fa4e36ae067c64d95cfd0997b3dc",
+   "time": "2026-12-26T16:16:44.892136+00:00",
+   "outcome": "dispatched",
+   "tries": 0
+  },
+  "server#9450|board link|188": {
+   "key": "server#9450",
+   "action": "board link",
+   "target": "188",
+   "head": "a3c889609023fa4e36ae067c64d95cfd0997b3dc",
+   "time": "2026-12-26T16:16:44.892136+00:00",
+   "outcome": "dispatched",
+   "tries": 0
   }
  }
 }
