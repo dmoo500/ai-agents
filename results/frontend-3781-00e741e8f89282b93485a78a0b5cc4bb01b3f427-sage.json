@@ -1,0 +1,18 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "00e741e8f89282b93485a78a0b5cc4bb01b3f427",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "src/composables/useExternalSignIn.ts",
+   "line": 321,
+   "explanation": "The PR description says a plain http address works as before, but `canReturnToThisPage()` accepts any http(s) origin, so Home Assistant sign-in there now also uses the one-time code (the updated plain-http test asserts this). Update the description so the plain http case is known to be affected and gets tested.",
+   "principle": "The PR description must be short and specific about what actually changed.",
+   "citation_url": "https://github.com/music-assistant/.github/blob/main/AI_POLICY.md"
+  }
+ ],
+ "request_id": "frontend-3781-issue-8097348453",
+ "seconds": 29.97378370499999,
+ "credits": 50.26962
+}
