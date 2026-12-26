@@ -1,0 +1,18 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "f4719a5398a236670dea5c745f7fe4645dafd57b",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/streams/audio.py",
+   "line": 6473,
+   "explanation": "This adds a rule that lossless audio is raised to the lowest bit depth the player lists for the chosen sample rate, but `music_assistant/controllers/streams/README.md` (line 329) still only describes audio with more bits than the codec takes being brought down. Add a sentence there saying that audio with fewer bits than any listed depth goes out in the lowest listed one, and that lossy codecs stay at 16 bit.",
+   "principle": "A change that makes a controller's README wrong or incomplete updates it in the same PR.",
+   "citation_url": "https://github.com/music-assistant/server/blob/HEAD/AGENTS.md"
+  }
+ ],
+ "request_id": "server-9453-issue-8097752025",
+ "seconds": 58.94358524199998,
+ "credits": 66.6834
+}
