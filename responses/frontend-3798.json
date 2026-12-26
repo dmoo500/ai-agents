@@ -1,0 +1,36 @@
+[
+ {
+  "request_id": "frontend-3798-issue-8098311295",
+  "attempt": 1,
+  "time": "2026-12-26T17:00:10Z",
+  "talk_at": "2026-12-26T16:55:24Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "70ef92a5f3ded4bbd4cd97a793c66929fdc3f12a",
+  "comments": [
+   "issue-8098311295"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": null,
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "ready-to-merge",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
+ }
+]
