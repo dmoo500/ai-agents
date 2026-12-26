@@ -1,0 +1,22 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "65638e273dbb5e18fd56ff94351cbddfdc043a48",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/helpers/tags.py",
+   "line": 1615,
+   "explanation": "Picard and Quod Libet can write a fractional Vorbis `RATING` without an email suffix. A value of `0.8` then becomes one star instead of four, turning a like into a dislike with the default thresholds; handle unsuffixed fractional ratings as well as `RATING:<email>`."
+  },
+  {
+   "severity": "problem",
+   "file": "tests/helpers/test_rating_favorite.py",
+   "line": 216,
+   "explanation": "The async file-parsing tests perform synchronous file copies and Mutagen writes on the event loop, and the WMA test also runs a blocking ffmpeg subprocess. Move the fixture preparation into synchronous fixtures or use `asyncio.to_thread`."
+  }
+ ],
+ "request_id": "server-6805-issue-8098190430",
+ "seconds": 23.732552794000014,
+ "credits": 43.35636
+}
