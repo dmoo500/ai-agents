@@ -2,7 +2,7 @@
  {
   "request_id": "client-408-issue-8095575975",
   "attempt": 1,
-  "time": "2026-12-26T14:48:02Z",
+  "time": "2026-12-26T14:48:08Z",
   "talk_at": "2026-12-26T14:44:42Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -17,20 +17,30 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": null,
+   "full_head": "9999de9c8d0ef132314d92fa80e20a191e73c22e",
    "mode": "full"
   },
   "still_open": [],
   "verdict": "ready-to-merge",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/client/pull/408#pullrequestreview-6515155477"
+  ],
+  "said": {
+   "review": []
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "hardware": {
    "needed": false,
    "ok": true
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "dependency bumps and PRs outside server, frontend and models are approved by the hourly review",
+   "PR must be open and not a draft",
+   "outside server, frontend and models, only dependency bumps by dependabot/renovate/musicassistant-bot are approved"
+  ],
+  "backport_applies": null
  }
 ]
