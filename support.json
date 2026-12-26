@@ -952,7 +952,8 @@
    "muted": false
   }
  },
- "pending": [
+ "pending": [],
+ "started": [
   {
    "issue": 7694,
    "event": "new",
@@ -960,16 +961,21 @@
    "comments": [],
    "requested_by": null,
    "reporter": "sandervv",
-   "attempt": 0,
-   "newest_at": "2026-12-26T14:51:46Z"
+   "attempt": 1,
+   "newest_at": "2026-12-26T14:51:46Z",
+   "at": "2026-12-26T14:54:23.952891+00:00"
   }
  ],
- "started": [],
  "starts": [
   {
    "time": "2026-12-26T14:15:34.625297+00:00",
    "issue": 7693,
    "by": "mohashn"
+  },
+  {
+   "time": "2026-12-26T14:54:23.952891+00:00",
+   "issue": 7694,
+   "by": "sandervv"
   }
  ],
  "closed_told": {}
