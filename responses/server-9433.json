@@ -152,7 +152,7 @@
  {
   "request_id": "server-9433-issue-8094794964",
   "attempt": 1,
-  "time": "2026-12-26T14:07:27Z",
+  "time": "2026-12-26T14:07:33Z",
   "talk_at": "2026-12-26T14:02:14Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -167,14 +167,18 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": "e5a96bac18f515501786e10580bd982fa55fe01d",
+   "full_head": "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
    "mode": "full"
   },
   "still_open": [],
   "verdict": "almost-ready",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9433#pullrequestreview-6514929804"
+  ],
+  "said": {
+   "review": []
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -182,6 +186,19 @@
    "needed": true,
    "ok": false
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "the review doesn't find it ready to merge",
+   "it needs a test on real hardware that the author hasn't confirmed",
+   "PR must be open and not a draft",
+   "music_assistant/controllers/players/README.md is outside providers",
+   "music_assistant/controllers/players/SCENARIOS.md is outside providers",
+   "music_assistant/controllers/players/base.py is outside providers",
+   "music_assistant/controllers/players/state_updates.py is outside providers",
+   "music_assistant/models/media_capabilities.py is outside providers",
+   "tests/scenarios/test_live_source_volume.py is outside providers",
+   "must touch exactly one provider, touches []"
+  ],
+  "backport_applies": true
  }
 ]
