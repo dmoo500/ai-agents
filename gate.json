@@ -4999,7 +4999,25 @@
    "time": "2026-12-26T16:15:15.291695+00:00"
   }
  ],
- "refreshes": {},
+ "refreshes": {
+  "server-9433-refresh-c911671b97a7-2612261634": {
+   "repo": "server",
+   "pr": 9433,
+   "action": "refresh",
+   "head_sha": "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
+   "request_id": "server-9433-refresh-c911671b97a7-2612261634",
+   "requested_by": "",
+   "comments": [],
+   "status": "pending",
+   "attempt": 1,
+   "last": true,
+   "queued_at": "2026-12-26T16:34:23.776667+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0,
+   "since": "2026-12-26T13:15:02.602179+00:00"
+  }
+ },
  "refreshes_ended": {
   "server-9366-refresh-7d31d875b7f4-2612251742": {
    "repo": "server",
