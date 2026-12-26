@@ -6,88 +6,67 @@
   "decisions": [
    {
     "ids": [
-     "C1"
+     "A1"
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "clearPendingGuestAuth removes the same two keys that clearGuestSessionStorage also removes. Both paths are correct today, so sharing the code is an optional cleanup.",
+    "reason": "clearPendingGuestAuth removes the same two keys that clearGuestSessionStorage removes. Both cleanup paths work correctly today, so sharing the code is optional.",
     "file": "src/helpers/guest_session.ts",
     "line": 62
    }
   ],
   "spec": [
    {
-    "requirement": "backlog#187, parity PR 1: the login logic moves into useConnectFlow, no visual change",
+    "requirement": "backlog#187: parity PR 1: the login logic moves into `useConnectFlow`, no visual change",
     "status": "met",
-    "evidence": "src/composables/useConnectFlow.ts:38 holds the connection flow and src/views/Login.vue:512 uses it. The diff of Login.vue only touches the script block, not the template or styles."
+    "evidence": "src/composables/useConnectFlow.ts:38 holds the flow and src/views/Login.vue:509 uses it; the diff changes nothing in the template, and tests/views/Login.test.ts is not changed."
    },
    {
-    "requirement": "backlog#187: the three emits towards App.vue stay as they are",
+    "requirement": "backlog#187: the three emits towards `App.vue` stay as they are",
     "status": "met",
-    "evidence": "src/composables/login/useConnectState.ts:17 keeps the same three events and payloads; src/App.vue:20-22 still listens to them."
+    "evidence": "src/composables/login/useConnectState.ts:17 keeps the names and payloads of connected, authenticated and local-connect."
    },
    {
-    "requirement": "backlog#187: tests, for the part this PR covers",
-    "status": "met",
-    "evidence": "src/helpers/server_connection.test.ts, src/helpers/server_address.test.ts, src/helpers/remembered_connection.test.ts and tests/composables/login/useQrScanner.test.ts; the diff doesn't change the existing login tests."
-   },
-   {
-    "requirement": "backlog#187, parity PR 2: the template in shadcn with the same features as today (screenshots)",
+    "requirement": "backlog#187: parity PR 2: the template in shadcn with the same features as today",
     "status": "not-applicable",
     "evidence": "The PR says it is only the first step of the rebuild."
    },
    {
-    "requirement": "backlog#187: helpers/pkce.ts, helpers/external_login.ts, API wrappers and types, with the one-time code on a direct connection",
+    "requirement": "backlog#187: PKCE and external login helpers, API wrappers and types",
     "status": "not-applicable",
-    "evidence": "Already delivered in frontend#3780 according to the backlog item."
+    "evidence": "Ticked in the backlog item as done in frontend#3780."
    },
    {
     "requirement": "backlog#187: a button for every sign-in method the server offers, on a direct connection",
     "status": "not-applicable",
-    "evidence": "Already delivered in frontend#3772 and frontend#3774 according to the backlog item."
+    "evidence": "Ticked in the backlog item as done in frontend#3772 and frontend#3774."
    },
    {
     "requirement": "backlog#187: the one-time code on a plain http address too",
     "status": "not-applicable",
-    "evidence": "Already delivered in frontend#3795 according to the backlog item."
+    "evidence": "Ticked in the backlog item as done in frontend#3795."
    },
    {
-    "requirement": "backlog#187: Home Assistant on the same path, hand-back with state, length-8 rule removed, ?local=1, auto-launch with an escape hatch, error states",
+    "requirement": "backlog#187: Home Assistant on the same path, hand-back with state, `?local=1`, auto-launch and error states",
     "status": "not-applicable",
-    "evidence": "Later work on the item; this PR only moves the existing logic."
+    "evidence": "Outside this PR, which only moves the existing connection logic."
    },
    {
-    "requirement": "backlog#187: land or close frontend#2896, frontend#2617 and frontend#2898 before the parity PRs",
+    "requirement": "backlog#187: tests",
     "status": "not-applicable",
-    "evidence": "A planning step outside the code of this PR; the state of those PRs is not in the files provided."
+    "evidence": "This item covers the whole rebuild. For this step, the PR adds tests for the server address, remembered connection, server connection and QR scanner code."
    },
    {
-    "requirement": "backlog#123: route onboarding at /onboarding, with the trigger in App.vue routing there",
+    "requirement": "backlog#123: Wizard page at /onboarding, all checklist items",
     "status": "not-applicable",
-    "evidence": "backlog#123 only appears as an example in the PR template's comment; the PR links backlog#187."
-   },
-   {
-    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress, and ?step= deep-links a step",
-    "status": "not-applicable",
-    "evidence": "backlog#123 only appears as an example in the PR template's comment; the PR links backlog#187."
-   },
-   {
-    "requirement": "backlog#123: a step that adds a provider opens the existing AddProviderDialog, with at most one dialog open",
-    "status": "not-applicable",
-    "evidence": "backlog#123 only appears as an example in the PR template's comment; the PR links backlog#187."
-   },
-   {
-    "requirement": "backlog#123: shadcn/Tailwind from src/components/ui only, no new Vuetify",
-    "status": "not-applicable",
-    "evidence": "backlog#123 only appears as an example in the PR template's comment; the PR links backlog#187."
+    "evidence": "Only mentioned as an example in the PR template's comment; this PR does not cover it."
    }
   ],
   "human_points": [
    {
-    "point": "Add tests for the server connection helper: successful, failed and timed-out connections, waiting for server information, and remote connections with and without a guest session.",
+    "point": "Add tests for server connections that succeed, fail or time out, and for remote connections with and without a guest session.",
     "raised_by": [
-     "review-5061732357",
-     "pullreview-6515866290"
+     "review-5061732357"
     ],
     "settled_by": [
      "pullreview-6516031900"
@@ -95,10 +74,9 @@
     "status": "addressed"
    },
    {
-    "point": "Add tests for the QR scanner: remote IDs, join links with and without a remote ID, an invalid code and a camera error.",
+    "point": "Add tests for the QR scanner, covering remote IDs, join links, invalid codes and camera errors.",
     "raised_by": [
-     "review-5061732358",
-     "pullreview-6515866290"
+     "review-5061732358"
     ],
     "settled_by": [
      "pullreview-6516031900"
@@ -112,7 +90,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This looks good. The refactor meets the first step of backlog#187, and we found no change in how login works.\n\nBoth earlier requests are now addressed. The server connection tests cover successful connections, failures, timeouts, waiting for server information and remote connections with and without a guest session. The QR scanner tests cover remote IDs, join links with and without a remote ID, invalid codes and camera errors.\n\nA maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good. The refactor meets the first step of backlog#187, and we found no change in login behaviour.\n\nBoth earlier requests are addressed: the server connection helper and the QR scanner now have their own tests.\n\nA maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -122,13 +100,13 @@
    "breaking": false,
    "held": false,
    "board": {
-    "covers": "The first step of backlog#187: the login page's connection logic moves into useConnectFlow and smaller composables and helpers, with no visual change.",
+    "covers": "The first parity step of backlog#187: the login logic moves into `useConnectFlow` with no visual change. The shadcn template and the remaining sign-in work are not part of it.",
     "draft": null
    }
   },
-  "summary": "No changes are needed: the refactor meets the first step of backlog#187 and both earlier test requests are fixed. The only finding is a minor, optional cleanup."
+  "summary": "The refactor meets the first step of backlog#187 and both earlier test requests are fixed. Only one optional minor point remains."
  },
- "request_id": "frontend-3797-push-0d2177bb4078",
- "seconds": 52.245423281,
- "credits": 48.18102
+ "request_id": "frontend-3797-issue-8098828058",
+ "seconds": 37.102748915999996,
+ "credits": 37.06248
 }
