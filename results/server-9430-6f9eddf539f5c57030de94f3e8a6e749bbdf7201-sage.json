@@ -1,0 +1,18 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "6f9eddf539f5c57030de94f3e8a6e749bbdf7201",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/player_queues/state.py",
+   "line": 170,
+   "explanation": "The comment says this holds the position the player had when its protocol detached, but `_get_flow_position` calls `_keep_detached_position` on every flow-mode update, so it is a running position that also carries the pause state and keeps counting after the return. Describe it as the last known flow stream position, and consider a name such as `last_flow_position`, so a reader does not assume it is only set on a detach.",
+   "principle": "Comments must describe current behavior, and names must say what a variable holds so a reader does not have to guess.",
+   "citation_url": "https://github.com/music-assistant/server/blob/HEAD/AGENTS.md"
+  }
+ ],
+ "request_id": "server-9430-issue-8095380815",
+ "seconds": 98.651107913,
+ "credits": 91.27262
+}
