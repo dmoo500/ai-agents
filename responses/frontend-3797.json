@@ -1,0 +1,39 @@
+[
+ {
+  "request_id": "frontend-3797-issue-8098243063",
+  "attempt": 1,
+  "time": "2026-12-26T16:56:44Z",
+  "talk_at": "2026-12-26T16:52:12Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "ad69a313126f94c31eb84a93a94feff2be795478",
+  "comments": [
+   "issue-8098243063"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": null,
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] src/helpers/server_connection.ts:10: The new helper file has no colocated test, which the README requires for every new helper. Login.test.ts covers the guest branch of connectRemote and an API wait timeout indirectly, but its WebSocket mock always opens, so the error and timeout paths of",
+   "[problem] src/composables/login/useQrScanner.ts:15: No test references useQrScanner, and Login.test.ts stubs QrcodeStream with an empty div that never emits a code. The parsing, redirect and error branches are therefore untested, while the project standard asks for unit tests with new composables."
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
+ }
+]
