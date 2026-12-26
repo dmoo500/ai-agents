@@ -1,0 +1,39 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "0f21dbf0fd8db4593868c55905382433f31adb64",
+ "findings": [],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The password card is the only caller of `changePassword`, and it handles both the new `User` reply and the rejection that replaces the old `false` result.",
+   "file": "src/components/profile/PasswordSettings.vue",
+   "line": 168
+  },
+  {
+   "fact": "`changePassword` turns off the global error toast, and the card shows every failure itself, either at the current password field or as a toast, so no error is lost or shown twice.",
+   "file": "src/components/profile/PasswordSettings.vue",
+   "line": 138
+  },
+  {
+   "fact": "The reply replaces the signed-in user inside the preference write queue and only when the same account is still signed in, so it can't undo a queued preference write or land on another account.",
+   "file": "src/components/profile/PasswordSettings.vue",
+   "line": 169
+  },
+  {
+   "fact": "Only the password card uses `createPasswordSchema`, so the new 8 character minimum and the `currentPassword` field don't affect other forms.",
+   "file": "src/components/profile/PasswordSettings.vue",
+   "line": 116
+  },
+  {
+   "fact": "Hiding the password fields when you edit yourself leaves the form's password empty, and an empty password is not sent, so your other changes still save.",
+   "file": "src/components/users/EditUserDialog.vue",
+   "line": 294
+  }
+ ],
+ "unread": [],
+ "summary": "No new findings. The password card, its error handling and the user management change hold up, and the `has_password` fallback stays as the maintainer decided.",
+ "request_id": "frontend-3792-issue-8094666931",
+ "seconds": 80.664442528,
+ "credits": 67.8158
+}
