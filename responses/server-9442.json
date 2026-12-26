@@ -302,7 +302,7 @@
  {
   "request_id": "server-9442-issue-8094262593",
   "attempt": 1,
-  "time": "2026-12-26T13:34:41Z",
+  "time": "2026-12-26T13:34:44Z",
   "action": "reply",
   "requested_by": "OzGav",
   "head_sha": "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d",
@@ -311,8 +311,8 @@
   ],
   "writer": "ok",
   "credits": 12.23348,
-  "outcome": "posting",
-  "summary": "",
+  "outcome": "done",
+  "summary": "Writer: The author clarified that catch-up is approximate in response to testing feedback. No reply needed.",
   "still_open": [],
   "posted": []
  }
