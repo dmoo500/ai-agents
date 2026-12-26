@@ -979,36 +979,8 @@
    "newest_at": "2026-12-26T17:20:51Z"
   }
  ],
- "started": [
-  {
-   "issue": 7692,
-   "event": "reply",
-   "request_id": "support-7692-reply-8098573742",
-   "comments": [
-    {
-     "id": 8097862786,
-     "by": "marcelveldt",
-     "role": "maintainer"
-    },
-    {
-     "id": 8098573742,
-     "by": "tonyrb",
-     "role": "reporter"
-    }
-   ],
-   "requested_by": "tonyrb",
-   "reporter": "tonyrb",
-   "attempt": 1,
-   "newest_at": "2026-12-26T17:07:27Z",
-   "at": "2026-12-26T17:18:08.912487+00:00"
-  }
- ],
+ "started": [],
  "starts": [
-  {
-   "time": "2026-12-26T16:20:57.370065+00:00",
-   "issue": 7696,
-   "by": "lbschenkel"
-  },
   {
    "time": "2026-12-26T17:07:51.053574+00:00",
    "issue": 7696,
