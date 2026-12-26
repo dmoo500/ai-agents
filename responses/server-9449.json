@@ -205,7 +205,7 @@
  {
   "request_id": "server-9449-issue-8097407289",
   "attempt": 1,
-  "time": "2026-12-26T16:11:57Z",
+  "time": "2026-12-26T16:12:03Z",
   "action": "recheck",
   "requested_by": "marcelveldt",
   "head_sha": "5ae0d4e400e59e485ae6593ae12976d38e782cb7",
@@ -214,11 +214,14 @@
   ],
   "writer": "ok",
   "credits": 13.50176,
-  "outcome": "posting",
-  "summary": "",
+  "outcome": "done",
+  "summary": "Writer: Rechecked the remaining FailedCommand request and recorded the maintainer's decision to preserve outage backoff. No open points.",
   "still_open": [
-   "Not posted: @marcelveldt (issue-8097407289): a point without an inline comment; read issue-8097407289."
+   "Waived by @marcelveldt (issue-8097407289): a point without an inline comment; read issue-8097407289."
   ],
-  "posted": []
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9449#issuecomment-8097461216",
+   "https://github.com/music-assistant/server/pull/9449#issuecomment-8097461531"
+  ]
  }
 ]
