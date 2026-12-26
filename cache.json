@@ -2039,42 +2039,23 @@
   },
   "support": false
  },
- "server#6805": {
+ "models#546": {
   "fingerprint": [
-   "2026-12-26T17:15:37Z",
-   "65638e273dbb5e18fd56ff94351cbddfdc043a48",
-   "d3b23a07252e4a1b3b9755f09c09863b74cd5309",
+   "2026-12-26T17:34:14Z",
+   "09c455d6fd2c3c114b89f317ff00b4869bd196ca",
+   null,
    false,
    null,
    null,
    null,
    null,
-   [
-    "done"
-   ],
+   [],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T17:27:26.607451+00:00",
-  "item": {
-   "pr": "server#6805",
-   "url": "https://github.com/music-assistant/server/pull/6805",
-   "untrusted_title": "Import star ratings from local files, with optional likes and dislikes",
-   "author": "kiwipaulrob",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "admins"
-   ],
-   "since": "2026-12-26T17:15:37+00:00",
-   "verdict": "almost-ready",
-   "size": "XL",
-   "flags": [
-    "open-maintainer-point"
-   ],
-   "head_sha": "65638e273dbb5e18fd56ff94351cbddfdc043a48"
-  },
+  "read_at": "2026-12-26T17:35:17.615430+00:00",
+  "item": null,
   "support": false
  },
  "server#7316": {
