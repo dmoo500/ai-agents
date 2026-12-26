@@ -1,0 +1,49 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "46928e3b48970655b5f1fc168500c44c4f5cfbdc",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/radio_playlist/__init__.py",
+   "line": 370,
+   "explanation": "The key holds only the seed, but the lookup task inherits the current user, so Last.fm's titles are searched only on that user's music sources. If another user with a different private service starts the same mix, `visible_items` drops those tracks and they get no top-up for up to 14 days.",
+   "fix": "Make the key depend on the user's visible music sources. Last.fm's own cache of resolved tracks is also shared between users, so check that it doesn't return the first user's tracks again."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/radio_playlist/__init__.py",
+   "line": 406,
+   "explanation": "Only an empty result gets the short expiration. When some searches fail because a music service is rate limited or unavailable, Last.fm's resolver skips those titles and returns the rest, so a list of one or two tracks is kept for 14 days and the mix stays repetitive.",
+   "fix": "Use the short expiration whenever fewer than SIMILAR_TRACKS_TOP_UP_SIZE tracks were found."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "`top_up_similar` defaults to False and the callers in queue_loader.py, smart_playlist and music_quiz don't pass it, so only the Endless Mix playlist gets the top-up.",
+   "file": "music_assistant/providers/radio_playlist/__init__.py",
+   "line": 143
+  },
+  {
+   "fact": "`_walk_similar_tracks` has a single caller, which passes the new required `top_up` argument.",
+   "file": "music_assistant/providers/radio_playlist/__init__.py",
+   "line": 216
+  },
+  {
+   "fact": "`_split_by_track_filter` keeps the walk's earlier rules: base tracks and too long tracks are skipped, and the rest is split by the published track filter.",
+   "file": "music_assistant/providers/radio_playlist/__init__.py",
+   "line": 423
+  },
+  {
+   "fact": "`create_task` returns the running task for a known task_id and closes the new coroutine, so refills during a lookup don't start a second one.",
+   "file": "music_assistant/mass.py",
+   "line": 1072
+  }
+ ],
+ "unread": [],
+ "summary": "Two minor points, both about what the 14-day top-up cache stores: results tied to the first user's music sources, and incomplete results. The other callers of the shared code keep their behavior.",
+ "request_id": "server-9460-issue-8098865663",
+ "seconds": 93.796669521,
+ "credits": 102.11032
+}
