@@ -2,7 +2,7 @@
  {
   "request_id": "server-9447-issue-8094378833",
   "attempt": 1,
-  "time": "2026-12-26T13:45:54Z",
+  "time": "2026-12-26T13:46:03Z",
   "talk_at": "2026-12-26T13:40:18Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -17,7 +17,7 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": null,
+   "full_head": "dbac8a3d9fc0feb337ea9775f26d5e34d0c576f2",
    "mode": "full"
   },
   "still_open": [
@@ -25,9 +25,16 @@
    "[problem] music_assistant/controllers/webserver/auth.py:2096: The password is written first, and _ensure_not_last_admin only runs later in update_user_role, so a last_admin refusal leaves the new password in place. It needs the only administrator to change their password and lower their own role in"
   ],
   "verdict": "almost-ready",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9447#pullrequestreview-6514813326"
+  ],
+  "said": {
+   "review": [
+    "[problem] music_assistant/controllers/webserver/auth.py:2090: update_user_role returns early for an unchanged role, but the new check runs before it for any given role. test_roles.py explicitly allows a custom role to lose config.providers.own while a holder owns a source, so an update that includes",
+    "[problem] music_assistant/controllers/webserver/auth.py:2096: The password is written first, and _ensure_not_last_admin only runs later in update_user_role, so a last_admin refusal leaves the new password in place. It needs the only administrator to change their password and lower their own role in"
+   ]
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -35,6 +42,25 @@
    "needed": false,
    "ok": true
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "the review doesn't find it ready to merge",
+   "PR must be open and not a draft",
+   "music_assistant/constants.py is outside providers",
+   "music_assistant/controllers/webserver/README.md is outside providers",
+   "music_assistant/controllers/webserver/auth.py is outside providers",
+   "music_assistant/controllers/webserver/controller.py is outside providers",
+   "music_assistant/controllers/webserver/helpers/auth_providers.py is outside providers",
+   "music_assistant/controllers/webserver/identities.py is outside providers",
+   "music_assistant/strings.json is outside providers",
+   "music_assistant/translations/en.json is outside providers",
+   "tests/controllers/webserver/test_auth_identities.py is outside providers",
+   "tests/controllers/webserver/test_auth_provider.py is outside providers",
+   "tests/controllers/webserver/test_provider_pages.py is outside providers",
+   "tests/controllers/webserver/test_roles.py is outside providers",
+   "tests/test_webserver_auth.py is outside providers",
+   "must touch exactly one provider, touches []"
+  ],
+  "backport_applies": false
  }
 ]
