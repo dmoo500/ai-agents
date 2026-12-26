@@ -10,17 +10,17 @@
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "Mapping to a loaded but unavailable instance is existing, deliberate behaviour with its own test: an available instance is preferred, and otherwise the link still names the right item. An item mapped this way needs no catch-up. Where the service has to confirm the link first, as with Apple Music albums, a failed check adds no mapping and the item stays selectable for catch-up. The PR's goal of avoiding full rechecks is unaffected.",
+    "reason": "The mapping helper falls back to an unavailable instance on purpose, and an existing test covers it. The link is built from the MusicBrainz URL without a request to the service, so it is still valid when the service is back, and an item that got one is not selected for a recheck. Apple Music albums that can't be verified during an outage get no link and are picked up by the catch-up.",
     "file": "music_assistant/controllers/music/helpers.py",
-    "line": 431
+    "line": 428
    },
    {
     "ids": [
      "B2"
     ],
-    "decision": "downgraded",
-    "severity": "minor",
-    "reason": "Reopening the previous interval does include the healthy period, but only when a second outage starts before the first catch-up has drained. It selects only identified items without a link to that service, in batches of at most 50 per run, and MusicBrainz detail lookups are cached for 30 days. A person already raised the same point on this line.",
+    "decision": "rejected",
+    "severity": null,
+    "reason": "Already raised on the PR by a person, and answered by the maintainer who wrote it: treating both outages as one is on purpose. It only happens when a service goes down again before the catch-up is finished, costs some extra lookups and loses nothing.",
     "file": "music_assistant/controllers/metadata/controller.py",
     "line": 997
    },
@@ -28,11 +28,11 @@
     "ids": [
      "B3"
     ],
-    "decision": "downgraded",
-    "severity": "minor",
-    "reason": "The two-hour margin is a documented choice, because an outage is only noticed at the next run. It can repeat some lookups made while the service was up, but only for unmapped items from that short window, and mostly from cached MusicBrainz answers. It does not bring back the full-library recheck.",
-    "file": "music_assistant/controllers/metadata/controller.py",
-    "line": 998
+    "decision": "rejected",
+    "severity": null,
+    "reason": "The two-hour margin is deliberate and documented: runs are an hour apart and one can be skipped during a sync, so the real start of an outage is unknown. The extra rechecks are limited to unlinked items looked up in that short window, and the maintainer who wrote the PR said on it that the catch-up is approximate and not worth extra timestamps.",
+    "file": "music_assistant/controllers/metadata/constants.py",
+    "line": 110
    },
    {
     "ids": [
@@ -40,13 +40,43 @@
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The private method's docstring runs over several lines and explains how providers are remembered, forgotten and seeded, which the project's docstring guidance leaves to inline comments.",
+    "reason": "The private method has a multi-line docstring that explains how the stored state is seeded and kept, while the team's guideline is one line for private methods. It is optional, and the method already had a multi-line docstring before this PR.",
     "file": "music_assistant/controllers/metadata/controller.py",
     "line": 946
    }
   ],
   "spec": [],
   "human_points": [
+   {
+    "point": "Is the catch-up after an outage meant to be approximate? If so, qualify the recovery guarantee in the description.",
+    "raised_by": [
+     "pullreview-6514632128"
+    ],
+    "settled_by": [
+     "issue-8094262593"
+    ],
+    "status": "addressed"
+   },
+   {
+    "point": "A delayed availability check can leave a missed lookup outside the two-hour window; could the window start from a recorded availability change or the last known healthy observation?",
+    "raised_by": [
+     "review-5060667482"
+    ],
+    "settled_by": [
+     "review-5060767799"
+    ],
+    "status": "addressed"
+   },
+   {
+    "point": "Reopening the previous outage also includes the healthy period between outages; would separate intervals be practical?",
+    "raised_by": [
+     "review-5060667490"
+    ],
+    "settled_by": [
+     "review-5060769387"
+    ],
+    "status": "addressed"
+   },
    {
     "point": "The hourly run or a slow service startup could still make Music Assistant forget a service and recheck the whole library.",
     "raised_by": [
@@ -58,30 +88,6 @@
      "review-5059729220"
     ],
     "status": "addressed"
-   },
-   {
-    "point": "Is the catch-up after an outage meant to be approximate? If so, qualify the recovery guarantee in the description.",
-    "raised_by": [
-     "pullreview-6514632128"
-    ],
-    "settled_by": [],
-    "status": "open"
-   },
-   {
-    "point": "A delayed availability check can leave a missed lookup outside the two-hour window; start the window from a recorded availability change or the last known healthy observation.",
-    "raised_by": [
-     "review-5060667482"
-    ],
-    "settled_by": [],
-    "status": "open"
-   },
-   {
-    "point": "Reopening the previous outage interval also includes the healthy period between outages; keep separate intervals until each drains.",
-    "raised_by": [
-     "review-5060667490"
-    ],
-    "settled_by": [],
-    "status": "open"
    }
   ],
   "hardware": {
@@ -90,7 +96,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @OzGav! This looks good. The earlier issue is fixed: an hourly run while a service is still loading no longer causes Music Assistant to recheck the whole library when that service becomes available.\n\nA maintainer will take it from here.",
+  "review": "Thanks @OzGav! This looks good. No further changes are needed.\n\nA maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -104,9 +110,9 @@
     "draft": null
    }
   },
-  "summary": "No blocking findings: one is rejected and three are minor. Three points from a community reviewer about how exact the catch-up after an outage is are still open."
+  "summary": "No changes are needed: the only confirmed finding is a minor docstring style point. The questions about how exact the catch-up is were answered on the PR."
  },
- "request_id": "server-9442-refresh-020ffbb153b9-2612261309",
- "seconds": 68.75774956299995,
- "credits": 60.87772
+ "request_id": "server-9442-refresh-020ffbb153b9-2612261332",
+ "seconds": 49.553981445999995,
+ "credits": 55.35392
 }
