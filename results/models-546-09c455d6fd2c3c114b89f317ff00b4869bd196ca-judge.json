@@ -1,0 +1,106 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "09c455d6fd2c3c114b89f317ff00b4869bd196ca",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "B1"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The comment on password_login_enabled mostly repeats the field name, and the one on can_disable_password_login adds only that it applies right now. This is optional comment cleanup with no effect on behaviour.",
+    "file": "music_assistant_models/auth.py",
+    "line": 204
+   }
+  ],
+  "spec": [
+   {
+    "requirement": "Policy: a model for `auth/policy` and `auth/policy/update` (the part this PR covers).",
+    "status": "met",
+    "evidence": "music_assistant_models/auth.py:201 holds both settings, whether password sign-in can be switched off, and the reason why not; tests/test_auth.py:86 covers the defaults and round trip."
+   },
+   {
+    "requirement": "Policy: the `auth/policy` and `auth/policy/update` commands, guard, fail-open and admins-only break-glass in the builtin provider.",
+    "status": "not-applicable",
+    "evidence": "Server work; the PR description says it only adds the model."
+   },
+   {
+    "requirement": "Accounts get an e-mail and a list of linked identities; an identity attaches by issuer and subject, verified e-mail or explicit link, never by username.",
+    "status": "not-applicable",
+    "evidence": "Outside this PR, which only adds the policy model."
+   },
+   {
+    "requirement": "Admins can create an account without a password and switch password sign-in off once an admin has a linked identity.",
+    "status": "not-applicable",
+    "evidence": "Enforced in the server; this PR only adds the model that carries the policy."
+   },
+   {
+    "requirement": "auth.db v7: `users.email`, `user_identities`, delete and prune lists, idempotent migration.",
+    "status": "not-applicable",
+    "evidence": "Server work, ticked in the backlog item as server#9366."
+   },
+   {
+    "requirement": "`resolve_federated_user`: subject, explicit link, verified e-mail, account creation with default role and group mapping, valid generated usernames.",
+    "status": "not-applicable",
+    "evidence": "Server work, ticked in the backlog item as server#9366."
+   },
+   {
+    "requirement": "`auth/user/create` without a password, `has_password`, `login_methods` on `auth/users`, e-mail editable by admins only.",
+    "status": "not-applicable",
+    "evidence": "Outside this PR; the backlog item tracks it in server#9447."
+   },
+   {
+    "requirement": "`auth/user/identities` and `auth/user/identity/unlink` with the last-method guard; old command names kept as aliases.",
+    "status": "not-applicable",
+    "evidence": "Server work, ticked in the backlog item as server#9416."
+   },
+   {
+    "requirement": "A self password change asks the current password.",
+    "status": "not-applicable",
+    "evidence": "Outside this PR; the backlog item tracks it in server#9447."
+   },
+   {
+    "requirement": "`auth/signin_methods` plus an update event; `auth/providers` gains name and icon.",
+    "status": "not-applicable",
+    "evidence": "Outside this PR, which only adds the policy model."
+   },
+   {
+    "requirement": "Next free `API_SCHEMA_VERSION`.",
+    "status": "not-applicable",
+    "evidence": "Outside this PR, which only adds the policy model to the models package."
+   },
+   {
+    "requirement": "Tests: migration from a v5 fixture run twice, linking matrix, policy.",
+    "status": "not-applicable",
+    "evidence": "These cover server behaviour; the new model has its own test at tests/test_auth.py:86."
+   }
+  ],
+  "human_points": [],
+  "hardware": {
+   "needed": false,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! This looks good. The defaults are safe, and the test checks both the defaults and that the settings survive saving and loading without affecting existing models.\n\nNo changes requested. A maintainer will take it from here.",
+  "inline": [],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "",
+   "bugfix": false,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "Adds the sign-in policy model for music-assistant/backlog#186; the server commands, guard and break-glass are not part of this PR.",
+    "draft": null
+   }
+  },
+  "summary": "The new sign-in policy model is additive, tested and covers its part of the backlog item. Only an optional comment cleanup was found, so no changes are requested."
+ },
+ "request_id": "models-546-issue-8099109344",
+ "seconds": 25.85543446300001,
+ "credits": 20.41108
+}
