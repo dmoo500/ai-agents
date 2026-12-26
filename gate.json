@@ -5019,22 +5019,22 @@
   }
  ],
  "refreshes": {
-  "server-9433-refresh-c911671b97a7-2612261634": {
+  "server-9451-refresh-8272fc5524ca-2612261639": {
    "repo": "server",
-   "pr": 9433,
+   "pr": 9451,
    "action": "refresh",
-   "head_sha": "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
-   "request_id": "server-9433-refresh-c911671b97a7-2612261634",
+   "head_sha": "8272fc5524caa12ccae2e8b14f3582219669b986",
+   "request_id": "server-9451-refresh-8272fc5524ca-2612261639",
    "requested_by": "",
    "comments": [],
-   "status": "started",
+   "status": "pending",
    "attempt": 1,
    "last": true,
-   "queued_at": "2026-12-26T16:34:23.776667+00:00",
-   "started_at": "2026-12-26T16:34:23.776667+00:00",
+   "queued_at": "2026-12-26T16:39:42.224075+00:00",
+   "started_at": null,
    "moved": 0,
    "tries": 0,
-   "since": "2026-12-26T13:15:02.602179+00:00"
+   "since": "2026-12-12T16:43:56+00:00"
   }
  },
  "refreshes_ended": {
@@ -5487,6 +5487,16 @@
    "queued_at": "2026-12-26T15:59:45.154423+00:00",
    "started_at": "2026-12-26T15:59:45.154423+00:00",
    "since": "2026-12-26T15:55:57.487982+00:00"
+  },
+  "server-9433-refresh-c911671b97a7-2612261634": {
+   "repo": "server",
+   "pr": 9433,
+   "head_sha": "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
+   "outcome": "done",
+   "at": "2026-12-26T16:39:42.224075+00:00",
+   "queued_at": "2026-12-26T16:34:23.776667+00:00",
+   "started_at": "2026-12-26T16:34:23.776667+00:00",
+   "since": "2026-12-26T13:15:02.602179+00:00"
   }
  },
  "given_up": {},
