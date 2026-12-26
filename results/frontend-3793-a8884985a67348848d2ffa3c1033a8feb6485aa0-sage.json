@@ -1,0 +1,26 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "a8884985a67348848d2ffa3c1033a8feb6485aa0",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "src/helpers/sign_in_methods.ts",
+   "line": 62,
+   "explanation": "`login_methods` only holds sign-ins that work right now (see the comment in interfaces.ts), so an empty list can also mean that the user's linked provider is currently disabled or unavailable. Such a user with an email address gets the \"No linked sign-in\" badge while the edit dialog can still list the linked account; use a label that is true in both cases, such as \"Cannot sign in right now\", or tell the two states apart.",
+   "principle": "Never silently swallow errors or anomalous data; don't collapse distinct states into a bool or a silent default.",
+   "citation_url": "https://github.com/music-assistant/server/pull/3722#discussion_r3106867386"
+  },
+  {
+   "severity": "minor",
+   "file": "src/composables/useSignInMethods.ts",
+   "line": 9,
+   "explanation": "`loadSignInMethods` repeats the fetch, catch and log logic that `fetchMethods` in `useLinkSignIn.ts` already has, down to the same error text. Let `useLinkSignIn` use this new composable and filter its result on `requires_redirect`, so the loading logic lives in one place.",
+   "principle": "Extract shared logic into composables under `src/composables/` and reuse it instead of duplicating it.",
+   "citation_url": "https://github.com/music-assistant/frontend/pull/2005#discussion_r3516284027"
+  }
+ ],
+ "request_id": "frontend-3793-issue-8095252332",
+ "seconds": 79.22905690800002,
+ "credits": 78.42398
+}
