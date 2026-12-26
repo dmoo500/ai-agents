@@ -1,0 +1,59 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "65638e273dbb5e18fd56ff94351cbddfdc043a48",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/filesystem_local/__init__.py",
+   "line": 3535,
+   "explanation": "Raising the like threshold (or lowering the dislike one) never corrects states an earlier sync set. After a sync with \"3 stars or more\", switching to 5 stars and using \"Read all files again\" leaves every 3 and 4 star track liked: its rating did not change, so this branch only fills in missing states. This is the changed-thresholds case raised in the PR discussion, and neither the setting's description nor the README mentions it.",
+   "fix": "Say in the setting's description and the README that changed thresholds only apply to tracks without a like or dislike, or clear the states the ratings gave when the thresholds change."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/constants.py",
+   "line": 75,
+   "explanation": "Tracks sent to clients now carry a filled `metadata.rating`, and the comment above this constant asks for a bump when the server starts sending a new model field, but the PR leaves it at 143. One bump covers all changes since the last release (https://github.com/music-assistant/server/pull/7930#issuecomment-6993863191), and the last release's number can't be read from these files, so this could not be settled.",
+   "fix": "If the latest release (nightlies included) already has 143, bump to 144. Otherwise nothing is needed."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "record_from_provider keeps its signature, its choice of users and its INSERT OR IGNORE. The user lookup only moved into a helper with the same logic, so the other music sources that call it behave as before.",
+   "file": "music_assistant/controllers/music/favorites.py",
+   "line": 345
+  },
+  {
+   "fact": "The stars are stored under the new key rating_stars. The underscore keeps it apart from ffprobe's normalized \"rating\" (the explicit flag of an MP4 file), so no existing tag is overwritten.",
+   "file": "music_assistant/helpers/tags.py",
+   "line": 145
+  },
+  {
+   "fact": "replace_from_provider does not clear the cached search results itself, but the end of a library sync does, and only a sync calls it.",
+   "file": "music_assistant/controllers/music/controller.py",
+   "line": 3963
+  },
+  {
+   "fact": "get_track only changes the rating and checksum it returns when ratings are used as likes, the file changed since the last sync and its rating differs. The older checksum makes the next sync read the file again.",
+   "file": "music_assistant/providers/filesystem_local/__init__.py",
+   "line": 3559
+  },
+  {
+   "fact": "The cloud sources inherit the changed sync code but turn ratings off, so they get no new settings. Without a rating on the track, no like or dislike is applied.",
+   "file": "music_assistant/providers/filesystem_cloud/base.py",
+   "line": 161
+  },
+  {
+   "fact": "WebDAV also turns ratings off, so its settings and sync behave as before.",
+   "file": "music_assistant/providers/webdav/provider.py",
+   "line": 47
+  }
+ ],
+ "unread": [],
+ "summary": "No blocking issues found. Two minor points: changed thresholds don't correct likes and dislikes that were already set, and the API schema number may need a bump for the new rating field.",
+ "request_id": "server-6805-issue-8098190430",
+ "seconds": 152.70665055199999,
+ "credits": 116.16358
+}
