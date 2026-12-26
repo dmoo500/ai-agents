@@ -27,28 +27,9 @@
    "started_at": "2026-12-26T13:46:11.396445+00:00",
    "moved": 0,
    "tries": 0
-  },
-  "server-9448-push-f78f00036211": {
-   "repo": "server",
-   "pr": 9448,
-   "action": "push",
-   "head_sha": "f78f000362117ca7878e2dda03550d393d2beef5",
-   "requested_by": "",
-   "comments": [],
-   "status": "started",
-   "attempt": 1,
-   "queued_at": "2026-12-26T13:46:11.396445+00:00",
-   "started_at": "2026-12-26T13:46:11.396445+00:00",
-   "moved": 0,
-   "tries": 0
   }
  },
  "starts": [
-  {
-   "key": "frontend#3702",
-   "time": "2026-12-26T11:46:21.247022+00:00",
-   "retry": false
-  },
   {
    "key": "server#8894",
    "time": "2026-12-26T11:53:25.213282+00:00",
@@ -126,26 +107,6 @@
   }
  ],
  "ended": [
-  {
-   "request": {
-    "repo": "frontend",
-    "pr": 3775,
-    "action": "push",
-    "head_sha": "56f7c68f5502cad57f60639ae197f5a5325350f9",
-    "requested_by": "",
-    "comments": [],
-    "status": "started",
-    "attempt": 1,
-    "queued_at": "2026-12-25T11:51:58.015903+00:00",
-    "started_at": "2026-12-25T11:51:58.015903+00:00",
-    "moved": 0,
-    "tries": 0,
-    "judge": "ok"
-   },
-   "time": "2026-12-25T11:57:12.889839+00:00",
-   "outcome": "done",
-   "judge": "ok"
-  },
   {
    "request": {
     "repo": "frontend",
@@ -2125,6 +2086,26 @@
    "time": "2026-12-26T13:34:08.935058+00:00",
    "outcome": "done",
    "judge": "ok"
+  },
+  {
+   "request": {
+    "repo": "server",
+    "pr": 9448,
+    "action": "push",
+    "head_sha": "f78f000362117ca7878e2dda03550d393d2beef5",
+    "requested_by": "",
+    "comments": [],
+    "status": "started",
+    "attempt": 1,
+    "queued_at": "2026-12-26T13:46:11.396445+00:00",
+    "started_at": "2026-12-26T13:46:11.396445+00:00",
+    "moved": 0,
+    "tries": 0,
+    "judge": "ok"
+   },
+   "time": "2026-12-26T13:52:18.868444+00:00",
+   "outcome": "done",
+   "judge": "ok"
   }
  ],
  "cutoffs": {
@@ -2151,34 +2132,6 @@
   "frontend#3654": "2026-12-15T15:45:14+00:00"
  },
  "attempts": [
-  {
-   "request": {
-    "repo": "frontend",
-    "pr": 3775,
-    "action": "push",
-    "head_sha": "56f7c68f5502cad57f60639ae197f5a5325350f9",
-    "requested_by": "",
-    "comments": [],
-    "status": "started",
-    "attempt": 1,
-    "queued_at": "2026-12-25T11:51:58.015903+00:00",
-    "started_at": "2026-12-25T11:51:58.015903+00:00",
-    "moved": 0,
-    "tries": 0
-   },
-   "entry": {
-    "attempt": 1,
-    "outcome": "done",
-    "legs": {
-     "claude": "ok",
-     "grok": "ok",
-     "sage": "ok"
-    },
-    "judge": "ok",
-    "posted": []
-   },
-   "time": "2026-12-25T11:57:12.889839+00:00"
-  },
   {
    "request": {
     "repo": "frontend",
@@ -5078,6 +5031,29 @@
     ]
    },
    "time": "2026-12-26T13:34:08.935058+00:00"
+  },
+  {
+   "request": {
+    "repo": "server",
+    "pr": 9448,
+    "action": "push",
+    "head_sha": "f78f000362117ca7878e2dda03550d393d2beef5",
+    "requested_by": "",
+    "comments": [],
+    "status": "started",
+    "attempt": 1,
+    "queued_at": "2026-12-26T13:46:11.396445+00:00",
+    "started_at": "2026-12-26T13:46:11.396445+00:00",
+    "moved": 0,
+    "tries": 0
+   },
+   "entry": {
+    "attempt": 1,
+    "outcome": "done",
+    "judge": "ok",
+    "posted": []
+   },
+   "time": "2026-12-26T13:52:18.868444+00:00"
   }
  ],
  "refreshes": {
