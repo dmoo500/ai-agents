@@ -1,0 +1,16 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "dbf6f8f9d16b3227e5ac413075261a0f7a47b82f",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "tests/providers/wiim/test_multi_channel.py",
+   "line": 830,
+   "explanation": "The new private helper `_pair_on_server` appears above public tests and has a multiline docstring with parameter and return documentation. Move it below the tests alongside `_stored_sets` and use a one-line docstring."
+  }
+ ],
+ "request_id": "server-9452-issue-8097565947",
+ "seconds": 14.518039877999996,
+ "credits": 43.30584
+}
