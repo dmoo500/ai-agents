@@ -948,6 +948,25 @@
   "item": null,
   "support": false
  },
+ "frontend#3798": {
+  "fingerprint": [
+   "2026-12-26T16:54:43Z",
+   "70ef92a5f3ded4bbd4cd97a793c66929fdc3f12a",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T16:55:07.923587+00:00",
+  "item": null,
+  "support": true
+ },
  "local-audio-addon#69": {
   "fingerprint": [
    "2026-12-19T01:35:02Z",
@@ -3033,9 +3052,9 @@
  },
  "server#9425": {
   "fingerprint": [
-   "2026-12-26T16:50:43Z",
+   "2026-12-26T16:54:33Z",
    "e01495b1a061397dba82b058a770cf79f35415ee",
-   "b3734e32a7a630efacd6bae87cf19989225684d0",
+   "9032a2bd220fc8ce795d88e944ac1f1ff2f8c1e3",
    false,
    "e01495b1a061397dba82b058a770cf79f35415ee",
    null,
@@ -3046,18 +3065,18 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:53:08.096512+00:00",
+  "read_at": "2026-12-26T16:55:07.923587+00:00",
   "item": {
    "pr": "server#9425",
    "url": "https://github.com/music-assistant/server/pull/9425",
    "untrusted_title": "Ask before a sign-in returns to another address on the local network",
    "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
    "who": [
-    "maintainers"
+    "admins"
    ],
-   "since": "2026-12-26T14:56:31+00:00",
+   "since": "2026-12-26T16:54:33+00:00",
    "verdict": "ready-to-merge",
    "size": "L",
    "flags": [],
@@ -3175,7 +3194,7 @@
  },
  "server#9445": {
   "fingerprint": [
-   "2026-12-26T16:52:19Z",
+   "2026-12-26T16:53:53Z",
    "49398404b5e977b3c1196519f73646f979435333",
    "e31a3fa57dc018693e245648db8f6365321a2e3e",
    false,
@@ -3188,7 +3207,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:52:21.874107+00:00",
+  "read_at": "2026-12-26T16:55:07.923587+00:00",
   "item": null,
   "support": true
  },
