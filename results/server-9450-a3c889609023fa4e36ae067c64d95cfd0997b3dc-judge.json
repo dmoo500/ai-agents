@@ -1,0 +1,110 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "a3c889609023fa4e36ae067c64d95cfd0997b3dc",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "C1"
+    ],
+    "decision": "downgraded",
+    "severity": "minor",
+    "reason": "The bullet tells users to register every address the setup flow lists, and that list already leaves out the remote app for a private issuer and the base URL for Google. The Redirect URIs section it points to gives the exact remote app address with its trailing slash and the public issuer condition. The summary after the colon could be more precise, but following the instruction gives the right result.",
+    "file": "music_assistant/providers/oidc/README.md",
+    "line": 170
+   }
+  ],
+  "spec": [
+   {
+    "requirement": "backlog#188: `https://app.music-assistant.io/auth/callback/` listed everywhere a callback URL is shown (setup flow for a public issuer; READMEs in this PR).",
+    "status": "met",
+    "evidence": "music_assistant/providers/oidc/README.md:97, music_assistant/controllers/webserver/README.md:325; the setup flow already lists it at music_assistant/providers/oidc/setup_flow.py:488"
+   },
+   {
+    "requirement": "backlog#188: the remote app gets a page an identity provider can return to, which hands the result to the open app window and never redirects to an address taken from the URL.",
+    "status": "not-applicable",
+    "evidence": "This PR covers only the README part; the page belongs to the portal repo."
+   },
+   {
+    "requirement": "backlog#188: `auth/callback/` static page in the portal repo.",
+    "status": "not-applicable",
+    "evidence": "Portal repo work, outside this documentation PR."
+   },
+   {
+    "requirement": "backlog#188: verify the portal root forwarding.",
+    "status": "not-applicable",
+    "evidence": "Already ticked in the backlog item and outside this documentation PR."
+   },
+   {
+    "requirement": "backlog#188: frontend remote completion over the data channel, with the login page and profile offering every method that can return to the remote app.",
+    "status": "not-applicable",
+    "evidence": "Done in frontend#3794, outside this documentation PR."
+   },
+   {
+    "requirement": "backlog#123: route `onboarding` at `/onboarding`, with the trigger in `App.vue`.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only as an example in the PR template's comment; this PR does not implement it."
+   },
+   {
+    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only as an example in the PR template's comment; this PR does not implement it."
+   },
+   {
+    "requirement": "backlog#123: a step that adds a provider opens the existing `AddProviderDialog`, with at most one dialog open.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only as an example in the PR template's comment; this PR does not implement it."
+   },
+   {
+    "requirement": "backlog#123: shadcn/Tailwind only, no new Vuetify.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only as an example in the PR template's comment; this PR does not implement it."
+   }
+  ],
+  "human_points": [
+   {
+    "point": "Make clear that Google sign-ins return to the External URL only when the remote app did not start them, and that the remote app address must be registered too.",
+    "raised_by": [
+     "pullreview-6515330154",
+     "review-5061261480"
+    ],
+    "settled_by": [],
+    "status": "addressed"
+   },
+   {
+    "point": "Explain in both READMEs that a sign-in test started in the remote app returns to the server, not to the remote app.",
+    "raised_by": [
+     "pullreview-6515390220",
+     "review-5061315088"
+    ],
+    "settled_by": [],
+    "status": "addressed"
+   }
+  ],
+  "hardware": {
+   "needed": false,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! This looks good. Both READMEs accurately describe how sign-in works from the remote app and cover the documentation part of backlog#188.\n\nBoth earlier requests are fixed. The Google instructions clarify that only sign-ins started outside the remote app return to the External URL. Both READMEs also explain that a sign-in test always returns to the server, even when started from the remote app.\n\nA maintainer will take it from here.",
+  "inline": [],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "",
+   "bugfix": false,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "Covers the README part of backlog#188: the remote app's callback address and sign-in flow for Home Assistant and OpenID Connect providers.",
+    "draft": null
+   }
+  },
+  "summary": "The README changes match the code and cover the documentation part of backlog#188. Both earlier requested changes are fixed, and only a minor wording point remains."
+ },
+ "request_id": "server-9450-issue-8097129217",
+ "seconds": 45.38854083700005,
+ "credits": 39.70998
+}
