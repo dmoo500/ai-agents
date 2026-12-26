@@ -287,5 +287,145 @@
    "must touch exactly one provider, touches ['filesystem_cloud', 'filesystem_google_drive', 'filesystem_local', 'webdav']"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-6805-refresh-65638e273dbb-2612261720",
+  "attempt": 1,
+  "time": "2026-12-26T17:25:43Z",
+  "talk_at": "2026-12-26T17:21:42Z",
+  "action": "refresh",
+  "requested_by": "",
+  "head_sha": "65638e273dbb5e18fd56ff94351cbddfdc043a48",
+  "comments": [],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "65638e273dbb5e18fd56ff94351cbddfdc043a48",
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/helpers/tags.py:1615: An unsuffixed Vorbis RATING always goes through stars_from_number, so \"0.8\" is stored as 1 star and counts as a dislike with the default thresholds; only RATING:&lt;email> is read as a fraction. This is a real misread, but Picard only leaves out the su"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": [
+   {
+    "point": "Stop posting AI-generated text as replies.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "A rating changed in the file should come through, also over a favourite changed earlier in Music Assistant.",
+    "raised_by": [
+     "OzGav",
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Changing the thresholds in the settings should correct the favourites an earlier import set.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Only an actual change to the rating should win, not any other edit to the file.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Favourites the import set should go back to neutral when the rating becomes neutral or is removed; ones set in Music Assistant should be left alone.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Merging two tracks should not lose the record of which favourites came from the import.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Fix the failing lint check.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Correct the settings texts: thresholds only cover tracks, scale options need proper names, and the enable setting should describe the re-read correctly.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Remove the leftover unused setting name in constants.py.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Add tests that read the ratings from MP3, FLAC and M4A files.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Update the PR description to the new approach.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Answer and close the open review conversations.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Import the ratings written by Windows Media Player.",
+    "raised_by": [
+     "rcb-hp3000"
+    ],
+    "team": false
+   },
+   {
+    "point": "Offer a more flexible rating than like or dislike, to play music by its number of stars.",
+    "raised_by": [
+     "rcb-hp3000"
+    ],
+    "team": false
+   }
+  ],
+  "reused": [
+   "claude",
+   "grok",
+   "sage"
+  ]
  }
 ]
