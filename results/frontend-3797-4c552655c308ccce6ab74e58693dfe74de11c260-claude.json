@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "4c552655c308ccce6ab74e58693dfe74de11c260",
+ "findings": [],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "Login.vue still exposes handleAuthenticationError and handleConnectionError, the only two methods App.vue calls on it through its component ref.",
+   "file": "src/views/Login.vue",
+   "line": 584
+  },
+  {
+   "fact": "The storage keys for the server address and remote ID keep their values, so remembered connections still load, and the remote ID key still matches the legacy key in connection-manager.ts.",
+   "file": "src/helpers/remembered_connection.ts",
+   "line": 11
+  },
+  {
+   "fact": "The change to this shared helper only adds setPendingGuestAuth and clearPendingGuestAuth. The existing exports are untouched, so their other importers are unaffected.",
+   "file": "src/helpers/guest_session.ts",
+   "line": 57
+  },
+  {
+   "fact": "The mount hook still starts auto-connect only when the API state is DISCONNECTED or FAILED, so mounting during a live reconnect behaves as before.",
+   "file": "src/composables/useConnectFlow.ts",
+   "line": 466
+  }
+ ],
+ "unread": [],
+ "summary": "No findings: the login logic moved without a change in behaviour that we could find by reading. The connection helper and the QR scanner now have the tests we asked for earlier.",
+ "request_id": "frontend-3797-issue-8098828058",
+ "seconds": 51.55532850099999,
+ "credits": 72.54532
+}
