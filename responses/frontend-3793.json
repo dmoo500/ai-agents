@@ -109,7 +109,7 @@
  {
   "request_id": "frontend-3793-issue-8095620256",
   "attempt": 1,
-  "time": "2026-12-26T14:49:15Z",
+  "time": "2026-12-26T14:49:21Z",
   "talk_at": "2026-12-26T14:44:40Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -124,20 +124,29 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": "a8884985a67348848d2ffa3c1033a8feb6485aa0",
+   "full_head": "4971b72cf90a2d7de1016d257374ffa812a6125f",
    "mode": "full"
   },
   "still_open": [],
   "verdict": "ready-to-merge",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/frontend/pull/3793#pullrequestreview-6515165041"
+  ],
+  "said": {
+   "review": []
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "hardware": {
    "needed": false,
    "ok": true
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "PR must be open and not a draft",
+   "L and XL frontend PRs are never auto-approved"
+  ],
+  "backport_applies": false
  }
 ]
