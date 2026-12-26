@@ -6,162 +6,172 @@
   "decisions": [
    {
     "ids": [
-     "A1"
+     "B1",
+     "C5"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The new and changed private helpers have multi-line docstrings with parameter lists, while the review guidelines ask for one line on private methods. This is style only.",
+    "file": "music_assistant/controllers/webserver/auth.py",
+    "line": 3010
+   },
+   {
+    "ids": [
+     "C1"
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "The role change is checked in full, including the last-administrator check, before the password is saved. The gap left needs two administrators to change their password and demote themselves in the same call at the same moment, which is not a plausible case in normal use. The recheck under the lock still protects the last administrator. An earlier review on this PR already accepted this fix.",
+    "reason": "The role change is checked before the password is written and again under the lock. The remaining case needs the last two administrators to change their password and demote themselves at the same moment, which isn't plausible in normal use. The last-administrator rule itself still holds.",
     "file": "music_assistant/controllers/webserver/auth.py",
     "line": 2090
    },
    {
     "ids": [
-     "A2"
+     "C2"
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "Both requests must come from sessions already signed in as the same passwordless user, at the same moment, and setting a first password needs no current one by design. The result is only that the last write wins. Once a password is stored, the next change asks for it, which a test covers.",
+    "reason": "It needs two simultaneous first-password requests for the same passwordless account, both from sessions already signed in as that user. Either one may set the first password without a current one, so the last write winning bypasses nothing. Later changes do need the current password.",
     "file": "music_assistant/controllers/webserver/auth.py",
     "line": 3258
    },
    {
     "ids": [
-     "A3"
-    ],
-    "decision": "downgraded",
-    "severity": "minor",
-    "reason": "The code does allow it, but only when a caller with the users.manage scope deliberately clears the address of a user who has not signed in yet. It is easily undone by setting the address again or setting a password for the user, and no data is lost.",
-    "file": "music_assistant/controllers/webserver/auth.py",
-    "line": 2091
-   },
-   {
-    "ids": [
-     "A4"
+     "C3"
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "The number of identities follows the number of accounts on one server, which is small, and the user listing is capped at 1000. The listing uses a fixed three queries, which a test covers. Nothing shows it could hold the event loop long enough to matter.",
+    "reason": "Only a caller with the users.manage scope can clear an email address, and only on purpose. It is easily undone by setting the address again or setting a password for the user. The spec asks for a required email at creation, not for a guard on later edits.",
     "file": "music_assistant/controllers/webserver/auth.py",
-    "line": 980
+    "line": 2079
    },
    {
     "ids": [
-     "A5",
-     "C1"
+     "C4"
     ],
-    "decision": "confirmed",
-    "severity": "minor",
-    "reason": "Several new or changed private helpers have multi-line docstrings with parameter lists, while the review guidelines ask for one line on private methods. This is style only.",
-    "file": "music_assistant/controllers/webserver/auth.py",
-    "line": 3237
+    "decision": "rejected",
+    "severity": null,
+    "reason": "The user listing is an administration call capped at 1000 users, and a server has few users with a few identities each. Reading them in one query is deliberate, and a test checks that the number of queries stays constant. No realistic load blocks the event loop noticeably.",
+    "file": "music_assistant/controllers/webserver/identities.py",
+    "line": 334
    }
   ],
   "spec": [
    {
-    "requirement": "backlog#186: auth/user/create works without a password, with an email address required",
+    "requirement": "backlog#123: route onboarding at /onboarding, for administrators for now, with the trigger in App.vue routing there.",
+    "status": "not-applicable",
+    "evidence": "Frontend work; the number only appears as an example in the PR template's comment."
+   },
+   {
+    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress, and ?step= deep-links a step.",
+    "status": "not-applicable",
+    "evidence": "Frontend work; the number only appears as an example in the PR template's comment."
+   },
+   {
+    "requirement": "backlog#123: a step that adds a provider opens the existing AddProviderDialog, with at most one dialog open.",
+    "status": "not-applicable",
+    "evidence": "Frontend work; the number only appears as an example in the PR template's comment."
+   },
+   {
+    "requirement": "backlog#123: shadcn/Tailwind components only, no new Vuetify.",
+    "status": "not-applicable",
+    "evidence": "Frontend work; the number only appears as an example in the PR template's comment."
+   },
+   {
+    "requirement": "backlog#186: accounts get an email and linked identities, attached by issuer and subject, verified email or explicit link, never by username.",
+    "status": "not-applicable",
+    "evidence": "Delivered earlier in server#9366; this PR covers the accounts part."
+   },
+   {
+    "requirement": "backlog#186: auth.db v7 with users.email, user_identities, delete and prune lists and an idempotent migration.",
+    "status": "not-applicable",
+    "evidence": "Ticked in the backlog item as done in server#9366; this PR leaves the auth database version at 7."
+   },
+   {
+    "requirement": "backlog#186: resolve_federated_user with subject, explicit link, verified email and account creation.",
+    "status": "not-applicable",
+    "evidence": "Ticked in the backlog item as done in server#9366."
+   },
+   {
+    "requirement": "backlog#186: administrators can create an account without a password, with an email address required.",
     "status": "met",
     "evidence": "music_assistant/controllers/webserver/auth.py:1680; test_a_user_is_created_without_a_password and test_a_user_that_could_never_sign_in_is_not_created in tests/controllers/webserver/test_auth_identities.py"
    },
    {
-    "requirement": "backlog#186: passwords go through validate_password once server#6752 lands",
+    "requirement": "backlog#186: passwords go through validate_password once server#6752 lands.",
     "status": "not-applicable",
-    "evidence": "validate_password is not in the webserver code yet; the existing minimum of 8 characters still applies."
+    "evidence": "Depends on server#6752; this PR keeps the minimum length check of 8 characters."
    },
    {
-    "requirement": "backlog#186: has_password is returned with users",
+    "requirement": "backlog#186: has_password and login_methods on auth/users.",
     "status": "met",
-    "evidence": "music_assistant/controllers/webserver/auth.py:149; test_whether_a_user_has_a_password_is_returned_with_the_user"
+    "evidence": "music_assistant/controllers/webserver/auth.py:982; test_the_login_methods_of_users_are_listed_for_the_user_management in tests/controllers/webserver/test_auth_identities.py"
    },
    {
-    "requirement": "backlog#186: login_methods on auth/users",
+    "requirement": "backlog#186: email editable by admins only.",
     "status": "met",
-    "evidence": "music_assistant/controllers/webserver/auth.py:980; test_the_login_methods_of_users_are_listed_for_the_user_management"
+    "evidence": "music_assistant/controllers/webserver/auth.py:2079"
    },
    {
-    "requirement": "backlog#186: email is editable by admins only",
-    "status": "met",
-    "evidence": "music_assistant/controllers/webserver/auth.py:2079 requires the users.manage scope to set an email address."
+    "requirement": "backlog#186: auth/user/identities and auth/user/identity/unlink with the last-method guard, old command names kept as aliases.",
+    "status": "not-applicable",
+    "evidence": "Ticked in the backlog item as done in server#9416; the guard is kept in music_assistant/controllers/webserver/identities.py:220."
    },
    {
-    "requirement": "backlog#186: a self password change asks for the current password",
+    "requirement": "backlog#186: a self password change asks the current password.",
     "status": "met",
     "evidence": "music_assistant/controllers/webserver/auth.py:3258; test_a_user_changes_its_password_with_the_current_one in tests/test_webserver_auth.py"
    },
    {
-    "requirement": "backlog#186: next free API_SCHEMA_VERSION",
+    "requirement": "backlog#186: sign-in policy (auth/policy, auth/policy/update, guard, fail-open, admins-only break-glass), including switching password sign-in off.",
+    "status": "not-applicable",
+    "evidence": "Outside this PR, which says it is the accounts part."
+   },
+   {
+    "requirement": "backlog#186: auth/signin_methods plus an update event, and name and icon on auth/providers.",
+    "status": "not-applicable",
+    "evidence": "Outside this PR, which says it is the accounts part."
+   },
+   {
+    "requirement": "backlog#186: next free API_SCHEMA_VERSION.",
     "status": "met",
-    "evidence": "music_assistant/constants.py:75 goes from 143 to 144."
+    "evidence": "music_assistant/constants.py:75"
    },
    {
-    "requirement": "backlog#186: auth.db v7 with users.email and user_identities, and an idempotent migration",
+    "requirement": "backlog#186: tests for the migration, the linking matrix and the policy.",
     "status": "not-applicable",
-    "evidence": "Ticked in the backlog item as delivered by server#9366; this PR does not change the database schema."
-   },
-   {
-    "requirement": "backlog#186: resolve_federated_user links by subject, explicit link or verified email, never by username",
-    "status": "not-applicable",
-    "evidence": "Ticked in the backlog item as delivered by server#9366; this PR leaves that logic unchanged."
-   },
-   {
-    "requirement": "backlog#186: auth/user/identities and auth/user/identity/unlink with the last-method guard, old command names kept as aliases",
-    "status": "not-applicable",
-    "evidence": "Ticked in the backlog item as delivered by server#9416; both commands and the guard remain in place."
-   },
-   {
-    "requirement": "backlog#186: sign-in policy commands, guard, fail-open and admins-only break-glass",
-    "status": "not-applicable",
-    "evidence": "Outside this PR, which covers only the accounts part according to its description."
-   },
-   {
-    "requirement": "backlog#186: auth/signin_methods with an update event, and name and icon in auth/providers",
-    "status": "not-applicable",
-    "evidence": "Outside this PR, which covers only the accounts part according to its description."
-   },
-   {
-    "requirement": "backlog#186: tests for the migration, linking matrix and policy",
-    "status": "not-applicable",
-    "evidence": "The backlog item places the migration and linking tests in server#9366, and the policy is not part of this PR."
-   },
-   {
-    "requirement": "backlog#123: onboarding wizard page at /onboarding (all checklist items)",
-    "status": "not-applicable",
-    "evidence": "A frontend item that appears only as an example in the PR template comment; the PR's related issue is backlog#186."
+    "evidence": "Migration and linking tests are in server#9366, and the policy is outside this PR. The accounts part has its own tests in tests/test_webserver_auth.py and tests/controllers/webserver/test_auth_identities.py."
    }
   ],
   "human_points": [
    {
-    "point": "A profile update that includes the unchanged role of a music source owner should not be refused.",
+    "point": "A profile update that keeps the same role must not be refused for a music source owner.",
     "raised_by": [
      "review-5060821855"
     ],
-    "settled_by": [
-     "pullreview-6514876168"
-    ],
+    "settled_by": [],
     "status": "addressed"
    },
    {
-    "point": "The only administrator's password should stay unchanged when a role change in the same update is refused.",
+    "point": "The only administrator's password must stay unchanged when a role change in the same update is refused.",
     "raised_by": [
      "review-5060821866"
     ],
-    "settled_by": [
-     "pullreview-6514876168"
-    ],
+    "settled_by": [],
     "status": "addressed"
    },
    {
-    "point": "Users should not be able to remove their own password through auth/user/unlink_provider and so skip the current password check.",
+    "point": "Users must not be able to remove their own password through auth/user/unlink_provider and so skip the current password check.",
     "raised_by": [
      "review-5060874294"
     ],
     "settled_by": [
-     "review-5060908905",
-     "review-5060920603"
+     "review-5060908905"
     ],
     "status": "addressed"
    },
    {
-    "point": "An administrator can remove another administrator's last way to sign in.",
+    "point": "Removing another administrator's last way to sign in should be blocked.",
     "raised_by": [
      "review-5060874294"
     ],
@@ -179,7 +189,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This looks good. The account changes meet the requirements in music-assistant/backlog#186 and are well tested.\n\nAll earlier requested changes are fixed. Music source owners can update their profiles without changing their role, and the only administrator's password stays unchanged if a role change in the same update is refused. Users can no longer remove their own password through `auth/user/unlink_provider` to bypass the current password check.\n\nAs agreed, administrators can still remove another administrator's last way to sign in.\n\nWe have no further changes to request. A maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good. The account changes meet the requirements this PR covers in music-assistant/backlog#186 and are well tested.\n\nThe earlier issues are fixed. Music source owners can update their profiles without changing their role, and the only administrator keeps their existing password if a role change in the same update is refused. Users can no longer bypass the current password check by removing their own password through `auth/user/unlink_provider`.\n\nAs agreed, administrators can still remove another administrator's last way to sign in.\n\nWe have no further changes to request. A maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -189,13 +199,13 @@
    "breaking": false,
    "held": false,
    "board": {
-    "covers": "The accounts part of backlog#186: users without a password, has_password and login_methods, the current password on an own password change, and the API schema bump. The sign-in policy and auth/signin_methods are not included.",
+    "covers": "The accounts part of backlog#186: creating users without a password, has_password and login_methods on users, asking for the current password on a self password change, and the API schema bump.",
     "draft": null
    }
   },
-  "summary": "No changes to request: the accounts part of backlog#186 is met and the earlier requested changes are fixed. Only two minor points remain."
+  "summary": "No critical bugs or problems remain; only a minor docstring style point was confirmed. The covered parts of the spec are met and the earlier requested changes are fixed or waived."
  },
- "request_id": "server-9447-issue-8098795063",
- "seconds": 74.008983722,
- "credits": 68.54346
+ "request_id": "server-9447-refresh-46c93207c1be-2612261718",
+ "seconds": 70.92667268400001,
+ "credits": 64.72692
 }
