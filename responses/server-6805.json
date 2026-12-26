@@ -1,0 +1,131 @@
+[
+ {
+  "request_id": "server-6805-issue-8098190430",
+  "attempt": 1,
+  "time": "2026-12-26T16:56:23Z",
+  "talk_at": "2026-12-26T16:49:27Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "65638e273dbb5e18fd56ff94351cbddfdc043a48",
+  "comments": [
+   "issue-8098190430"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": null,
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": [
+   {
+    "point": "Changing the thresholds in the settings should correct the favourites an earlier import set.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Only an actual change to the rating in a file should win over a favourite set in Music Assistant, not any edit to the file.",
+    "raised_by": [
+     "OzGav",
+     "OzGav",
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "A favourite the import set should go back to neutral when the rating becomes neutral or is removed, while one set in Music Assistant is left alone.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Merging two tracks loses the record of which favourites came from the import.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "The lint check is failing.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "The threshold descriptions mention albums, but only tracks are handled.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "The scale options need proper names.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "The enable setting's description of when the library is read again is wrong.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Remove the leftover unused setting name in constants.py.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Add tests that read the ratings from real MP3, FLAC and M4A files.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Update the PR description, which still describes the old approach.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Reply to the open review conversations and close them.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Support importing ratings from Windows Media Player, as part of a more flexible rating system.",
+    "raised_by": [
+     "rcb-hp3000"
+    ],
+    "team": false
+   }
+  ]
+ }
+]
