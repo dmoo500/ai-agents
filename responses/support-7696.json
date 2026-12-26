@@ -20,5 +20,20 @@
   },
   "summary": "Reported DLNA bit-depth regression since 2.11. Explained the playback-quality changes and possible source-depth cap; flagged whether explicit 24-bit-only selections should take precedence for maintainer review.",
   "credits": 86.13248
+ },
+ {
+  "request_id": "support-7696-reply-8097577397",
+  "issue": 7696,
+  "attempt": 1,
+  "time": "2026-12-26T16:23:49Z",
+  "outcome": "posting",
+  "verdict": "NOTHING_TO_SAY",
+  "posted": [],
+  "labels": {
+   "added": [],
+   "removed": []
+  },
+  "summary": "The reporter reinforced the case for treating selected formats as an allowlist rather than a ceiling. No new troubleshooting is needed; the existing maintainer decision remains pending.",
+  "credits": 35.82092
  }
 ]
