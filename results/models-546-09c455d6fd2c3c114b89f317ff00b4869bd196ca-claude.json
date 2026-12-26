@@ -1,0 +1,19 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "09c455d6fd2c3c114b89f317ff00b4869bd196ca",
+ "findings": [],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The PR only adds the new AuthPolicy dataclass. No existing model, default or field changes, and nothing in the package besides the new test uses it, so existing callers are unaffected.",
+   "file": "music_assistant_models/auth.py",
+   "line": 201
+  }
+ ],
+ "unread": [],
+ "summary": "No findings. The PR adds a small, self-contained sign-in policy model that matches the existing SignInOptions and SignInMethod conventions, with a test for its defaults and round trip.",
+ "request_id": "models-546-issue-8099109344",
+ "seconds": 17.44008638999999,
+ "credits": 17.46994
+}
