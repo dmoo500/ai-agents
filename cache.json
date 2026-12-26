@@ -37,9 +37,9 @@
  },
  "client#408": {
   "fingerprint": [
-   "2026-12-26T14:39:50Z",
+   "2026-12-26T14:48:06Z",
    "9999de9c8d0ef132314d92fa80e20a191e73c22e",
-   null,
+   "e0b3796269539ad6be54905fa5ededda6c0d4175",
    false,
    null,
    null,
@@ -50,7 +50,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:42:58.084167+00:00",
+  "read_at": "2026-12-26T14:51:40.239121+00:00",
   "item": null,
   "support": false
  },
@@ -892,9 +892,9 @@
  },
  "frontend#3793": {
   "fingerprint": [
-   "2026-12-26T14:42:08Z",
+   "2026-12-26T14:49:19Z",
    "4971b72cf90a2d7de1016d257374ffa812a6125f",
-   "7c12d797cd6bbf2a43236fd5a2a1fb81ebd030c7",
+   "4c2bfbf4452d29cadf13c3ed951eef3743c26446",
    false,
    null,
    null,
@@ -905,7 +905,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:42:58.084167+00:00",
+  "read_at": "2026-12-26T14:51:40.239121+00:00",
   "item": null,
   "support": false
  },
@@ -2972,8 +2972,8 @@
  },
  "server#9425": {
   "fingerprint": [
-   "2026-12-26T14:26:40Z",
-   "2e10807231712ab7010faa3e969e3966ef538582",
+   "2026-12-26T14:50:46Z",
+   "e01495b1a061397dba82b058a770cf79f35415ee",
    "26923c76eb68be4b230482e331a75f3e6d6ad857",
    false,
    null,
@@ -2985,44 +2985,8 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:27:12.520991+00:00",
+  "read_at": "2026-12-26T14:51:40.239121+00:00",
   "item": null,
-  "support": false
- },
- "server#9428": {
-  "fingerprint": [
-   "2026-12-26T14:25:26Z",
-   "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
-   "a23f841c3b2711e140e36b555e198e570ceb8e1a",
-   false,
-   "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T14:26:20.987936+00:00",
-  "item": {
-   "pr": "server#9428",
-   "url": "https://github.com/music-assistant/server/pull/9428",
-   "untrusted_title": "Tidy up the pages and texts of signing in with an identity provider",
-   "author": "marcelveldt",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "admins"
-   ],
-   "since": "2026-12-26T14:25:26+00:00",
-   "verdict": "ready-to-merge",
-   "size": "XL",
-   "flags": [],
-   "head_sha": "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d"
-  },
   "support": false
  },
  "server#9430": {
