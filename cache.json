@@ -464,22 +464,20 @@
  },
  "frontend#3677": {
   "fingerprint": [
-   "2026-12-25T21:55:07Z",
-   "0598019c6af8199d9188650ec698f6940fddc273",
+   "2026-12-26T17:11:28Z",
+   "b1703770840a58aa34f411f3790321dfa5ecb73f",
    "77e383285cf635b6a0d6f26019b020581eaf3729",
    false,
    null,
    null,
    null,
    null,
-   [
-    "done"
-   ],
+   [],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-25T21:57:09.730314+00:00",
+  "read_at": "2026-12-26T17:11:40.114396+00:00",
   "item": null,
   "support": false
  },
@@ -2858,40 +2856,21 @@
  },
  "server#9263": {
   "fingerprint": [
-   "2026-12-25T21:56:04Z",
-   "c931d2021fee9c5e5d66a7fc5b650d39ab0b2d07",
+   "2026-12-26T17:11:26Z",
+   "00e6cb62a64292817759e6a2ceea542ba4b1e946",
    "6c4114aab841ea7ad30ba3d7431c58684902ce46",
    false,
    null,
    null,
    null,
    null,
-   [
-    "done"
-   ],
+   [],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T16:44:05.432357+00:00",
-  "item": {
-   "pr": "server#9263",
-   "url": "https://github.com/music-assistant/server/pull/9263",
-   "untrusted_title": "Support word-level lyrics",
-   "author": "Schnurzel700",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-25T21:56:06+00:00",
-   "verdict": "ready-to-merge",
-   "size": "XL",
-   "flags": [
-    "first-time-contributor"
-   ],
-   "head_sha": "c931d2021fee9c5e5d66a7fc5b650d39ab0b2d07"
-  },
+  "read_at": "2026-12-26T17:11:40.114396+00:00",
+  "item": null,
   "support": false
  },
  "server#9273": {
