@@ -183,7 +183,7 @@
  {
   "request_id": "server-9425-issue-8095001478",
   "attempt": 2,
-  "time": "2026-12-26T14:22:52Z",
+  "time": "2026-12-26T14:22:58Z",
   "talk_at": "2026-12-26T14:18:09Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -198,14 +198,18 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": "d85d03fd646445f55f20bf19f87f1703db284b39",
+   "full_head": "2e10807231712ab7010faa3e969e3966ef538582",
    "mode": "full"
   },
   "still_open": [],
   "verdict": "ready-to-merge",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9425#pullrequestreview-6515005945"
+  ],
+  "said": {
+   "review": []
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -213,6 +217,21 @@
    "needed": false,
    "ok": true
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "PR must be open and not a draft",
+   "base must be dev",
+   "music_assistant/controllers/webserver/README.md is outside providers",
+   "music_assistant/controllers/webserver/controller.py is outside providers",
+   "music_assistant/helpers/redirect_validation.py is outside providers",
+   "music_assistant/helpers/resources/common.css is outside providers",
+   "music_assistant/helpers/resources/login.html is outside providers",
+   "music_assistant/helpers/resources/sign_in_consent_card.html is outside providers",
+   "tests/controllers/webserver/test_auth_provider.py is outside providers",
+   "tests/controllers/webserver/test_sign_in_page.py is outside providers",
+   "tests/helpers/test_redirect_validation.py is outside providers",
+   "must touch exactly one provider, touches []"
+  ],
+  "backport_applies": false
  }
 ]
