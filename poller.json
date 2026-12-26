@@ -8435,10 +8435,10 @@
      "role": "maintainer"
     }
    ],
-   "status": "pending",
-   "attempt": 0,
+   "status": "started",
+   "attempt": 1,
    "queued_at": "2026-12-26T18:00:59.157508+00:00",
-   "started_at": null,
+   "started_at": "2026-12-26T18:01:13.699587+00:00",
    "moved": 0,
    "tries": 0
   },
@@ -8512,18 +8512,6 @@
   }
  },
  "starts": [
-  {
-   "key": "server#9449",
-   "time": "2026-12-26T16:00:05.942144+00:00",
-   "retry": false,
-   "by": "marcelveldt"
-  },
-  {
-   "key": "server#9445",
-   "time": "2026-12-26T16:00:42.444798+00:00",
-   "retry": false,
-   "by": "marcelveldt"
-  },
   {
    "key": "server#9449",
    "time": "2026-12-26T16:09:42.542247+00:00",
@@ -8763,6 +8751,12 @@
    "time": "2026-12-26T17:51:43.066335+00:00",
    "retry": false,
    "by": "dmoo500"
+  },
+  {
+   "key": "server#9453",
+   "time": "2026-12-26T18:00:59.157508+00:00",
+   "retry": false,
+   "by": "marcelveldt"
   }
  ],
  "health": {
