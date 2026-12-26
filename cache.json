@@ -932,8 +932,8 @@
  },
  "frontend#3797": {
   "fingerprint": [
-   "2026-12-26T17:20:04Z",
-   "230ecf032ebaf64d27a604572a21a348481d212a",
+   "2026-12-26T17:21:56Z",
+   "4c552655c308ccce6ab74e58693dfe74de11c260",
    "54d3cc495e64b98e2bfcfbad8c94c88db0e6052f",
    false,
    null,
@@ -945,7 +945,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:20:04.540492+00:00",
+  "read_at": "2026-12-26T17:21:59.398788+00:00",
   "item": null,
   "support": false
  },
@@ -3241,7 +3241,7 @@
    "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d",
    "5ee34bff5f27329948356d079ce6cf49f208c0ae",
    false,
-   null,
+   "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d",
    null,
    null,
    null,
@@ -3250,7 +3250,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:21:21.160013+00:00",
+  "read_at": "2026-12-26T17:21:59.398788+00:00",
   "item": {
    "pr": "server#9456",
    "url": "https://github.com/music-assistant/server/pull/9456",
@@ -3273,7 +3273,7 @@
   "fingerprint": [
    "2026-12-26T17:17:19Z",
    "a49571160eb654d9935f8bcc2503d6497ac61d36",
-   "cecdfedb4f735cf48e7a99e4a7c55175746e6764",
+   "eed31d05484f7f93e22c1014eefeacc933e43575",
    false,
    "a49571160eb654d9935f8bcc2503d6497ac61d36",
    null,
@@ -3286,7 +3286,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:20:04.540492+00:00",
+  "read_at": "2026-12-26T17:21:59.398788+00:00",
   "item": {
    "pr": "server#9457",
    "url": "https://github.com/music-assistant/server/pull/9457",
@@ -3342,6 +3342,25 @@
   "read_at": "2026-12-26T17:13:56.230239+00:00",
   "item": null,
   "support": false
+ },
+ "server#9460": {
+  "fingerprint": [
+   "2026-12-26T17:21:56Z",
+   "46928e3b48970655b5f1fc168500c44c4f5cfbdc",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T17:21:59.398788+00:00",
+  "item": null,
+  "support": true
  },
  "support#6763": {
   "fingerprint": [
