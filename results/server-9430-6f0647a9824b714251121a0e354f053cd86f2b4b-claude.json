@@ -1,0 +1,54 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "6f0647a9824b714251121a0e354f053cd86f2b4b",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/player_queues/playback_tracker.py",
+   "line": 1522,
+   "explanation": "Time spent paused counts as played: if a speaker is paused when Home Assistant restarts, comes back paused without a position and is then unpaused, this adds all wall time since the last position update. The stream session survives the detach, so after a 10 minute pause the queue jumps about 10 minutes ahead, often to a later track, and Next skips from there.",
+   "fix": "Only count on for a player that was playing when it detached. For a paused one, keep the stream position it paused at and start counting when it plays again. Add a test for pause, detach, return paused, play."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/player_queues/playback_tracker.py",
+   "line": 604,
+   "explanation": "The docstring of this private method spans several lines and has a parameter list, while the review guidelines ask for one line on private methods.",
+   "fix": "Shorten it to one line, such as \"Keep the flow stream position the player had when its protocol detached.\""
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "A player that reports a position still gets exactly that position; the fallback only runs when corrected_elapsed_time is None.",
+   "file": "music_assistant/controllers/player_queues/playback_tracker.py",
+   "line": 1516
+  },
+  {
+   "fact": "Without a kept position, or with one from another stream session, the result is still 0, as before.",
+   "file": "music_assistant/controllers/player_queues/playback_tracker.py",
+   "line": 1519
+  },
+  {
+   "fact": "Every new playback session gets a new random id, so a kept position can't carry over to a later stream session.",
+   "file": "music_assistant/controllers/player_queues/controller.py",
+   "line": 3921
+  },
+  {
+   "fact": "on_player_detached has one caller, which runs it before the player's state is updated for the detach, so the last reported position is still readable.",
+   "file": "music_assistant/controllers/players/lifecycle.py",
+   "line": 760
+  },
+  {
+   "fact": "The kept position is reset when a queue moves to another player, so it can't be applied to a different device.",
+   "file": "music_assistant/controllers/player_queues/state.py",
+   "line": 487
+  }
+ ],
+ "unread": [],
+ "summary": "The queue stays on the right track when the speaker plays through the restart, but a speaker that was paused during it makes the queue jump ahead once it plays again. There is one problem and one minor point.",
+ "request_id": "server-9430-issue-8094868654",
+ "seconds": 113.72155633400001,
+ "credits": 103.43596
+}
