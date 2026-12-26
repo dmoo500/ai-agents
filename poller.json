@@ -1,13 +1,9 @@
 {
- "last_seen": "2026-12-26T13:43:13.467746+00:00",
+ "last_seen": "2026-12-26T13:46:13.476093+00:00",
  "fires": [],
  "muted": [],
  "pending": {},
  "seen": [
-  "issue:7886944832",
-  "issue:7887015852",
-  "review:4993052347",
-  "issue:7887103974",
   "issue:7887095249",
   "issue:7887838672",
   "issue:7887839480",
@@ -2003,7 +1999,11 @@
   "issue:8094262593",
   "issue:8094265876",
   "review:5060790072",
-  "issue:8094378833"
+  "issue:8094378833",
+  "issue:8094509945",
+  "issue:8094510285",
+  "review:5060820844",
+  "issue:8094510502"
  ],
  "author_reviews": [
   {
@@ -7968,6 +7968,13 @@
    "kind": "issue",
    "id": 8094265876,
    "time": "2026-12-26T13:33:09.030302+00:00"
+  },
+  "frontend#3792": {
+   "head_sha": "537aadecdb9b19aa1096a561afa5849e9d3754ea",
+   "by": "marcelveldt",
+   "kind": "issue",
+   "id": 8094510502,
+   "time": "2026-12-26T13:46:13.476093+00:00"
   }
  },
  "merge_requests": {
@@ -8354,17 +8361,17 @@
  "reports": {},
  "failed": {},
  "positions": {
-  "server": "2026-12-26T13:43:13.467746+00:00",
-  "frontend": "2026-12-26T13:43:13.467746+00:00",
-  "models": "2026-12-26T13:43:13.467746+00:00",
-  "client": "2026-12-26T13:43:13.467746+00:00",
-  "home-assistant-addon": "2026-12-26T13:43:13.467746+00:00",
-  "aioslimproto": "2026-12-26T13:43:13.467746+00:00",
-  "aiosonos": "2026-12-26T13:43:13.467746+00:00",
-  "support": "2026-12-26T13:43:13.467746+00:00",
-  "mobile-app": "2026-12-26T13:43:13.467746+00:00",
-  "desktop-app": "2026-12-26T13:43:13.467746+00:00",
-  "local-audio-addon": "2026-12-26T13:43:13.467746+00:00"
+  "server": "2026-12-26T13:46:13.476093+00:00",
+  "frontend": "2026-12-26T13:46:13.476093+00:00",
+  "models": "2026-12-26T13:46:13.476093+00:00",
+  "client": "2026-12-26T13:46:13.476093+00:00",
+  "home-assistant-addon": "2026-12-26T13:46:13.476093+00:00",
+  "aioslimproto": "2026-12-26T13:46:13.476093+00:00",
+  "aiosonos": "2026-12-26T13:46:13.476093+00:00",
+  "support": "2026-12-26T13:46:13.476093+00:00",
+  "mobile-app": "2026-12-26T13:46:13.476093+00:00",
+  "desktop-app": "2026-12-26T13:46:13.476093+00:00",
+  "local-audio-addon": "2026-12-26T13:46:13.476093+00:00"
  },
  "requests": {
   "server-9447-issue-8094378833": {
@@ -8389,6 +8396,73 @@
    "moved": 0,
    "tries": 0,
    "author_review": false
+  },
+  "server-9448-issue-8094510285": {
+   "repo": "server",
+   "pr": 9448,
+   "action": "review",
+   "head_sha": "f78f000362117ca7878e2dda03550d393d2beef5",
+   "requested_by": "marcelveldt",
+   "comments": [
+    {
+     "kind": "issue",
+     "id": 8094510285,
+     "thread": null,
+     "by": "marcelveldt",
+     "role": "maintainer"
+    }
+   ],
+   "status": "pending",
+   "attempt": 0,
+   "queued_at": "2026-12-26T13:46:13.476093+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0,
+   "author_review": false
+  },
+  "frontend-3792-review-5060820844": {
+   "repo": "frontend",
+   "pr": 3792,
+   "action": "reply",
+   "head_sha": "537aadecdb9b19aa1096a561afa5849e9d3754ea",
+   "requested_by": "marcelveldt",
+   "comments": [
+    {
+     "kind": "review",
+     "id": 5060820844,
+     "thread": 5060766617,
+     "by": "marcelveldt",
+     "role": "maintainer"
+    }
+   ],
+   "status": "pending",
+   "attempt": 0,
+   "queued_at": "2026-12-26T13:46:13.476093+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0
+  },
+  "frontend-3792-issue-8094510502": {
+   "repo": "frontend",
+   "pr": 3792,
+   "action": "approve",
+   "head_sha": "537aadecdb9b19aa1096a561afa5849e9d3754ea",
+   "requested_by": "marcelveldt",
+   "comments": [
+    {
+     "kind": "issue",
+     "id": 8094510502,
+     "thread": null,
+     "by": "marcelveldt",
+     "role": "maintainer"
+    }
+   ],
+   "status": "pending",
+   "attempt": 0,
+   "queued_at": "2026-12-26T13:46:13.476093+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0
   }
  },
  "starts": [
