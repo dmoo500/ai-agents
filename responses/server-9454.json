@@ -57,5 +57,42 @@
    "provider spotify is excluded from auto-approval"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9454-issue-8098342131",
+  "attempt": 1,
+  "time": "2026-12-26T17:04:50Z",
+  "talk_at": "2026-12-26T16:57:05Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "16220b53978b8b5e270574e61b7ef6d65a93bcae",
+  "comments": [
+   "issue-8098342131"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "05c0ee0146975d7c639cd63ec771d61044c31124",
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/controllers/music/media/playlists.py:2479: The forced refresh doesn't reach Spotify's page cache, which is read with allow_bypass=False under a snapshot ID that the code itself says can lag an edit by up to a minute. After a recent edit in the Spotify app, the position can"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
  }
 ]
