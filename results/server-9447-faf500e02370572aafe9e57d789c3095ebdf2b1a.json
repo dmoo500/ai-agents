@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "faf500e02370572aafe9e57d789c3095ebdf2b1a",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 2092,
+   "explanation": "An administrator can clear the email of a newly created passwordless user before its first identity is linked, leaving it unable to sign in. Reject clearing the email when the resulting account would have neither a password nor a usable linked identity."
+  },
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 2202,
+   "explanation": "The legacy unlink command still removes the last password of an administrator, guest or service account without checking for another usable sign-in. Refreshing the live session afterward does not enforce the promised last-method invariant."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/webserver/identities.py",
+   "line": 190,
+   "explanation": "Listing users now loads every identity, deserializes its claims and sorts the full collection synchronously before extracting method IDs. Fetch only the columns needed for login methods and process growing listings cooperatively to avoid blocking the event loop."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 3228,
+   "explanation": "The expanded private helper docstring repeats its signature and lists parameters and exceptions. Keep private-method docstrings to a single line, including the other newly added private helpers."
+  }
+ ],
+ "request_id": "server-9447-issue-8094627453",
+ "seconds": 21.527606635999973,
+ "credits": 42.4462
+}
