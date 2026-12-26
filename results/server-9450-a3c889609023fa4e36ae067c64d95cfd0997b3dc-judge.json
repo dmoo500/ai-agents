@@ -6,65 +6,45 @@
   "decisions": [
    {
     "ids": [
-     "C1"
+     "A1"
     ],
     "decision": "downgraded",
     "severity": "minor",
-    "reason": "The bullet tells users to register every address the setup flow lists, and that list already leaves out the remote app for a private issuer and the base URL for Google. The Redirect URIs section it points to gives the exact remote app address with its trailing slash and the public issuer condition. The summary after the colon could be more precise, but following the instruction gives the right result.",
+    "reason": "The troubleshooting step first tells users to register every address the setup flow lists, and that list is built per provider with the exact URIs, including the trailing slash. The Redirect URIs section it points to also spells out the full remote app address and says it is listed for a public issuer. The summary after the colon could be more precise, but a user who follows the step registers the right addresses.",
     "file": "music_assistant/providers/oidc/README.md",
     "line": 170
    }
   ],
   "spec": [
    {
-    "requirement": "backlog#188: `https://app.music-assistant.io/auth/callback/` listed everywhere a callback URL is shown (setup flow for a public issuer; READMEs in this PR).",
+    "requirement": "backlog#188: `https://app.music-assistant.io/auth/callback/` listed everywhere a callback URL is shown (this PR: the READMEs)",
     "status": "met",
-    "evidence": "music_assistant/providers/oidc/README.md:97, music_assistant/controllers/webserver/README.md:325; the setup flow already lists it at music_assistant/providers/oidc/setup_flow.py:488"
+    "evidence": "music_assistant/providers/oidc/README.md:97 and music_assistant/controllers/webserver/README.md:325; the setup flow already lists it for a public issuer in music_assistant/providers/oidc/setup_flow.py:488"
    },
    {
-    "requirement": "backlog#188: the remote app gets a page an identity provider can return to, which hands the result to the open app window and never redirects to an address taken from the URL.",
+    "requirement": "backlog#188: `auth/callback/` static page in the portal repo, which hands the result to the open app window and never redirects to an address taken from the URL",
     "status": "not-applicable",
-    "evidence": "This PR covers only the README part; the page belongs to the portal repo."
+    "evidence": "Belongs to the portal repo; this PR only changes two READMEs in the server."
    },
    {
-    "requirement": "backlog#188: `auth/callback/` static page in the portal repo.",
+    "requirement": "backlog#188: verify the portal root forwarding",
     "status": "not-applicable",
-    "evidence": "Portal repo work, outside this documentation PR."
+    "evidence": "Portal work, already ticked on the backlog item; this PR only changes documentation."
    },
    {
-    "requirement": "backlog#188: verify the portal root forwarding.",
+    "requirement": "backlog#188: frontend remote completion over the data channel, with the login page and the profile offering every method that can return to the remote app",
     "status": "not-applicable",
-    "evidence": "Already ticked in the backlog item and outside this documentation PR."
+    "evidence": "Frontend work, ticked on the backlog item as frontend#3794; this PR only documents it."
    },
    {
-    "requirement": "backlog#188: frontend remote completion over the data channel, with the login page and profile offering every method that can return to the remote app.",
+    "requirement": "backlog#123: wizard page at /onboarding (route, inline steps, provider dialogs, shadcn/Tailwind only)",
     "status": "not-applicable",
-    "evidence": "Done in frontend#3794, outside this documentation PR."
-   },
-   {
-    "requirement": "backlog#123: route `onboarding` at `/onboarding`, with the trigger in `App.vue`.",
-    "status": "not-applicable",
-    "evidence": "backlog#123 appears only as an example in the PR template's comment; this PR does not implement it."
-   },
-   {
-    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress.",
-    "status": "not-applicable",
-    "evidence": "backlog#123 appears only as an example in the PR template's comment; this PR does not implement it."
-   },
-   {
-    "requirement": "backlog#123: a step that adds a provider opens the existing `AddProviderDialog`, with at most one dialog open.",
-    "status": "not-applicable",
-    "evidence": "backlog#123 appears only as an example in the PR template's comment; this PR does not implement it."
-   },
-   {
-    "requirement": "backlog#123: shadcn/Tailwind only, no new Vuetify.",
-    "status": "not-applicable",
-    "evidence": "backlog#123 appears only as an example in the PR template's comment; this PR does not implement it."
+    "evidence": "Only named as an example in the PR template's comment; the PR's related issue is backlog#188."
    }
   ],
   "human_points": [
    {
-    "point": "Make clear that Google sign-ins return to the External URL only when the remote app did not start them, and that the remote app address must be registered too.",
+    "point": "The Google instructions should say that the External URL applies only to sign-ins the remote app does not start.",
     "raised_by": [
      "pullreview-6515330154",
      "review-5061261480"
@@ -73,7 +53,7 @@
     "status": "addressed"
    },
    {
-    "point": "Explain in both READMEs that a sign-in test started in the remote app returns to the server, not to the remote app.",
+    "point": "Both READMEs should say that a sign-in test returns to the server, also when it is started in the remote app.",
     "raised_by": [
      "pullreview-6515390220",
      "review-5061315088"
@@ -88,7 +68,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This looks good. Both READMEs accurately describe how sign-in works from the remote app and cover the documentation part of backlog#188.\n\nBoth earlier requests are fixed. The Google instructions clarify that only sign-ins started outside the remote app return to the External URL. Both READMEs also explain that a sign-in test always returns to the server, even when started from the remote app.\n\nA maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good. Both READMEs match how sign-in works from the remote app and cover the documentation part of backlog#188.\n\nBoth earlier requests are fixed. The Google instructions now explain that the External URL applies only to sign-ins started outside the remote app. Both READMEs also make clear that a sign-in test returns to the server, even when started from the remote app.\n\nA maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -98,13 +78,13 @@
    "breaking": false,
    "held": false,
    "board": {
-    "covers": "Covers the README part of backlog#188: the remote app's callback address and sign-in flow for Home Assistant and OpenID Connect providers.",
+    "covers": "The README part of backlog#188: the webserver and OpenID Connect READMEs name the remote app's callback address and describe signing in through it for every method that supports it.",
     "draft": null
    }
   },
-  "summary": "The README changes match the code and cover the documentation part of backlog#188. Both earlier requested changes are fixed, and only a minor wording point remains."
+  "summary": "Documentation-only change that matches the code and covers the README part of backlog#188. No changes are requested, and both earlier points are fixed."
  },
- "request_id": "server-9450-issue-8097129217",
- "seconds": 45.38854083700005,
- "credits": 39.70998
+ "request_id": "server-9450-issue-8097411834",
+ "seconds": 36.147741508999985,
+ "credits": 34.24332
 }
