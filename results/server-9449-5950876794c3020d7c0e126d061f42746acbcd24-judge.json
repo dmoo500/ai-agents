@@ -1,0 +1,92 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "5950876794c3020d7c0e126d061f42746acbcd24",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "A1",
+     "C2"
+    ],
+    "decision": "confirmed",
+    "severity": "problem",
+    "reason": "unload() only unregisters handles, and unload_provider in mass.py does not cancel the smart_playlist_ai_desc_* tasks either. The background call can now wait a minute or more for its turn, on top of its 60 second timeout. After a reload the old instance can still resume and flush its own in-memory rules and names over the shared file, so later edits to other playlists can be lost at the next restart. After a removal it can write the file again.",
+    "file": "music_assistant/providers/smart_playlist/__init__.py",
+    "line": 1601
+   },
+   {
+    "ids": [
+     "C1"
+    ],
+    "decision": "confirmed",
+    "severity": "problem",
+    "reason": "_process makes the cover first, so a rejected concept marks the engine's last call as failed. The description of the same playlist then fails as the second error in a row, and report_error returns a 60 second back off. _failed_once is then false, so the text engine is paused for 15 minutes and the failure counts as an outage. The new tests cover a single rejected call, not a rejected concept followed by a rejected description. This is the part of the earlier point that is still open.",
+    "file": "music_assistant/providers/playlist_metadata/ai.py",
+    "line": 1022
+   },
+   {
+    "ids": [
+     "B1"
+    ],
+    "decision": "downgraded",
+    "severity": "minor",
+    "reason": "The slots are indeed taken before the engine is looked up again, but this only matters when a plugin is unloaded while background calls are queued. The slots belong to that engine alone, so the effect is a short extra delay for descriptions nobody waits for if the plugin comes back.",
+    "file": "music_assistant/controllers/ai/controller.py",
+    "line": 144
+   },
+   {
+    "ids": [
+     "B2"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The private methods _write_description and _concept got multi-line docstrings with parameter lists, while the review guidelines ask for one line on private methods. This is style only.",
+    "file": "music_assistant/providers/playlist_metadata/ai.py",
+    "line": 1250
+   }
+  ],
+  "spec": [],
+  "human_points": [
+   {
+    "point": "Keep a rejected prompt or empty reply local to its playlist, and pause the text engine for all playlists only on connection failures and rate limits.",
+    "raised_by": [
+     "review-5060883641"
+    ],
+    "settled_by": [],
+    "status": "open"
+   }
+  ],
+  "hardware": {
+   "needed": false,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! The shared approach looks sound overall, with two changes still needed. The earlier request about playlist errors is partly fixed: a single rejected prompt or empty reply no longer pauses the engine, even in previews.\n\n**Requested changes**\n\n1. [PROBLEM] A pending smart playlist description can overwrite newer playlist edits after a provider reload (see the comment on `smart_playlist/__init__.py`).\n2. [PROBLEM] Still open from the earlier review: if the engine rejects both the cover concept and the description for one playlist, Music Assistant counts that as an outage and pauses descriptions and covers that need a concept for all playlists using that engine for 15 minutes. In `playlist_metadata/ai.py:1022`, reserve that pause for connection failures, timeouts and rate limits, and add a test where both calls for one playlist raise `InvalidDataError` and the next playlist still gets served.\n\nReply here if you'd like the technical details on any of these.",
+  "inline": [
+   {
+    "file": "music_assistant/providers/smart_playlist/__init__.py",
+    "line": 1601,
+    "body": "[PROBLEM] A description request can now wait a minute or more for its turn and still run after the provider unloads. After a reload, the old provider can overwrite newer playlist rules and names, or recreate the rules file after the provider is removed. [Cancel the background tasks when the provider unloads](https://github.com/music-assistant/server/pull/3492#discussion_r3051739796) by stopping the `smart_playlist_ai_desc_*` tasks in `unload`.",
+    "suggestion": null
+   }
+  ],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "",
+   "bugfix": false,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "",
+    "draft": null
+   }
+  },
+  "summary": "Two problems remain: smart playlist description tasks survive an unload and can overwrite newer rules, and one playlist with rejected prompts can still pause the text engine for all playlists. The PR links no backlog item, and no hardware test is needed."
+ },
+ "request_id": "server-9449-issue-8094946949",
+ "seconds": 76.40725619,
+ "credits": 58.03824
+}
