@@ -1,0 +1,57 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "695809ecd0b52183c08829c770c6c78d91364f50",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/music/media/tracks.py",
+   "line": 809,
+   "explanation": "Removing the ListenBrainz top tracks took away the only caller of `can_look_up_recordings`, so this public method is now unused.",
+   "fix": "Remove the method, or do so on dev first if the backport should stay identical."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "`get_recent_exceptions` became async, and its only caller outside the diagnostics controller awaits it.",
+   "file": "music_assistant/controllers/config/troubleshoot/ai.py",
+   "line": 482
+  },
+  {
+   "fact": "`AVTransport` lost its `encoding` parameter. Only Bose SoundTouch and MusicCast construct it, and neither passes `encoding` any more.",
+   "file": "music_assistant/providers/musiccast/player.py",
+   "line": 176
+  },
+  {
+   "fact": "A skipped sync raises `NothingToSync` from the base `sync_library`, and the sync task handler catches it and reports the library as unchanged.",
+   "file": "music_assistant/controllers/music/controller.py",
+   "line": 3880
+  },
+  {
+   "fact": "The base sync marker is None, so a provider that does not implement one still runs every sync in full.",
+   "file": "music_assistant/models/music_provider.py",
+   "line": 1511
+  },
+  {
+   "fact": "The new WAV data size option defaults to off in the player protocol, so only a player that overrides it, which is HEOS, gets a different header.",
+   "file": "music_assistant/models/player_protocol.py",
+   "line": 408
+  },
+  {
+   "fact": "Sonos playlist urls now carry a `round` query. `is_hls_url` and `stream_url_codec` look only at the path, so they still recognise these urls.",
+   "file": "music_assistant/controllers/streams/hls_stream.py",
+   "line": 149
+  },
+  {
+   "fact": "Announcement locks are taken in sorted player id order and before any playback lock, so two announcements that share a speaker cannot wait for each other.",
+   "file": "music_assistant/controllers/players/announcements.py",
+   "line": 1107
+  }
+ ],
+ "unread": [],
+ "summary": "The backport looks sound, with one minor point about a method left unused after the ListenBrainz removal. The library sync schedule migration was already settled by a maintainer, and no schema number needs a bump.",
+ "request_id": "server-9341-push-695809ecd0b5",
+ "seconds": 210.360994103,
+ "credits": 333.44222
+}
