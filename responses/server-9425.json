@@ -411,7 +411,7 @@
  {
   "request_id": "server-9425-refresh-e01495b1a061-2612261650",
   "attempt": 1,
-  "time": "2026-12-26T16:58:09Z",
+  "time": "2026-12-26T16:58:11Z",
   "talk_at": "2026-12-26T16:55:14Z",
   "action": "refresh",
   "requested_by": "",
@@ -431,7 +431,7 @@
   "verdict": "ready-to-merge",
   "posted": [],
   "said": {},
-  "outcome": "posting",
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -444,6 +444,19 @@
    "claude",
    "grok",
    "sage"
-  ]
+  ],
+  "blocked": [
+   "music_assistant/controllers/webserver/README.md is outside providers",
+   "music_assistant/controllers/webserver/controller.py is outside providers",
+   "music_assistant/helpers/redirect_validation.py is outside providers",
+   "music_assistant/helpers/resources/common.css is outside providers",
+   "music_assistant/helpers/resources/login.html is outside providers",
+   "music_assistant/helpers/resources/sign_in_consent_card.html is outside providers",
+   "tests/controllers/webserver/test_auth_provider.py is outside providers",
+   "tests/controllers/webserver/test_sign_in_page.py is outside providers",
+   "tests/helpers/test_redirect_validation.py is outside providers",
+   "must touch exactly one provider, touches []"
+  ],
+  "backport_applies": false
  }
 ]
