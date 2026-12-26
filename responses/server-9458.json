@@ -2,7 +2,7 @@
  {
   "request_id": "server-9458-issue-8098698113",
   "attempt": 1,
-  "time": "2026-12-26T17:22:35Z",
+  "time": "2026-12-26T17:22:42Z",
   "talk_at": "2026-12-26T17:14:51Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -17,7 +17,7 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": null,
+   "full_head": "53aa015e0269f93e6e8c81b43aebc6882e20807c",
    "mode": "full"
   },
   "still_open": [
@@ -26,9 +26,17 @@
    "[problem] music_assistant/controllers/streams/README.md:187: The `get_audio_buffer()` overview in the streams README (line 187) lists what happens when no slot is free and only names paused queues and queues that play the account for someone else. The new take-over of active playback is missing, and"
   ],
   "verdict": "not-ready-yet",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9458#pullrequestreview-6516001735"
+  ],
+  "said": {
+   "review": [
+    "[problem] music_assistant/controllers/player_queues/stream_slots.py:648: `_takes_over_playback` only excludes starts inside `without_member_power_on()`. The restore after an announcement (announcements.py:1270 -> `_handle_cmd_resume` -> `resume`) and the resume after a room correction measurement (p",
+    "[problem] music_assistant/controllers/config/providers.py:1074: The setting is shown for every provider with `max_concurrent_streams == 1`, which includes Tidal, Pandora and Apple Music, but `_playback_holders` only yields holders with `is_realtime`. Tidal, Pandora and Apple Music catalog tracks nev",
+    "[problem] music_assistant/controllers/streams/README.md:187: The `get_audio_buffer()` overview in the streams README (line 187) lists what happens when no slot is free and only names paused queues and queues that play the account for someone else. The new take-over of active playback is missing, and"
+   ]
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -36,6 +44,26 @@
    "needed": true,
    "ok": false
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "the review doesn't find it ready to merge",
+   "it needs a test on real hardware that the author hasn't confirmed",
+   "PR must be open and not a draft",
+   "music_assistant/constants.py is outside providers",
+   "music_assistant/controllers/config/providers.py is outside providers",
+   "music_assistant/controllers/player_queues/README.md is outside providers",
+   "music_assistant/controllers/player_queues/stream_slots.py is outside providers",
+   "music_assistant/controllers/players/base.py is outside providers",
+   "music_assistant/controllers/players/power.py is outside providers",
+   "music_assistant/controllers/streams/audio.py is outside providers",
+   "music_assistant/strings.json is outside providers",
+   "music_assistant/translations/en.json is outside providers",
+   "tests/controllers/config/test_take_over_playback_entry.py is outside providers",
+   "tests/controllers/player_queues/test_failed_start_on_grouped_player.py is outside providers",
+   "tests/controllers/player_queues/test_paused_queue_slot.py is outside providers",
+   "tests/controllers/streams/test_stream_capacity.py is outside providers",
+   "must touch exactly one provider, touches []"
+  ],
+  "backport_applies": false
  }
 ]
