@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "ebaaa7c407f87ee6d1d0a4ed4ae54569f98319da",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/oidc/README.md",
+   "line": 89,
+   "explanation": "This says a setup test returns to the same address as a sign-in from the same browser, and points to Redirect URIs, which now says that is the app's callback for the remote app. A test started in the remote app actually returns to `/auth/callback` on the External URL, or on the base URL without one, because `start_sign_in_test` never passes `redirect_target=\"app\"`, so an admin whose test does not come back would check the wrong address.",
+   "fix": "Say that a test started in the remote app returns to the External URL, else the base URL, and not to the app. Correct the same claim in the webserver README (lines 417-419)."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/oidc/README.md",
+   "line": 188,
+   "explanation": "This troubleshooting entry still says an administrator can link the sign-in in the profile only on a secure address (https or localhost). The updated text under Who signs in says the profile also offers it through the remote app.",
+   "fix": "Add \"or through the remote app, for a sign-in method that can return there\"."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "Only two README files change, so no runtime behavior changes. The documented remote app callback matches the code, which returns the app's address for a Remote Access sign-in with redirect target \"app\" before it applies the https External URL rule.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 363
+  }
+ ],
+ "unread": [],
+ "summary": "The new remote sign-in text matches the code, and the Google section now excludes sign-ins started by the remote app. One problem remains in the description of where a setup test returns, plus one minor point about linking in the profile.",
+ "request_id": "server-9450-issue-8096357739",
+ "seconds": 46.416158506,
+ "credits": 49.31698
+}
