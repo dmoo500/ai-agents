@@ -61,7 +61,7 @@
  {
   "request_id": "server-9445-issue-8095421380",
   "attempt": 1,
-  "time": "2026-12-26T14:35:35Z",
+  "time": "2026-12-26T14:35:38Z",
   "talk_at": "2026-12-26T14:33:30Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -81,9 +81,11 @@
   },
   "still_open": [],
   "verdict": null,
-  "posted": [],
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9445#issuecomment-8095494954"
+  ],
   "said": {},
-  "outcome": "posting",
+  "outcome": "incomplete",
   "memory": [],
   "read_all": false,
   "schema": {},
@@ -91,6 +93,7 @@
    "claude": "refused",
    "grok": "refused",
    "sage": "refused"
-  }
+  },
+  "backport_applies": false
  }
 ]
