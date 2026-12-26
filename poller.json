@@ -8419,56 +8419,8 @@
   "desktop-app": "2026-12-26T17:59:32.592752+00:00",
   "local-audio-addon": "2026-12-26T17:59:32.592752+00:00"
  },
- "requests": {
-  "frontend-3796-review-5061986955": {
-   "repo": "frontend",
-   "pr": 3796,
-   "action": "reply",
-   "head_sha": "6db22a4c7552b62e72affd9e3b8e2a359c7193de",
-   "requested_by": "dmoo500",
-   "comments": [
-    {
-     "kind": "review",
-     "id": 5061986955,
-     "thread": 5061517244,
-     "by": "dmoo500",
-     "role": "author"
-    },
-    {
-     "kind": "review",
-     "id": 5061987031,
-     "thread": 5061517261,
-     "by": "dmoo500",
-     "role": "author"
-    }
-   ],
-   "status": "started",
-   "attempt": 1,
-   "queued_at": "2026-12-26T17:51:43.066335+00:00",
-   "started_at": "2026-12-26T17:52:05.137768+00:00",
-   "moved": 0,
-   "tries": 0
-  }
- },
+ "requests": {},
  "starts": [
-  {
-   "key": "server#9451",
-   "time": "2026-12-26T15:52:56.998265+00:00",
-   "retry": false,
-   "by": "marcelveldt"
-  },
-  {
-   "key": "server#9450",
-   "time": "2026-12-26T15:55:46.878882+00:00",
-   "retry": false,
-   "by": "marcelveldt"
-  },
-  {
-   "key": "server#9445",
-   "time": "2026-12-26T15:58:35.885276+00:00",
-   "retry": false,
-   "by": "marcelveldt"
-  },
   {
    "key": "server#9449",
    "time": "2026-12-26T16:00:05.942144+00:00",
@@ -8750,6 +8702,6 @@
   },
   "posted_without": {},
   "posted_without_at": "2026-12-26T14:36:09.008067+00:00",
-  "pushes_seen": "2026-12-26T17:44:09.660246+00:00"
+  "pushes_seen": "2026-12-26T17:56:10.515054+00:00"
  }
 }
