@@ -1,0 +1,46 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "0b0664fd4b367b7be0fcd7e98323af12b981cc10",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/providers/spotify/provider.py",
+   "line": 2393,
+   "explanation": "An unchanged checksum still allows a weekly full sync to reuse ordinary cached pages for 30 days. Changes invisible to the one-item ETag, such as a replacement further down the listing, therefore remain undetected beyond the promised weekly refresh; expire or invalidate all listing pages when the full read is due."
+  },
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/diagnostics/personal_data.py",
+   "line": 236,
+   "explanation": "Applying `_is_generic` to secrets excludes every four-digit PIN and passwords such as `admin` from exact-value redaction. These can remain visible in diagnostics when an error contains the value without a recognized credential label; restrict the generic-name exclusion to names, not secrets."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/spotify/provider.py",
+   "line": 2473,
+   "explanation": "Rebuilding a large library loops over every cached page without a guaranteed suspension, since cache hits can return immediately. Add `await asyncio.sleep(0)` per iteration to prevent the rebuild from holding the audio event loop."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/spotify/provider.py",
+   "line": 457,
+   "explanation": "The saved-album listing can now consume rebuilt cached pages without yielding control between albums, unlike the updated track listing. Add a cooperative suspension per item, preferably in the shared `_get_all_items` generator so saved shows benefit too."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/config/migrations.py",
+   "line": 1984,
+   "explanation": "The new private migration helper has a multi-paragraph docstring explaining implementation details. Keep its docstring to one line and move the necessary rationale next to the corresponding code."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/player_queues/playback_tracker.py",
+   "line": 234,
+   "explanation": "The new private playback-tracking helpers use multiline docstrings with parameter lists despite the project's private-method documentation convention. Replace them with concise one-line descriptions."
+  }
+ ],
+ "request_id": "server-9341-push-0b0664fd4b36",
+ "seconds": 31.841910624000008,
+ "credits": 246.80256
+}
