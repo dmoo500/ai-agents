@@ -1660,7 +1660,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:26:13.464754+00:00",
+  "read_at": "2026-12-26T14:26:20.987936+00:00",
   "item": {
    "pr": "mobile-app#1636",
    "url": "https://github.com/music-assistant/mobile-app/pull/1636",
@@ -1800,7 +1800,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:26:13.464754+00:00",
+  "read_at": "2026-12-26T14:26:20.987936+00:00",
   "item": {
    "pr": "mobile-app#1652",
    "url": "https://github.com/music-assistant/mobile-app/pull/1652",
@@ -3008,9 +3008,9 @@
  },
  "server#9428": {
   "fingerprint": [
-   "2026-12-26T14:17:18Z",
+   "2026-12-26T14:25:26Z",
    "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
-   "fa1a707e4a83c3b36527fc4f5424ea3c658e034f",
+   "a23f841c3b2711e140e36b555e198e570ceb8e1a",
    false,
    "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
    null,
@@ -3023,18 +3023,18 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:24:04.049185+00:00",
+  "read_at": "2026-12-26T14:26:20.987936+00:00",
   "item": {
    "pr": "server#9428",
    "url": "https://github.com/music-assistant/server/pull/9428",
    "untrusted_title": "Tidy up the pages and texts of signing in with an identity provider",
    "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
    "who": [
-    "maintainers"
+    "admins"
    ],
-   "since": "2026-12-26T14:21:34+00:00",
+   "since": "2026-12-26T14:25:26+00:00",
    "verdict": "ready-to-merge",
    "size": "XL",
    "flags": [],
@@ -3196,8 +3196,8 @@
  },
  "server#9449": {
   "fingerprint": [
-   "2026-12-26T14:15:44Z",
-   "5950876794c3020d7c0e126d061f42746acbcd24",
+   "2026-12-26T14:25:05Z",
+   "00c28577aed94cf149d47daaf21a3426110e34b3",
    "533419d728cd29613d340a50cd868e08f333be00",
    false,
    null,
@@ -3209,7 +3209,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:17:50.344230+00:00",
+  "read_at": "2026-12-26T14:26:20.987936+00:00",
   "item": null,
   "support": false
  },
