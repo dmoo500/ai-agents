@@ -1,5 +1,20 @@
 {
- "pushes": {},
+ "pushes": {
+  "server-9263-push-3f1e452d1229": {
+   "repo": "server",
+   "pr": 9263,
+   "action": "push",
+   "head_sha": "3f1e452d12298c86577069b884d98c3cf8d9dd8b",
+   "requested_by": "",
+   "comments": [],
+   "status": "pending",
+   "attempt": 0,
+   "queued_at": "2026-12-26T17:45:50.703407+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0
+  }
+ },
  "starts": [
   {
    "key": "frontend#3796",
