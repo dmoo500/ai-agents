@@ -1,0 +1,39 @@
+[
+ {
+  "request_id": "server-9460-issue-8098865663",
+  "attempt": 1,
+  "time": "2026-12-26T17:28:48Z",
+  "talk_at": "2026-12-26T17:23:09Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "46928e3b48970655b5f1fc168500c44c4f5cfbdc",
+  "comments": [
+   "issue-8098865663"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": null,
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/providers/radio_playlist/__init__.py:406: Last.fm's resolver takes library and cached matches first and skips titles whose search could not complete. During a rate limit or outage of the music service it can return one or two tracks, and any non-empty list is kept for 14 da"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
+ }
+]
