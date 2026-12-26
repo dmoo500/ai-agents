@@ -8,42 +8,46 @@
    {
     "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now; the trigger in `App.vue` routes here instead of `/settings`.",
     "status": "not-applicable",
-    "evidence": "The item number appears only in the example text of the PR template. This PR changes the bit depth of server streams and has no frontend code."
+    "evidence": "The PR only mentions backlog#123 as an example in the template's hidden comment. It changes audio output in music_assistant/controllers/streams/audio.py:6471, not the onboarding page."
    },
    {
-    "requirement": "The page renders the current step inline with back, next, skip and progress, without `KeepAlive`, and `?step=` deep-links a step.",
+    "requirement": "The page renders the current step inline with back, next, skip and progress, following `MusicQuizSetupWizard.vue`; no `KeepAlive`; `?step=` deep-links a step.",
     "status": "not-applicable",
-    "evidence": "Frontend wizard work, not part of this server bugfix."
+    "evidence": "Frontend work that this server bugfix does not link or claim to cover."
    },
    {
     "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, which hands over to `SetupFlowDialog`; at most one dialog is open on top of the page.",
     "status": "not-applicable",
-    "evidence": "Frontend wizard work, not part of this server bugfix."
+    "evidence": "Frontend work that this server bugfix does not link or claim to cover."
    },
    {
     "requirement": "shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
     "status": "not-applicable",
-    "evidence": "Frontend wizard work, not part of this server bugfix."
+    "evidence": "Frontend work that this server bugfix does not link or claim to cover."
    }
   ],
   "human_points": [
    {
     "point": "Explain in the streams README when the bit depth is raised for lossless output.",
     "raised_by": [
-     "pullreview-6515742697",
-     "review-5061623616"
+     "review-5061623616",
+     "pullreview-6515742697"
     ],
-    "settled_by": [],
+    "settled_by": [
+     "pullreview-6515831592"
+    ],
     "status": "addressed"
    }
   ],
   "hardware": {
    "needed": true,
-   "evidence": []
+   "evidence": [
+    "issue-8099635989"
+   ]
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! The fix looks good, and the tests cover both lossless and lossy output. The streams README now explains when Music Assistant raises the bit depth for lossless output, which addresses our earlier request.\n\nNo further changes needed. A maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! The fix looks good, and the tests cover tracks, radio, live sources and gapless playback. The streams README now explains when Music Assistant raises the bit depth for lossless output, addressing our earlier request.\n\nNo further changes needed. A maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -57,9 +61,9 @@
     "draft": null
    }
   },
-  "summary": "No open findings; the earlier README point is fixed. No comment or description confirms a test on a real device yet."
+  "summary": "No findings to raise; the fix is sound and tested, and the earlier README request is addressed. A maintainer reported a green streams lab run on the head commit."
  },
- "request_id": "server-9453-issue-8098115047",
- "seconds": 25.650290908000017,
- "credits": 26.90046
+ "request_id": "server-9453-issue-8099636746",
+ "seconds": 26.928344898000034,
+ "credits": 28.0089
 }
