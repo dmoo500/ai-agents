@@ -407,5 +407,43 @@
    "must touch exactly one provider, touches []"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9442-refresh-020ffbb153b9-2612261555",
+  "attempt": 1,
+  "time": "2026-12-26T15:59:57Z",
+  "talk_at": "2026-12-26T15:57:08Z",
+  "action": "refresh",
+  "requested_by": "",
+  "head_sha": "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d",
+  "comments": [],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "ready-to-merge",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": [],
+  "reused": [
+   "claude",
+   "grok",
+   "sage"
+  ]
  }
 ]
