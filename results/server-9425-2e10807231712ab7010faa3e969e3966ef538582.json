@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "2e10807231712ab7010faa3e969e3966ef538582",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1463,
+   "explanation": "The invalid return URL response is plain text, but the password sign-in page unconditionally calls response.json(), so users see a misleading network error. Return a JSON error consistent with the other login failures."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1401,
+   "explanation": "Keep the private handler's docstring to one line; the README already explains the confirmation protocol."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/helpers/resources/login.html",
+   "line": 201,
+   "explanation": "The comment restates the immediately following condition and assignment. Remove it to follow the project's comment guidelines."
+  },
+  {
+   "severity": "minor",
+   "file": "tests/controllers/webserver/test_sign_in_page.py",
+   "line": 217,
+   "explanation": "The new private test helpers use multiline docstrings with parameter lists. Use one-line docstrings for _post_login, _get_login_page, _count_tokens and _json."
+  }
+ ],
+ "request_id": "server-9425-issue-8095001478",
+ "seconds": 23.595137922999996,
+ "credits": 93.4526
+}
