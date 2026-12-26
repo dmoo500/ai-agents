@@ -6,24 +6,24 @@
   "decisions": [],
   "spec": [
    {
-    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now; the trigger in `App.vue` routes here instead of `/settings`.",
+    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now; the trigger in `App.vue` routes there instead of `/settings`.",
     "status": "not-applicable",
-    "evidence": "backlog#123 appears only as an example in the PR template's hidden comment; the PR states no related issue and changes only two AirPlay Receiver READMEs."
+    "evidence": "The PR states it has no related issue; backlog#123 appears only as the example in the PR template's comment. The diff changes only two AirPlay Receiver README files."
    },
    {
-    "requirement": "The page renders the current step inline with back, next, skip and progress; no `KeepAlive`; `?step=` deep-links a step.",
+    "requirement": "The page renders the current step inline with back, next, skip and progress, without `KeepAlive`, and `?step=` deep-links a step.",
     "status": "not-applicable",
-    "evidence": "Unrelated frontend item, named only in the PR template's example text; this PR changes only server documentation."
+    "evidence": "Frontend work from an item this PR doesn't really link; the diff changes only two AirPlay Receiver README files."
    },
    {
     "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, which hands over to `SetupFlowDialog`; at most one dialog is open on top of the page.",
     "status": "not-applicable",
-    "evidence": "Unrelated frontend item, named only in the PR template's example text; this PR changes only server documentation."
+    "evidence": "Frontend work from an item this PR doesn't really link; the diff changes only two AirPlay Receiver README files."
    },
    {
     "requirement": "shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
     "status": "not-applicable",
-    "evidence": "Unrelated frontend item, named only in the PR template's example text; this PR changes only server documentation."
+    "evidence": "Frontend work from an item this PR doesn't really link; the diff changes only two AirPlay Receiver README files."
    }
   ],
   "human_points": [],
@@ -33,7 +33,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! The AirPlay Receiver documentation looks good, and the explanation of how audio reaches the player is easy to follow. A maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good. The AirPlay Receiver README makes it easy to follow how audio gets to the player and when it plays. A maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -47,9 +47,9 @@
     "draft": null
    }
   },
-  "summary": "Documentation-only change to the AirPlay Receiver READMEs. There are no findings to act on and no backlog item applies."
+  "summary": "Documentation-only PR with no findings to check and no requested changes. The backlog item in the spec comes from the PR template's example, so it doesn't apply."
  },
- "request_id": "server-9457-issue-8098626322",
- "seconds": 16.844862962999997,
- "credits": 20.41526
+ "request_id": "server-9457-issue-8098577689",
+ "seconds": 17.05777220799996,
+ "credits": 20.77532
 }
