@@ -1,0 +1,29 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "f78f000362117ca7878e2dda03550d393d2beef5",
+ "findings": [],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "Nothing in the server reads or sets a rating on item metadata yet, so the new field stays None. A models pin bump on its own needs no API_SCHEMA_VERSION bump.",
+   "file": "music_assistant/constants.py",
+   "line": 71
+  },
+  {
+   "fact": "Stored metadata is merged through the model's own update method, not a server-side list of fields, so the new optional field needs no change here.",
+   "file": "music_assistant/controllers/music/helpers.py",
+   "line": 287
+  },
+  {
+   "fact": "The models pin is 1.1.277 in both pyproject.toml and requirements_all.txt, so the two stay in sync.",
+   "file": "pyproject.toml",
+   "line": 30
+  }
+ ],
+ "unread": [],
+ "summary": "No findings: the pins match, and the snapshot changes only add an empty `rating` field without altering any existing expected value. The models package's source isn't in the reviewed files, so its other changes in 1.1.277 were not checked.",
+ "request_id": "server-9448-issue-8094510285",
+ "seconds": 34.593487329,
+ "credits": 41.8603
+}
