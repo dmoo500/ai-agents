@@ -1,0 +1,28 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "dbac8a3d9fc0feb337ea9775f26d5e34d0c576f2",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 2096,
+   "explanation": "The password is saved before update_user_role checks whether the target is the last enabled administrator. A sole administrator submitting a valid password change alongside a demotion gets a last_admin error but still has their password changed, violating the requirement that refused updates leave the account unchanged."
+  },
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 2091,
+   "explanation": "An administrator can clear the email of a newly created passwordless user before any identity is linked, leaving that account with no way to sign in. Validate the resulting account state before accepting an email removal."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 3212,
+   "explanation": "The expanded private helper docstring includes parameter and exception lists despite the review guideline requiring single-line private-method docstrings. The other newly added private helpers follow the same unnecessarily verbose pattern."
+  }
+ ],
+ "request_id": "server-9447-issue-8094378833",
+ "seconds": 21.85184840299999,
+ "credits": 36.31
+}
