@@ -6,53 +6,52 @@
   "decisions": [
    {
     "ids": [
-     "A1"
-    ],
-    "decision": "confirmed",
-    "severity": "minor",
-    "reason": "The age check does use the clock with the light timing offset added. It only goes wrong when that offset is more than 2 seconds above the lead of the frames. The default is 100 ms and the maximum 3000 ms, so this needs an extreme setting and a source with little lead.",
-    "file": "music_assistant/providers/wled_audio_sync/bridge.py",
-    "line": 153
-   },
-   {
-    "ids": [
-     "B1",
-     "C1"
+     "A1",
+     "B1"
     ],
     "decision": "downgraded",
     "severity": "minor",
-    "reason": "A lost multicast packet could leave the last values showing, but this needs that one packet to be dropped. Stream end and plugin stop already rely on one silence packet. A maintainer deliberately made the zone stop sending once silent, and the review of the earlier head accepted that.",
+    "reason": "Only one silent packet is sent before the bridge goes quiet, so losing it could leave the last values showing. But a maintainer chose this behavior on the PR, the earlier review of this same commit accepted it, and stream end and plugin stop also send a single packet. Repeating the packet is optional hardening.",
     "file": "music_assistant/providers/wled_audio_sync/bridge.py",
     "line": 157
    },
    {
     "ids": [
-     "B2"
+     "A2"
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "Already raised on an earlier head and decided: a maintainer accepted the timeout as a safety net and left the missing stream end for a follow-up once there is a debug log.",
+    "reason": "Already raised on this PR and settled: a maintainer accepted the timeout as a safety net and left the missing stream end to a follow-up once there is a debug log.",
     "file": "music_assistant/providers/wled_audio_sync/bridge.py",
     "line": 153
    },
    {
     "ids": [
-     "C2"
+     "B2"
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The mock isn't reset before the tick within the limit, so that assertion would also pass on the previous packet if nothing was sent. Sending silence too early would still be caught, so this is only a small gap in the test.",
+    "reason": "The mock isn't reset before the within-limit tick, so call_args would still hold the first packet if that tick sent nothing. The later assertions do cover the silence, the stop in sending and the resume.",
     "file": "tests/providers/wled_audio_sync/test_bridge.py",
     "line": 146
+   },
+   {
+    "ids": [
+     "C1"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The age check includes the latency offset, which can be set up to 3000 ms, so a frame can count as stale when taken if the offset exceeds its lead by more than 2 seconds. The default is 100 ms, so this needs an unusually high setting together with a short lead.",
+    "file": "music_assistant/providers/wled_audio_sync/bridge.py",
+    "line": 153
    }
   ],
   "spec": [],
   "human_points": [
    {
-    "point": "The zone keeps sending silent packets after the timeout until the stream ends or the plugin stops.",
+    "point": "Stop the zone from sending silent packets endlessly after the frames stop.",
     "raised_by": [
-     "review-5053462493",
-     "pullreview-6505507331"
+     "review-5053462493"
     ],
     "settled_by": [
      "issue-8093867788"
@@ -60,7 +59,7 @@
     "status": "addressed"
    },
    {
-    "point": "Find out why the stream end doesn't stop the WLED zone when the grouped TV is switched off, and fix the underlying cause.",
+    "point": "Find and fix why the zone's stream stays active or restarts after the grouped TV is switched off; a maintainer left this to a follow-up once there is a debug log.",
     "raised_by": [
      "review-5053462493"
     ],
@@ -70,10 +69,9 @@
     "status": "waived"
    },
    {
-    "point": "The queued-frame test should use a mock connection that reports it is open, so it catches the lights going silent while a frame is queued.",
+    "point": "Make the mock connection in the queued-frame test report that it is open, so the test catches the lights going silent too early.",
     "raised_by": [
-     "review-5060703672",
-     "pullreview-6514676942"
+     "review-5060703672"
     ],
     "settled_by": [],
     "status": "addressed"
@@ -85,7 +83,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @Rustam751! This looks good. After two seconds without a frame due and with none queued, the zone now sends one silent packet and stops sending until the next frame is due.\n\nBoth earlier requests are addressed. The zone no longer sends silent packets indefinitely, and the queued-frame test now uses an open connection so it catches the lights going silent while a frame is waiting to play.\n\nWe'll follow up on the missing stream end once we have a debug log. No further changes requested. A maintainer will take it from here.",
+  "review": "Thanks @Rustam751! This looks good. The two-second timeout is a good safety net, and both earlier requests are addressed.\n\nThe zone now sends just one silent packet when no frame has been due for two seconds and none is queued, then waits until the next frame is due. The queued-frame test now uses an open connection, so it catches the lights going silent too soon.\n\nWe'll follow up on the missing stream end once we have a debug log. No further changes requested. A maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -99,9 +97,9 @@
     "draft": null
    }
   },
-  "summary": "No requested changes: the timeout works and the earlier test issue is fixed. A test on a real WLED light is still missing."
+  "summary": "No requested changes: the stale-frame timeout works as a safety net and the earlier points are fixed or deferred by a maintainer. A test on a real WLED light with audio sync is still unconfirmed."
  },
- "request_id": "server-9405-issue-8094900764",
- "seconds": 43.871124640000005,
- "credits": 35.0611
+ "request_id": "server-9405-push-d03b0c225140",
+ "seconds": 41.468675184000006,
+ "credits": 35.9386
 }
