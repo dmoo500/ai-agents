@@ -1970,7 +1970,7 @@
  },
  "server#6805": {
   "fingerprint": [
-   "2026-12-26T14:30:19Z",
+   "2026-12-26T16:48:12Z",
    "65638e273dbb5e18fd56ff94351cbddfdc043a48",
    null,
    false,
@@ -1983,7 +1983,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:31:14.628264+00:00",
+  "read_at": "2026-12-26T16:49:05.025928+00:00",
   "item": null,
   "support": false
  },
@@ -3035,9 +3035,9 @@
  },
  "server#9430": {
   "fingerprint": [
-   "2026-12-26T16:43:28Z",
+   "2026-12-26T16:47:38Z",
    "6f9eddf539f5c57030de94f3e8a6e749bbdf7201",
-   "433c283bac3e8d3f1ca0de129bede517069cc1ae",
+   "894af8ae4bbd89327dcf02463d77d5fa31feefbc",
    false,
    "6f9eddf539f5c57030de94f3e8a6e749bbdf7201",
    null,
@@ -3048,19 +3048,19 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:44:05.432357+00:00",
+  "read_at": "2026-12-26T16:49:05.025928+00:00",
   "item": {
    "pr": "server#9430",
    "url": "https://github.com/music-assistant/server/pull/9430",
    "untrusted_title": "Keep the queue on the playing track when Home Assistant restarts",
    "author": "marcelveldt",
-   "needs": "address-feedback",
-   "why": "A maintainer's own PR has feedback to work on.",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
    "who": [
-    "marcelveldt"
+    "admins"
    ],
-   "since": "2026-12-26T16:43:28+00:00",
-   "verdict": "almost-ready",
+   "since": "2026-12-26T16:47:38+00:00",
+   "verdict": "ready-to-merge",
    "size": "M",
    "flags": [],
    "head_sha": "6f9eddf539f5c57030de94f3e8a6e749bbdf7201"
@@ -3202,7 +3202,7 @@
   "fingerprint": [
    "2026-12-26T16:43:15Z",
    "8272fc5524caa12ccae2e8b14f3582219669b986",
-   "2ecd9516b90bd82638970e213d37d0c3cd52d3ec",
+   "1684f33f6349286638196bfa32ebf5fd1d4fda64",
    false,
    "8272fc5524caa12ccae2e8b14f3582219669b986",
    null,
@@ -3213,7 +3213,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:43:29.178088+00:00",
+  "read_at": "2026-12-26T16:49:05.025928+00:00",
   "item": {
    "pr": "server#9451",
    "url": "https://github.com/music-assistant/server/pull/9451",
@@ -3291,32 +3291,34 @@
  },
  "server#9455": {
   "fingerprint": [
-   "2026-12-26T16:40:43Z",
+   "2026-12-26T16:48:11Z",
    "c1565f4801a339464476479453c50a3560b0ff37",
-   "c831595e8e0b54d3dcd362c8ba1e9b32aa3eea79",
+   "4449290b0bd85ba9b3a8d0f9d230a817e1a62772",
    false,
    null,
    null,
    null,
    null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T16:43:29.178088+00:00",
+  "read_at": "2026-12-26T16:49:05.025928+00:00",
   "item": {
    "pr": "server#9455",
    "url": "https://github.com/music-assistant/server/pull/9455",
    "untrusted_title": "⬆ Update music-assistant-frontend to 2.17.418",
    "author": "musicassistant-bot[bot]",
-   "needs": "check-review",
-   "why": "The bot couldn't finish its review of the latest commit.",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
    "who": [
     "maintainers"
    ],
-   "since": "2026-12-26T16:43:16+00:00",
-   "verdict": null,
+   "since": "2026-12-26T16:48:13+00:00",
+   "verdict": "ready-to-merge",
    "size": "S",
    "flags": [],
    "head_sha": "c1565f4801a339464476479453c50a3560b0ff37"
