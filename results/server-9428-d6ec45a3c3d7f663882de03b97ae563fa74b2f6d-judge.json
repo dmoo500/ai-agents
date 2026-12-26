@@ -6,12 +6,12 @@
   "decisions": [
    {
     "ids": [
-     "A1",
+     "B1",
      "C1"
     ],
     "decision": "downgraded",
     "severity": "minor",
-    "reason": "The final step is published before link_identity() runs, so a failed link would still be shown as linked. But the link option is only offered after can_link_identity() has checked the user and the identity. It can then only fail if another user links the same identity, or the user is removed or disabled, while this form is open. That is a rare race, not normal use, and the failure is logged.",
+    "reason": "The final step is chosen before link_identity runs, and a failed link is only logged. But can_link_identity has already checked the user and the identity just before the link question, so linking only fails if another user links the same identity, or the user is removed, before the flow finishes. That is very unlikely in normal use, and nothing is linked wrongly.",
     "file": "music_assistant/providers/oidc/setup_flow.py",
     "line": 299
    },
@@ -21,27 +21,27 @@
     ],
     "decision": "downgraded",
     "severity": "minor",
-    "reason": "The text without a state only lacks the words 'at the identity provider.' and means the same. Identity providers normally return the state with an error, so few users see it.",
+    "reason": "The text for a refusal without a state only lacks the words 'at the identity provider'. It still says the sign-in was cancelled or refused, and the page still leads back, so this is a small wording difference on a rare route.",
     "file": "music_assistant/controllers/webserver/controller.py",
     "line": 1586
    },
    {
     "ids": [
-     "B1"
+     "A1"
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The English text lacks the sentence in strings.json that says an administrator finds the reason in the log. The refusal itself is still clear.",
+    "reason": "The English text in the code lacks the sentence in strings.json that says an administrator finds the reason in the log. The refusal itself is clear and the log names the role, so only a hint is missing.",
     "file": "music_assistant/controllers/webserver/identities.py",
     "line": 454
    },
    {
     "ids": [
-     "B2"
+     "A2"
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The styles and logo load relative to the callback, but the default button leads to '/'. Under an External URL with a path it opens the root of the domain. This only affects failures without a usable return address on such a setup.",
+    "reason": "The default button leads to '/' while the styles and logo use '../'. With an External URL that has a path, the button on a page without a known return address opens the root of the domain. This only affects that setup.",
     "file": "music_assistant/controllers/webserver/controller.py",
     "line": 1761
    },
@@ -58,113 +58,119 @@
   ],
   "spec": [
    {
-    "requirement": "backlog#185: /auth/callback hands back a one-time code when the client sent a challenge, today's behaviour otherwise; errors are handed back with the state.",
+    "requirement": "backlog#185: /auth/callback hands back a one-time code when the client sent a challenge, keeps the existing behaviour otherwise, and hands errors back with the state.",
     "status": "met",
-    "evidence": "music_assistant/controllers/webserver/controller.py:1746; test_a_failed_callback_tells_the_client_why in tests/controllers/webserver/test_auth_provider.py"
+    "evidence": "music_assistant/controllers/webserver/controller.py:1746; tests/controllers/webserver/test_auth_provider.py:1213 (test_a_failed_callback_tells_the_client_why)"
    },
    {
-    "requirement": "backlog#185: the legacy code hand-back stays for clients that send no challenge.",
+    "requirement": "backlog#185: The legacy hand-back of a token stays for clients that send no challenge.",
     "status": "met",
-    "evidence": "test_a_sign_in_without_a_challenge_asks_like_one_with_a_challenge in tests/controllers/webserver/test_auth_provider.py"
-   },
-   {
-    "requirement": "backlog#185: AuthProvider base class, loaded before the server runs; an unload drops its pending logins.",
-    "status": "not-applicable",
-    "evidence": "Ticked in the backlog item as built in server#7826; this PR only tidies up pages and texts."
-   },
-   {
-    "requirement": "backlog#185: the auth manager lists sign-in methods from loaded auth providers and signs in through them.",
-    "status": "not-applicable",
-    "evidence": "Ticked in the backlog item as built in server#7872."
-   },
-   {
-    "requirement": "backlog#185: login_flow.py with pending logins, one-time codes, PKCE helpers, ExternalIdentity and AuthTransport.",
-    "status": "not-applicable",
-    "evidence": "Ticked in the backlog item; this PR only adds a flag for sign-ins started on the sign-in page."
-   },
-   {
-    "requirement": "backlog#185: callback base per transport and one fixed /auth/callback.",
-    "status": "not-applicable",
-    "evidence": "Ticked in the backlog item as built in server#7873."
-   },
-   {
-    "requirement": "backlog#185: auth/authorization_url with code_challenge, redirect_target and purpose; return URL validated on the websocket path too; state prefixes.",
-    "status": "not-applicable",
-    "evidence": "Ticked in the backlog item as built in server#9366 and server#9411."
-   },
-   {
-    "requirement": "backlog#185: auth/exchange, including completion over the remote data channel; code_verifier hidden in the API log.",
-    "status": "not-applicable",
-    "evidence": "Ticked in the backlog item as built in server#9411."
-   },
-   {
-    "requirement": "backlog#185: the hass_auth provider replaces the in-core Home Assistant login.",
-    "status": "not-applicable",
-    "evidence": "Ticked in the backlog item as built in server#7872."
-   },
-   {
-    "requirement": "backlog#185: hass_auth uses the app origin as client_id on remote sessions, and PKCE on every sign-in.",
-    "status": "not-applicable",
-    "evidence": "Ticked in the backlog item as built in server#7872."
+    "evidence": "tests/controllers/webserver/test_auth_provider.py, test_a_sign_in_without_a_challenge_asks_like_one_with_a_challenge"
    },
    {
     "requirement": "backlog#185: /login without a return URL opens the app; /setup and /auth/login follow the code rule.",
     "status": "not-applicable",
-    "evidence": "Still unticked in the backlog item, and the PR description doesn't claim to cover it."
+    "evidence": "The PR covers only the pages and texts of the sign-in; this item is still open on the backlog."
    },
    {
-    "requirement": "backlog#185: tests in tests/controllers/webserver/test_login_flow.py.",
+    "requirement": "backlog#185: AuthProvider base class, loaded before the server runs; an unload drops its pending logins.",
     "status": "not-applicable",
-    "evidence": "Ticked in the backlog item; the tests for this PR are in the callback, auth provider and setup flow test files."
+    "evidence": "Delivered in server#7826 according to the backlog item; not part of this PR."
    },
    {
-    "requirement": "backlog#123: route onboarding at /onboarding, requiresAdmin for now, with the trigger in App.vue.",
+    "requirement": "backlog#185: The auth manager lists sign-in methods from loaded auth providers and signs in through them.",
     "status": "not-applicable",
-    "evidence": "backlog#123 is only the example number in the PR template's comment; the PR links backlog#185."
+    "evidence": "Delivered in server#7872 according to the backlog item; not part of this PR."
    },
    {
-    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress.",
+    "requirement": "backlog#185: login_flow.py with pending logins, one-time codes, PKCE helpers, ExternalIdentity and AuthTransport.",
     "status": "not-applicable",
-    "evidence": "Frontend work from the template's example number, not part of this PR."
+    "evidence": "Delivered earlier according to the backlog item; this PR only adds a flag for sign-ins started on the sign-in page."
    },
    {
-    "requirement": "backlog#123: a step that adds a provider opens the existing AddProviderDialog.",
+    "requirement": "backlog#185: Callback base per transport and one fixed /auth/callback.",
     "status": "not-applicable",
-    "evidence": "Frontend work from the template's example number, not part of this PR."
+    "evidence": "Delivered in server#7873 according to the backlog item; not part of this PR."
    },
    {
-    "requirement": "backlog#123: shadcn/Tailwind from src/components/ui only, no new Vuetify.",
+    "requirement": "backlog#185: auth/authorization_url with code_challenge, redirect_target and purpose, and a validated return URL.",
     "status": "not-applicable",
-    "evidence": "Frontend work from the template's example number, not part of this PR."
+    "evidence": "Delivered in server#9366 and server#9411 according to the backlog item; not part of this PR."
+   },
+   {
+    "requirement": "backlog#185: auth/exchange, including completion over the remote data channel, with code_verifier hidden in the API log.",
+    "status": "not-applicable",
+    "evidence": "Delivered in server#9411 according to the backlog item; not part of this PR."
+   },
+   {
+    "requirement": "backlog#185: The hass_auth provider replaces the in-core Home Assistant login.",
+    "status": "not-applicable",
+    "evidence": "Delivered in server#7872 according to the backlog item; not part of this PR."
+   },
+   {
+    "requirement": "backlog#185: hass_auth uses the app origin as client_id on remote sessions and PKCE on every sign-in.",
+    "status": "not-applicable",
+    "evidence": "Delivered in server#7872 according to the backlog item; not part of this PR."
+   },
+   {
+    "requirement": "backlog#185: Tests in tests/controllers/webserver/test_login_flow.py.",
+    "status": "not-applicable",
+    "evidence": "Already ticked on the backlog item; this PR adds its own tests in test_auth_provider.py and test_setup_flow.py."
+   },
+   {
+    "requirement": "backlog#123: Route onboarding at /onboarding, requiresAdmin for now, with the trigger in App.vue.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 only appears in the PR template's example comment; it is frontend work this PR does not cover."
+   },
+   {
+    "requirement": "backlog#123: The page renders the current step inline with back, next, skip and progress, and ?step= deep-links a step.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 only appears in the PR template's example comment; it is frontend work this PR does not cover."
+   },
+   {
+    "requirement": "backlog#123: A step that adds a provider opens the existing AddProviderDialog, with at most one dialog open.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 only appears in the PR template's example comment; it is frontend work this PR does not cover."
+   },
+   {
+    "requirement": "backlog#123: shadcn/Tailwind components only, no new Vuetify.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 only appears in the PR template's example comment; it is frontend work this PR does not cover."
    }
   ],
   "human_points": [
    {
-    "point": "The message for an administrator whose sign-in isn't linked contradicts the OIDC README.",
+    "point": "The instructions for linking an administrator's sign-in contradict the OIDC README.",
     "raised_by": [
-     "review-5057905158",
-     "pullreview-6511251229"
+     "pullreview-6511251229",
+     "review-5057905158"
     ],
-    "settled_by": [],
+    "settled_by": [
+     "pullreview-6514779026"
+    ],
     "status": "addressed"
    },
    {
-    "point": "The page that asks before a sign-in suggests an External URL that the setting may reject.",
+    "point": "The consent page suggests setting an External URL that Music Assistant may reject.",
     "raised_by": [
-     "review-5057905162",
-     "pullreview-6511251229"
+     "pullreview-6511251229",
+     "review-5057905162"
     ],
-    "settled_by": [],
+    "settled_by": [
+     "pullreview-6514779026"
+    ],
     "status": "addressed"
    }
   ],
   "hardware": {
    "needed": false,
-   "evidence": []
+   "evidence": [
+    "issue-8095115356"
+   ]
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This looks good. The sign-in pages fit the rest of the server, and users can tell why a sign-in failed, how to get back and whether OpenID Connect setup linked their account.\n\nA maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good. The sign-in pages fit the rest of the server, and users can see why a sign-in failed, how to get back and whether OpenID Connect setup linked their account.\n\nBoth earlier requests are resolved. The OIDC README and the sign-in message now give administrators the same instructions for linking an account, and the consent page only suggests an External URL that Music Assistant will accept.\n\nA maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -174,13 +180,13 @@
    "breaking": false,
    "held": false,
    "board": {
-    "covers": "Tidies up the pages and texts of the redirect sign-in from backlog#185: the page that asks first, the error page, the refusal texts and the end of the OpenID Connect setup.",
+    "covers": "Covers the pages and texts of the redirect sign-in from backlog#185: the page that asks first, the error page and the refusal texts. The open item on /login, /setup and /auth/login is not part of it.",
     "draft": null
    }
   },
-  "summary": "No critical bugs or problems; only minor points remain. Both earlier requested changes are fixed, and the parts of backlog#185 this PR touches are met."
+  "summary": "No critical bugs or problems; the remaining points are minor wording, style and rare edge cases. Both earlier requested changes are fixed."
  },
- "request_id": "server-9428-issue-8094631459",
- "seconds": 72.57718186,
- "credits": 73.97206
+ "request_id": "server-9428-push-d6ec45a3c3d7",
+ "seconds": 92.70528112100001,
+ "credits": 81.5883
 }
