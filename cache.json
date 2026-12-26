@@ -328,7 +328,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:00:13.135124+00:00",
+  "read_at": "2026-12-26T14:01:56.238650+00:00",
   "item": {
    "pr": "frontend#3553",
    "url": "https://github.com/music-assistant/frontend/pull/3553",
@@ -343,7 +343,6 @@
    "verdict": "almost-ready",
    "size": "S",
    "flags": [
-    "behind",
     "first-time-contributor"
    ],
    "head_sha": "528982e1fd391776ef53b7c42d47091982599284"
@@ -875,9 +874,9 @@
  },
  "frontend#3792": {
   "fingerprint": [
-   "2026-12-26T13:54:07Z",
+   "2026-12-26T14:00:32Z",
    "0f21dbf0fd8db4593868c55905382433f31adb64",
-   "bd7054cbb8942460d08b017c7d5f27d3e0ac38dd",
+   "acd7bd07c6b69187928dae8c2ad0cfe19f147c2a",
    false,
    "537aadecdb9b19aa1096a561afa5849e9d3754ea",
    null,
@@ -888,8 +887,23 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:54:20.184325+00:00",
-  "item": null,
+  "read_at": "2026-12-26T14:01:56.238650+00:00",
+  "item": {
+   "pr": "frontend#3792",
+   "url": "https://github.com/music-assistant/frontend/pull/3792",
+   "untrusted_title": "Ask for your current password when you change it on your profile",
+   "author": "marcelveldt",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T14:00:44+00:00",
+   "verdict": "ready-to-merge",
+   "size": "L",
+   "flags": [],
+   "head_sha": "0f21dbf0fd8db4593868c55905382433f31adb64"
+  },
   "support": false
  },
  "local-audio-addon#69": {
@@ -1070,7 +1084,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:00:13.135124+00:00",
+  "read_at": "2026-12-26T14:01:56.238650+00:00",
   "item": {
    "pr": "mobile-app#1619",
    "url": "https://github.com/music-assistant/mobile-app/pull/1619",
@@ -1106,7 +1120,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:00:13.135124+00:00",
+  "read_at": "2026-12-26T14:01:56.238650+00:00",
   "item": {
    "pr": "mobile-app#1620",
    "url": "https://github.com/music-assistant/mobile-app/pull/1620",
@@ -3070,8 +3084,8 @@
  },
  "server#9433": {
   "fingerprint": [
-   "2026-12-26T13:53:56Z",
-   "e5a96bac18f515501786e10580bd982fa55fe01d",
+   "2026-12-26T14:00:51Z",
+   "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
    "d082151313a669b4932df4d5e34b9a3ccf8210ba",
    false,
    "e5a96bac18f515501786e10580bd982fa55fe01d",
@@ -3083,7 +3097,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:54:20.184325+00:00",
+  "read_at": "2026-12-26T14:01:56.238650+00:00",
   "item": null,
   "support": true
  },
@@ -3275,9 +3289,9 @@
  },
  "server#9449": {
   "fingerprint": [
-   "2026-12-26T13:54:34Z",
+   "2026-12-26T14:00:43Z",
    "3c94beeaaf2b46ba734f21425ff4e6f99d620455",
-   null,
+   "d6c1b29dc4153c66401b826d26aaef621012394d",
    false,
    null,
    null,
@@ -3288,7 +3302,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:55:32.490322+00:00",
+  "read_at": "2026-12-26T14:01:56.238650+00:00",
   "item": null,
   "support": false
  },
