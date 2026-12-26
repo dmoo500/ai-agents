@@ -1,0 +1,22 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/radio_playlist/__init__.py",
+   "line": 294,
+   "explanation": "Keep the private `_walk_similar_tracks` docstring to one line without parameter lists, as required by the review guidelines. A short description of the two returned sets is sufficient."
+  },
+  {
+   "severity": "minor",
+   "file": "tests/integration/test_managed_pool_e2e.py",
+   "line": 90,
+   "explanation": "The private `_start_track_mix` helper has a multiline docstring with a parameter list. Reduce it to a single sentence describing the test setup."
+  }
+ ],
+ "request_id": "server-9456-issue-8098390065",
+ "seconds": 15.719157557999992,
+ "credits": 32.69368
+}
