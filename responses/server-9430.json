@@ -158,5 +158,22 @@
    "must touch exactly one provider, touches []"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9430-issue-8097910562",
+  "attempt": 1,
+  "time": "2026-12-26T16:37:07Z",
+  "action": "reply",
+  "requested_by": "marcelveldt",
+  "head_sha": "6f9eddf539f5c57030de94f3e8a6e749bbdf7201",
+  "comments": [
+   "issue-8097910562"
+  ],
+  "writer": "ok",
+  "credits": 9.12608,
+  "outcome": "posting",
+  "summary": "",
+  "still_open": [],
+  "posted": []
  }
 ]
