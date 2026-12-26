@@ -13,20 +13,6 @@
    "started_at": null,
    "moved": 0,
    "tries": 0
-  },
-  "server-9428-push-d6ec45a3c3d7": {
-   "repo": "server",
-   "pr": 9428,
-   "action": "push",
-   "head_sha": "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
-   "requested_by": "",
-   "comments": [],
-   "status": "started",
-   "attempt": 1,
-   "queued_at": "2026-12-26T14:17:05.548710+00:00",
-   "started_at": "2026-12-26T14:17:05.548710+00:00",
-   "moved": 0,
-   "tries": 0
   }
  },
  "starts": [
@@ -92,26 +78,6 @@
   }
  ],
  "ended": [
-  {
-   "request": {
-    "repo": "server",
-    "pr": 9263,
-    "action": "push",
-    "head_sha": "b3e684ffc3ac83af2fc4b52e5d7dd9d6c8608e70",
-    "requested_by": "",
-    "comments": [],
-    "status": "started",
-    "attempt": 1,
-    "queued_at": "2026-12-25T12:02:12.140054+00:00",
-    "started_at": "2026-12-25T12:02:12.140054+00:00",
-    "moved": 0,
-    "tries": 0,
-    "judge": "ok"
-   },
-   "time": "2026-12-25T12:12:32.570106+00:00",
-   "outcome": "done",
-   "judge": "ok"
-  },
   {
    "request": {
     "repo": "frontend",
@@ -2091,6 +2057,26 @@
    "time": "2026-12-26T14:21:09.514771+00:00",
    "outcome": "done",
    "judge": "ok"
+  },
+  {
+   "request": {
+    "repo": "server",
+    "pr": 9428,
+    "action": "push",
+    "head_sha": "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
+    "requested_by": "",
+    "comments": [],
+    "status": "started",
+    "attempt": 1,
+    "queued_at": "2026-12-26T14:17:05.548710+00:00",
+    "started_at": "2026-12-26T14:17:05.548710+00:00",
+    "moved": 0,
+    "tries": 0,
+    "judge": "ok"
+   },
+   "time": "2026-12-26T14:21:52.227489+00:00",
+   "outcome": "done",
+   "judge": "ok"
   }
  ],
  "cutoffs": {
@@ -2117,36 +2103,6 @@
   "frontend#3654": "2026-12-15T15:45:14+00:00"
  },
  "attempts": [
-  {
-   "request": {
-    "repo": "server",
-    "pr": 9263,
-    "action": "push",
-    "head_sha": "b3e684ffc3ac83af2fc4b52e5d7dd9d6c8608e70",
-    "requested_by": "",
-    "comments": [],
-    "status": "started",
-    "attempt": 1,
-    "queued_at": "2026-12-25T12:02:12.140054+00:00",
-    "started_at": "2026-12-25T12:02:12.140054+00:00",
-    "moved": 0,
-    "tries": 0
-   },
-   "entry": {
-    "attempt": 1,
-    "outcome": "done",
-    "legs": {
-     "claude": "ok",
-     "grok": "ok",
-     "sage": "ok"
-    },
-    "judge": "ok",
-    "posted": [
-     "https://github.com/music-assistant/server/pull/9263#pullrequestreview-6507429603"
-    ]
-   },
-   "time": "2026-12-25T12:12:32.570106+00:00"
-  },
   {
    "request": {
     "repo": "frontend",
@@ -5045,6 +5001,39 @@
     "posted": []
    },
    "time": "2026-12-26T14:21:09.514771+00:00"
+  },
+  {
+   "request": {
+    "repo": "server",
+    "pr": 9428,
+    "action": "push",
+    "head_sha": "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
+    "requested_by": "",
+    "comments": [],
+    "status": "started",
+    "attempt": 1,
+    "queued_at": "2026-12-26T14:17:05.548710+00:00",
+    "started_at": "2026-12-26T14:17:05.548710+00:00",
+    "moved": 0,
+    "tries": 0
+   },
+   "entry": {
+    "attempt": 1,
+    "outcome": "done",
+    "legs": {
+     "claude": "ok",
+     "grok": "ok",
+     "sage": "ok"
+    },
+    "reused": [
+     "claude",
+     "grok",
+     "sage"
+    ],
+    "judge": "ok",
+    "posted": []
+   },
+   "time": "2026-12-26T14:21:52.227489+00:00"
   }
  ],
  "refreshes": {},
