@@ -1,47 +1,5 @@
 [
  {
-  "request_id": "server-9341-push-3113635a0dfa",
-  "attempt": 1,
-  "time": "2026-12-24T11:37:41Z",
-  "talk_at": "2026-12-24T11:33:50Z",
-  "action": "push",
-  "requested_by": "",
-  "head_sha": "3113635a0dfae356a5e84990521f1366d18f2b9b",
-  "comments": [],
-  "legs": {
-   "claude": "ok",
-   "grok": "ok",
-   "sage": "ok"
-  },
-  "judge": "ok",
-  "review": {
-   "full_head": "3113635a0dfae356a5e84990521f1366d18f2b9b",
-   "mode": "full"
-  },
-  "still_open": [],
-  "verdict": "ready-to-merge",
-  "posted": [
-   "https://github.com/music-assistant/server/pull/9341#pullrequestreview-6495617036"
-  ],
-  "said": {
-   "review": []
-  },
-  "outcome": "done",
-  "memory": [],
-  "read_all": true,
-  "schema": {},
-  "hardware": {
-   "needed": false,
-   "ok": true
-  },
-  "open_points": [],
-  "blocked": [
-   "base must be dev",
-   "provider spotify is excluded from auto-approval"
-  ],
-  "backport_applies": true
- },
- {
   "request_id": "server-9341-push-a6124b3a9eb0",
   "attempt": 1,
   "time": "2026-12-24T12:44:13Z",
@@ -1685,5 +1643,38 @@
    "provider sendspin is excluded from auto-approval"
   ],
   "backport_applies": true
+ },
+ {
+  "request_id": "server-9341-push-695809ecd0b5",
+  "attempt": 1,
+  "time": "2026-12-26T16:43:24Z",
+  "talk_at": "2026-12-26T16:35:32Z",
+  "action": "push",
+  "requested_by": "",
+  "head_sha": "695809ecd0b52183c08829c770c6c78d91364f50",
+  "comments": [],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "0b0664fd4b367b7be0fcd7e98323af12b981cc10",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": true,
+   "ok": false
+  },
+  "open_points": []
  }
 ]
