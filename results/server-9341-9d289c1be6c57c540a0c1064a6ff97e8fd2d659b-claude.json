@@ -1,0 +1,62 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "9d289c1be6c57c540a0c1064a6ff97e8fd2d659b",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/music/media/tracks.py",
+   "line": 809,
+   "explanation": "Removing the ListenBrainz top tracks took away the only caller of `can_look_up_recordings`, so it is now dead code. `store_listed_external_item` in `media/base.py` (line 1351) is likewise only called from tests now, so no new listed forms are stored.",
+   "fix": "Remove `can_look_up_recordings`, and drop the listed-form storage too unless another listing will use it."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The sync handler catches `NothingToSync` for every provider, so moving the skip from Apple Music into the base `sync_library` does not turn a skipped sync into a failed task.",
+   "file": "music_assistant/controllers/music/controller.py",
+   "line": 3880
+  },
+  {
+   "fact": "Only add, next and replace-next keep a pending skip. Play, replace and a request without an option still cancel it, as before.",
+   "file": "music_assistant/controllers/player_queues/queue_loader.py",
+   "line": 1034
+  },
+  {
+   "fact": "The `encoding` field of `AVTransport` was only set by Bose SoundTouch. MusicCast, the other user, never passed it, so dropping it is safe.",
+   "file": "music_assistant/providers/musiccast/player.py",
+   "line": 176
+  },
+  {
+   "fact": "HLS urls are recognised by their path alone, so the new `?round=` query on Sonos playlist urls does not change how they are detected.",
+   "file": "music_assistant/controllers/streams/hls_stream.py",
+   "line": 149
+  },
+  {
+   "fact": "The only caller of `get_recent_exceptions` awaits it, so making it async is safe.",
+   "file": "music_assistant/controllers/config/troubleshoot/ai.py",
+   "line": 482
+  },
+  {
+   "fact": "The zero WAV data size is off by default, so callers that do not pass it still get 0xFFFFFFFF for a stream of unknown length.",
+   "file": "music_assistant/helpers/audio.py",
+   "line": 204
+  },
+  {
+   "fact": "Search terms are now lowercased with single spaces, which keeps the ` - ` separator that Emby, Jellyfin, Phish.in and nugs split on.",
+   "file": "music_assistant/providers/emby/__init__.py",
+   "line": 695
+  },
+  {
+   "fact": "`match_ranked_tracks` is still used by the Last.fm recommendations, so removing the ListenBrainz caller does not orphan it.",
+   "file": "music_assistant/providers/lastfm_recommendations/__init__.py",
+   "line": 323
+  }
+ ],
+ "unread": [],
+ "summary": "One minor point: code left unused after the ListenBrainz removal. The whole diff was read, with surrounding code checked for the riskier shared changes rather than every changed file end to end; the sync schedule migration is not raised again because a maintainer chose to keep it.",
+ "request_id": "server-9341-push-9d289c1be6c5",
+ "seconds": 203.68451539199998,
+ "credits": 330.14508
+}
