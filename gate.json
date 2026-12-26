@@ -31,11 +31,6 @@
  },
  "starts": [
   {
-   "key": "frontend#3796",
-   "time": "2026-12-26T15:59:45.154423+00:00",
-   "retry": false
-  },
-  {
    "key": "server#9450",
    "time": "2026-12-26T16:10:06.002095+00:00",
    "retry": false
@@ -5058,7 +5053,25 @@
    "time": "2026-12-26T17:56:10.515054+00:00"
   }
  ],
- "refreshes": {},
+ "refreshes": {
+  "client-408-refresh-9999de9c8d0e-2612261800": {
+   "repo": "client",
+   "pr": 408,
+   "action": "refresh",
+   "head_sha": "9999de9c8d0ef132314d92fa80e20a191e73c22e",
+   "request_id": "client-408-refresh-9999de9c8d0e-2612261800",
+   "requested_by": "",
+   "comments": [],
+   "status": "pending",
+   "attempt": 1,
+   "last": true,
+   "queued_at": "2026-12-26T18:00:27.641204+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0,
+   "since": "2026-12-12T16:43:56+00:00"
+  }
+ },
  "refreshes_ended": {
   "server-9411-refresh-691ada4e1f34-2612251931": {
    "repo": "server",
