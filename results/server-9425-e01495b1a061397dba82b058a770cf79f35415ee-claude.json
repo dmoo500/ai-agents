@@ -1,0 +1,39 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "e01495b1a061397dba82b058a770cf79f35415ee",
+ "findings": [],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The password sign-in makes no token for a local address that is no longer trusted until the request holds return_url_confirmed: true, and the sign-in page shows the question and sends that flag.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1464
+  },
+  {
+   "fact": "The one-time code callback only redirects at once to a trusted address. Any other valid address, now including unknown local ones, gets the page that asks.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1696
+  },
+  {
+   "fact": "The callback for clients without a code challenge shows the same question for every address classed as external, so local addresses need no extra handling there.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1646
+  },
+  {
+   "fact": "The auth/authorization_url command only uses whether the address is valid, not whether it is trusted, so a sign-in for a local address can still be started.",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 1266
+  },
+  {
+   "fact": "The setup page has no question to ask and refuses any address that is not trusted. It now refuses unknown local addresses too, which the PR description states as intended.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1811
+  }
+ ],
+ "unread": [],
+ "summary": "No findings. Every sign-in path asks before it returns to an unknown local address, setup refuses such an address as the description says, and tests cover the new password sign-in question and the stricter address check.",
+ "request_id": "server-9425-issue-8095799677",
+ "seconds": 74.056234358,
+ "credits": 79.25058
+}
