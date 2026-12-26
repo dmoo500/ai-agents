@@ -6,74 +6,69 @@
   "decisions": [],
   "spec": [
    {
-    "requirement": "backlog#187: the one-time code on a plain http address too, so a sign-in and a link from the profile work there the same way",
+    "requirement": "backlog#187: the one-time code on a plain http address too, so a sign-in and a link from the profile work there the same way (frontend#3795).",
     "status": "met",
-    "evidence": "src/composables/useExternalSignIn.ts:59 and src/helpers/pkce.ts:19; covered by tests/composables/useExternalSignIn.test.ts:288 and tests/composables/useLinkSignIn.test.ts:119"
+    "evidence": "src/helpers/pkce.ts:19 creates the challenge without crypto.subtle, and src/composables/useExternalSignIn.ts:59 accepts any web address. Covered by tests/composables/useExternalSignIn.test.ts:288 and tests/composables/useLinkSignIn.test.ts:119."
    },
    {
-    "requirement": "backlog#187, What we build: external sign-ins use PKCE and a one-time code",
+    "requirement": "backlog#187: external sign-ins use PKCE and a one-time code; on a direct connection every method but Home Assistant finishes with the one-time code.",
     "status": "met",
-    "evidence": "For the part this PR covers, direct connections over plain http: src/composables/useExternalSignIn.ts:94 and :321. Home Assistant on the same path is a separate checklist item."
+    "evidence": "src/composables/useExternalSignIn.ts:94 sends the S256 challenge, and getRedirectTarget in the same file still leaves out Home Assistant on a direct connection. Covered by tests/composables/useExternalSignIn.test.ts:288 for plain http."
    },
    {
-    "requirement": "backlog#187, What we build: the login page is rebuilt with shadcn and shows every sign-in method the server offers",
-    "status": "not-applicable",
-    "evidence": "The PR covers only the plain http item; the rebuild is in the separate parity PRs."
+    "requirement": "backlog#187: tests.",
+    "status": "met",
+    "evidence": "For the part this PR covers: src/helpers/pkce.test.ts:22, tests/composables/useExternalSignIn.test.ts:288 and tests/composables/useLinkSignIn.test.ts:119."
    },
    {
-    "requirement": "backlog#187, What we build: the password form can be hidden by policy and always comes back with /?local=1",
-    "status": "not-applicable",
-    "evidence": "Outside the plain http item this PR covers."
+    "requirement": "backlog#187: the three emits towards App.vue stay as they are.",
+    "status": "met",
+    "evidence": "The diff changes neither the login view nor App.vue."
    },
    {
-    "requirement": "backlog#187: parity PR 1, the login logic moves into useConnectFlow, no visual change",
+    "requirement": "backlog#187: a button for every sign-in method the server offers, on a direct connection.",
     "status": "not-applicable",
-    "evidence": "A separate PR according to the backlog item."
+    "evidence": "Already delivered by frontend#3772 and frontend#3774, as the item notes."
    },
    {
-    "requirement": "backlog#187: parity PR 2, the template in shadcn with the same features as today",
+    "requirement": "backlog#187: parity PR 1, the login logic moves into useConnectFlow.",
     "status": "not-applicable",
-    "evidence": "A separate PR according to the backlog item."
+    "evidence": "This PR covers only the plain http item."
    },
    {
-    "requirement": "backlog#187: helpers/pkce.ts, helpers/external_login.ts, API wrappers and types; on a direct connection every method but Home Assistant finishes with the one-time code",
+    "requirement": "backlog#187: parity PR 2, the login template rebuilt in shadcn with the same features.",
     "status": "not-applicable",
-    "evidence": "Already ticked off in the backlog item, through frontend#3780."
+    "evidence": "This PR covers only the plain http item."
    },
    {
-    "requirement": "backlog#187: a button for every sign-in method the server offers, on a direct connection",
+    "requirement": "backlog#187: Home Assistant on the same path, hand-back with state, length-8 rule removed, ?local=1, auto-launch with an escape hatch, and error states.",
     "status": "not-applicable",
-    "evidence": "Already ticked off in the backlog item, through frontend#3772 and frontend#3774."
+    "evidence": "This PR covers only the plain http item; the backlog item names other PRs for parts of this work."
    },
    {
-    "requirement": "backlog#187: Home Assistant on the same path, hand-back with state, length-8 rule removed, ?local=1, auto-launch with an escape hatch, error states",
+    "requirement": "backlog#187: the password form can be hidden by policy and always comes back with /?local=1.",
     "status": "not-applicable",
-    "evidence": "Outside this PR; the backlog item lists other PRs for parts of it."
+    "evidence": "This PR covers only the plain http item."
    },
    {
-    "requirement": "backlog#187: tests",
+    "requirement": "backlog#123: route onboarding at /onboarding, with the trigger in App.vue.",
     "status": "not-applicable",
-    "evidence": "The overall test item stays with the rest of the work. This PR's own behavior is tested in src/helpers/pkce.test.ts:22, tests/composables/useExternalSignIn.test.ts:288 and tests/composables/useLinkSignIn.test.ts:119."
+    "evidence": "backlog#123 appears only as an example in the PR template's comment; this PR isn't for it."
    },
    {
-    "requirement": "backlog#123: route onboarding at /onboarding, with the trigger in App.vue routing there",
+    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress, and ?step= deep-links a step.",
     "status": "not-applicable",
-    "evidence": "backlog#123 appears only in the commented-out example of the PR template; the PR is for backlog#187."
+    "evidence": "backlog#123 appears only as an example in the PR template's comment."
    },
    {
-    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress, and ?step= deep-links a step",
+    "requirement": "backlog#123: a step that adds a provider opens the existing AddProviderDialog, with at most one dialog open.",
     "status": "not-applicable",
-    "evidence": "backlog#123 appears only in the commented-out example of the PR template."
+    "evidence": "backlog#123 appears only as an example in the PR template's comment."
    },
    {
-    "requirement": "backlog#123: a step that adds a provider opens the existing AddProviderDialog, with at most one dialog open",
+    "requirement": "backlog#123: shadcn/Tailwind only, no new Vuetify.",
     "status": "not-applicable",
-    "evidence": "backlog#123 appears only in the commented-out example of the PR template."
-   },
-   {
-    "requirement": "backlog#123: shadcn/Tailwind from src/components/ui only, no new Vuetify",
-    "status": "not-applicable",
-    "evidence": "backlog#123 appears only in the commented-out example of the PR template."
+    "evidence": "backlog#123 appears only as an example in the PR template's comment."
    }
   ],
   "human_points": [],
@@ -93,13 +88,13 @@
    "breaking": false,
    "held": false,
    "board": {
-    "covers": "The plain http item of music-assistant/backlog#187: the one-time code on a plain http address, for a sign-in and for a link from the profile.",
+    "covers": "The plain http item of music-assistant/backlog#187: signing in with an identity provider and linking one from the profile use the one-time code there too.",
     "draft": null
    }
   },
-  "summary": "No findings were raised, and the changed code and its callers support that. The plain http item of music-assistant/backlog#187 is met and tested."
+  "summary": "No findings to raise. The plain http requirement of backlog#187 is met and covered by tests."
  },
- "request_id": "frontend-3795-issue-8096427755",
- "seconds": 30.670704140999987,
- "credits": 31.9891
+ "request_id": "frontend-3795-push-83b7c6fa82a6",
+ "seconds": 31.284494886000004,
+ "credits": 32.01052
 }
