@@ -1,0 +1,42 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "3c94beeaaf2b46ba734f21425ff4e6f99d620455",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/playlist_metadata/ai.py",
+   "line": 955,
+   "explanation": "The shared call turns every engine error into ResourceTemporarilyUnavailable, which is in TRANSIENT_ERRORS. One rejected prompt (InvalidDataError) or an empty Home Assistant reply now pauses the text engine for 15 minutes for all playlists, including covers that need a concept, and is counted as an outage with up to 7 retries instead of 3; before, it only backed off that one playlist.",
+   "fix": "Let the shared error tell an unreachable or rate-limited engine from one that rejected the request, and only pause and count an outage for the first. Do the same in _concept and _preview_description, and add a test with an InvalidDataError from the text engine."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "AI search still calls query_text_engine without an engine or background flag, so it keeps using the default engine and is refused at once when busy. It still handles ResourceBusyError by giving the user's call back.",
+   "file": "music_assistant/controllers/ai/search.py",
+   "line": 192
+  },
+  {
+   "fact": "The new backoff_time parameter of text_engine_failed_error defaults to 0, so the calls in AI search that pass nothing keep their behavior.",
+   "file": "music_assistant/controllers/ai/helpers.py",
+   "line": 145
+  },
+  {
+   "fact": "The AI Radio clip renderer catches any exception from _generate_text, so the changed error types still mark the clip unplayable and count as a render failure.",
+   "file": "music_assistant/providers/ai_radio/rendering.py",
+   "line": 462
+  },
+  {
+   "fact": "Every ordinary exception of an engine leaves the shared call as a MusicAssistantError, so the callers that now catch only that type still handle plugin errors.",
+   "file": "music_assistant/controllers/ai/controller.py",
+   "line": 169
+  }
+ ],
+ "unread": [],
+ "summary": "One problem: playlist metadata now treats every text engine error as an outage, so one rejected prompt pauses the text engine for all playlists. The other callers handle the shared call's errors correctly.",
+ "request_id": "server-9449-issue-8094675119",
+ "seconds": 98.699639097,
+ "credits": 115.68126
+}
