@@ -942,7 +942,8 @@
    "muted": false
   }
  },
- "pending": [
+ "pending": [],
+ "started": [
   {
    "issue": 7692,
    "event": "reply",
@@ -956,14 +957,19 @@
    ],
    "requested_by": "tonyrb",
    "reporter": "tonyrb",
-   "attempt": 0,
-   "newest_at": "2026-12-26T13:27:49Z"
+   "attempt": 1,
+   "newest_at": "2026-12-26T13:27:49Z",
+   "at": "2026-12-26T13:37:24.256324+00:00"
   }
  ],
- "started": [],
  "starts": [
   {
    "time": "2026-12-26T13:20:13.411860+00:00",
+   "issue": 7692,
+   "by": "tonyrb"
+  },
+  {
+   "time": "2026-12-26T13:37:24.256324+00:00",
    "issue": 7692,
    "by": "tonyrb"
   }
