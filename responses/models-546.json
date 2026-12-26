@@ -2,7 +2,7 @@
  {
   "request_id": "models-546-issue-8099109344",
   "attempt": 1,
-  "time": "2026-12-26T17:39:24Z",
+  "time": "2026-12-26T17:39:30Z",
   "talk_at": "2026-12-26T17:36:44Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -17,20 +17,29 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": null,
+   "full_head": "09c455d6fd2c3c114b89f317ff00b4869bd196ca",
    "mode": "full"
   },
   "still_open": [],
   "verdict": "ready-to-merge",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/models/pull/546#pullrequestreview-6516087876"
+  ],
+  "said": {
+   "review": []
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "hardware": {
    "needed": false,
    "ok": true
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "PR must be open and not a draft",
+   "models PRs are approved only on their author's request"
+  ],
+  "backport_applies": false
  }
 ]
