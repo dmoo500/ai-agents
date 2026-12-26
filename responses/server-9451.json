@@ -48,7 +48,7 @@
  {
   "request_id": "server-9451-issue-8098009535",
   "attempt": 1,
-  "time": "2026-12-26T16:41:49Z",
+  "time": "2026-12-26T16:41:52Z",
   "action": "reply",
   "requested_by": "marcelveldt",
   "head_sha": "8272fc5524caa12ccae2e8b14f3582219669b986",
@@ -57,8 +57,8 @@
   ],
   "writer": "ok",
   "credits": 8.62724,
-  "outcome": "posting",
-  "summary": "",
+  "outcome": "done",
+  "summary": "Writer: Maintainer reported successful AirPlay 2 hardware testing on an Apple TV 4K, Sonos Port and EDIFIER MS50A. No reply needed.",
   "still_open": [],
   "posted": []
  }
