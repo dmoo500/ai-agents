@@ -1,0 +1,28 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "c3c592e80e518c2a9c70426bd7f86a8af92a2ba1",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "src/helpers/sign_in_methods.ts",
+   "line": 54,
+   "explanation": "An empty login_methods list means there are no currently usable sign-in methods, not necessarily that the user has never signed in. An existing passwordless user whose identity provider is disabled will be incorrectly labelled \u201cNot signed in yet\u201d."
+  },
+  {
+   "severity": "problem",
+   "file": "src/composables/useSignInMethods.ts",
+   "line": 11,
+   "explanation": "A failed refresh leaves previously loaded providers available in the create dialog. If a provider has since been removed, administrators can still select passwordless creation using stale information; clear the list on failure and reset any now-unavailable sign-in choice."
+  },
+  {
+   "severity": "minor",
+   "file": "src/components/profile/LinkedSignInList.vue",
+   "line": 126,
+   "explanation": "The comment stating that identities is null until loaded repeats the immediately following initialization and can be removed."
+  }
+ ],
+ "request_id": "frontend-3793-issue-8094952827",
+ "seconds": 23.659472925999992,
+ "credits": 50.48972
+}
