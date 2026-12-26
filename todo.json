@@ -1040,6 +1040,22 @@
    "size": "S",
    "flags": [],
    "head_sha": "549c7eb098ddcc2f183c9ab17b18ca612cf3a529"
+  },
+  {
+   "pr": "frontend#3795",
+   "url": "https://github.com/music-assistant/frontend/pull/3795",
+   "untrusted_title": "Sign in and link with an identity provider on a plain http address",
+   "author": "marcelveldt",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T15:30:12+00:00",
+   "verdict": "ready-to-merge",
+   "size": "M",
+   "flags": [],
+   "head_sha": "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400"
   }
  ]
 }
