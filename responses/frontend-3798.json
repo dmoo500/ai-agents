@@ -40,5 +40,44 @@
    "PR must be open and not a draft"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "frontend-3798-issue-8098699562",
+  "attempt": 1,
+  "time": "2026-12-26T17:17:57Z",
+  "talk_at": "2026-12-26T17:14:55Z",
+  "action": "approve",
+  "requested_by": "marcelveldt",
+  "head_sha": "70ef92a5f3ded4bbd4cd97a793c66929fdc3f12a",
+  "comments": [
+   "issue-8098699562"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "70ef92a5f3ded4bbd4cd97a793c66929fdc3f12a",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "ready-to-merge",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": [],
+  "reused": [
+   "claude",
+   "grok",
+   "sage"
+  ]
  }
 ]
