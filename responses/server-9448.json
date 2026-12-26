@@ -2,7 +2,7 @@
  {
   "request_id": "server-9448-issue-8094510285",
   "attempt": 1,
-  "time": "2026-12-26T13:50:20Z",
+  "time": "2026-12-26T13:50:26Z",
   "talk_at": "2026-12-26T13:47:09Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -17,14 +17,18 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": null,
+   "full_head": "f78f000362117ca7878e2dda03550d393d2beef5",
    "mode": "full"
   },
   "still_open": [],
   "verdict": "ready-to-merge",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9448#pullrequestreview-6514836800"
+  ],
+  "said": {
+   "review": []
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -32,6 +36,13 @@
    "needed": false,
    "ok": true
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "requirements_all.txt changes: a dependency change needs a maintainer's approval",
+   "pyproject.toml is outside providers",
+   "must touch exactly one provider, touches ['jellyfin', 'nicovideo', 'opensubsonic', 'tidal', 'yandex_music']"
+  ],
+  "backport_applies": false,
+  "context": "4bdcca350d52ebdb6c3317c4fc494418505bbb54b5e1de45c0dd3ae7bf737f77"
  }
 ]
