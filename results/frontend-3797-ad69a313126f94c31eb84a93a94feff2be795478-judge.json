@@ -1,0 +1,136 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "ad69a313126f94c31eb84a93a94feff2be795478",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "A1",
+     "B1",
+     "C1"
+    ],
+    "decision": "confirmed",
+    "severity": "problem",
+    "reason": "The new helper file has no colocated test, which the README requires for every new helper. Login.test.ts covers the guest branch of connectRemote and an API wait timeout indirectly, but its WebSocket mock always opens, so the error and timeout paths of tryConnect are untested.",
+    "file": "src/helpers/server_connection.ts",
+    "line": 10
+   },
+   {
+    "ids": [
+     "B2"
+    ],
+    "decision": "confirmed",
+    "severity": "problem",
+    "reason": "No test references useQrScanner, and Login.test.ts stubs QrcodeStream with an empty div that never emits a code. The parsing, redirect and error branches are therefore untested, while the project standard asks for unit tests with new composables.",
+    "file": "src/composables/login/useQrScanner.ts",
+    "line": 15
+   }
+  ],
+  "spec": [
+   {
+    "requirement": "backlog#187: parity PR 1: the login logic moves into `useConnectFlow`, no visual change",
+    "status": "met",
+    "evidence": "src/composables/useConnectFlow.ts:38 holds the flow and src/views/Login.vue:499 uses it; the moved logic matches the removed code, and the diff leaves the template and tests/views/Login.test.ts unchanged."
+   },
+   {
+    "requirement": "backlog#187: the three emits towards `App.vue` stay as they are",
+    "status": "met",
+    "evidence": "src/composables/login/useConnectState.ts:17 keeps connected, authenticated and local-connect with the same payloads."
+   },
+   {
+    "requirement": "backlog#187: parity PR 2: the template in shadcn with the same features as today (screenshots)",
+    "status": "not-applicable",
+    "evidence": "The description says this PR is only the first step of the rebuild."
+   },
+   {
+    "requirement": "backlog#187: `helpers/pkce.ts`, `helpers/external_login.ts`, API wrappers and types, with the one-time code on a direct connection",
+    "status": "not-applicable",
+    "evidence": "Already ticked in the backlog item, delivered by frontend#3780."
+   },
+   {
+    "requirement": "backlog#187: a button for every sign-in method the server offers, on a direct connection",
+    "status": "not-applicable",
+    "evidence": "Already ticked in the backlog item, delivered by frontend#3772 and frontend#3774."
+   },
+   {
+    "requirement": "backlog#187: the one-time code on a plain http address too",
+    "status": "not-applicable",
+    "evidence": "Already ticked in the backlog item, delivered by frontend#3795."
+   },
+   {
+    "requirement": "backlog#187: Home Assistant on the same path, hand-back with state, length-8 rule removed, `?local=1`, auto-launch with an escape hatch, error states",
+    "status": "not-applicable",
+    "evidence": "Outside this PR, which only moves the existing logic as the first step."
+   },
+   {
+    "requirement": "backlog#187: the password form can be hidden by policy and always comes back with `/?local=1`",
+    "status": "not-applicable",
+    "evidence": "Outside this PR, which makes no behaviour change."
+   },
+   {
+    "requirement": "backlog#187: tests",
+    "status": "not-applicable",
+    "evidence": "This item covers the whole login rebuild; the missing tests for the files added here are raised as requested changes."
+   },
+   {
+    "requirement": "backlog#123: route `onboarding` at `/onboarding`, `requiresAdmin`, with the trigger in `App.vue` routing there",
+    "status": "not-applicable",
+    "evidence": "The PR links only backlog#187; backlog#123 appears only as an example in the description template."
+   },
+   {
+    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress; `?step=` deep-links a step",
+    "status": "not-applicable",
+    "evidence": "The PR links only backlog#187; backlog#123 appears only as an example in the description template."
+   },
+   {
+    "requirement": "backlog#123: a step that adds a provider opens the existing `AddProviderDialog`, with at most one dialog open",
+    "status": "not-applicable",
+    "evidence": "The PR links only backlog#187; backlog#123 appears only as an example in the description template."
+   },
+   {
+    "requirement": "backlog#123: shadcn/Tailwind only, no new Vuetify",
+    "status": "not-applicable",
+    "evidence": "The PR links only backlog#187; backlog#123 appears only as an example in the description template."
+   }
+  ],
+  "human_points": [],
+  "hardware": {
+   "needed": false,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! The refactor meets the first step of backlog#187, and we found no change in login behaviour. Two of the new files still need tests.\n\n**Requested changes**\n\n1. [PROBLEM] The connection tests miss cases where the server connection fails or times out (see the comment on `server_connection.ts`).\n2. [PROBLEM] The login tests never scan a QR code, leaving the new scanner logic untested (see the comment on `useQrScanner.ts`).\n\nReply here if you'd like the technical details on any of these.",
+  "inline": [
+   {
+    "file": "src/helpers/server_connection.ts",
+    "line": 10,
+    "body": "[PROBLEM] The login tests always simulate a successful WebSocket connection, so they won't catch regressions when a connection fails or takes too long to open. Add `src/helpers/server_connection.test.ts` alongside the helper, as required by the [frontend testing guidelines](https://github.com/music-assistant/frontend/blob/HEAD/README.md). Cover successful, failed and timed-out connection attempts, receiving server information versus timing out while waiting for it, and remote connections with and without a guest session.",
+    "suggestion": null
+   },
+   {
+    "file": "src/composables/login/useQrScanner.ts",
+    "line": 15,
+    "body": "[PROBLEM] The scanner in the login tests never returns a code, so the tests won't catch a scan sending someone to the wrong page or failing to show an error. Add [unit tests for the new composable](https://github.com/music-assistant/frontend/pull/2005#discussion_r3516350399) under `tests/composables/` covering a remote ID on its own, a URL containing only a remote ID, a join link with and without a remote ID, an invalid code and a camera error.",
+    "suggestion": null
+   }
+  ],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "",
+   "bugfix": false,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "Parity PR 1 of backlog#187: the login logic moves into `useConnectFlow` and related composables and helpers, with no visual change.",
+    "draft": null
+   }
+  },
+  "summary": "The move keeps the login behaviour and meets the first parity step of backlog#187. Two problems remain: missing tests for the connection helper and for the QR scanner composable."
+ },
+ "request_id": "frontend-3797-issue-8098243063",
+ "seconds": 62.681875053,
+ "credits": 72.56468
+}
