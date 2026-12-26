@@ -256,5 +256,40 @@
    "must touch exactly one provider, touches []"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9445-issue-8098640477",
+  "attempt": 1,
+  "time": "2026-12-26T17:16:45Z",
+  "talk_at": "2026-12-26T17:12:10Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "d07eac489f7d1b0056b68faf1cab45d91b7bbc06",
+  "comments": [
+   "issue-8098640477"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "49398404b5e977b3c1196519f73646f979435333",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": true,
+   "ok": false
+  },
+  "open_points": []
  }
 ]
