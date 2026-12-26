@@ -1,0 +1,65 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "4817cbc969d541d9c7ba9f8164fc0dc62e352513",
+ "answer": {
+  "decisions": [],
+  "spec": [
+   {
+    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now; the trigger in `App.vue` routes here instead of `/settings`.",
+    "status": "not-applicable",
+    "evidence": "The item number appears only in the example text of the PR template. This PR changes the bit depth of server streams and has no frontend code."
+   },
+   {
+    "requirement": "The page renders the current step inline with back, next, skip and progress, without `KeepAlive`, and `?step=` deep-links a step.",
+    "status": "not-applicable",
+    "evidence": "Frontend wizard work, not part of this server bugfix."
+   },
+   {
+    "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, which hands over to `SetupFlowDialog`; at most one dialog is open on top of the page.",
+    "status": "not-applicable",
+    "evidence": "Frontend wizard work, not part of this server bugfix."
+   },
+   {
+    "requirement": "shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
+    "status": "not-applicable",
+    "evidence": "Frontend wizard work, not part of this server bugfix."
+   }
+  ],
+  "human_points": [
+   {
+    "point": "Explain in the streams README when the bit depth is raised for lossless output.",
+    "raised_by": [
+     "pullreview-6515742697",
+     "review-5061623616"
+    ],
+    "settled_by": [],
+    "status": "addressed"
+   }
+  ],
+  "hardware": {
+   "needed": true,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! The fix looks good, and the tests cover both lossless and lossy output. The streams README now explains when Music Assistant raises the bit depth for lossless output, which addresses our earlier request.\n\nNo further changes needed. A maintainer will take it from here.",
+  "inline": [],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "player set to accept only 24-bit audio",
+   "bugfix": true,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "",
+    "draft": null
+   }
+  },
+  "summary": "No open findings; the earlier README point is fixed. No comment or description confirms a test on a real device yet."
+ },
+ "request_id": "server-9453-issue-8098115047",
+ "seconds": 25.650290908000017,
+ "credits": 26.90046
+}
