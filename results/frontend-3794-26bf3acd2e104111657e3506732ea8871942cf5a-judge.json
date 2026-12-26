@@ -6,65 +6,70 @@
   "decisions": [
    {
     "ids": [
-     "C1"
+     "A1"
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The title is broader than what the test checks: it only holds because the page is on another origin and the provider lacks supports_remote_app. No login test starts an identity provider sign-in with the app target. The code is correct: getRedirectTarget uses the same check that offers the button, and the shared start code is covered for the app target by the link tests, so this is an optional test improvement.",
+    "reason": "The test runs on another origin with a provider that lacks supports_remote_app, so its title is broader than what it checks. No test starts an identity provider login from the remote app, but it shares getRedirectTarget with Home Assistant, whose remote start is tested, so the risk is low.",
     "file": "tests/composables/useExternalSignIn.test.ts",
     "line": 319
    }
   ],
   "spec": [
    {
-    "requirement": "backlog#188: frontend remote completion over the data channel after the reconnect",
-    "status": "met",
-    "evidence": "src/composables/useExternalSignIn.ts:254 connects to the server the sign-in was started on, then exchanges the code; covered by 'exchanges the returned code on the server it was started on' in tests/composables/useExternalSignIn.test.ts"
-   },
-   {
-    "requirement": "backlog#188: the login page offers every method that can return to the remote app",
-    "status": "met",
-    "evidence": "src/composables/useExternalSignIn.ts:161; covered by 'offers the methods that can return to the remote app over Remote Access' in tests/views/Login.test.ts"
-   },
-   {
-    "requirement": "backlog#188: the profile offers every method that can return to the remote app",
-    "status": "met",
-    "evidence": "src/composables/useLinkSignIn.ts:87; covered by 'offers every method that can return to the remote app' in tests/composables/useLinkSignIn.test.ts"
-   },
-   {
-    "requirement": "backlog#188: the auth/callback/ static page, which hands the result to the open app window and never redirects to an address taken from the URL",
+    "requirement": "backlog#188: `auth/callback/` static page in the portal repo (BroadcastChannel with ack, opener, native forward, return path, fallback to the portal root)",
     "status": "not-applicable",
-    "evidence": "The page belongs to the portal repo, and the item says the callback page moves to #299."
+    "evidence": "The page lives in the portal repo (music-assistant/app.music-assistant.io), not in this PR."
    },
    {
     "requirement": "backlog#188: verify the portal root forwarding",
     "status": "not-applicable",
-    "evidence": "Already ticked off in the backlog item; it concerns the portal repo, not this PR."
+    "evidence": "Portal work, already ticked on the backlog item."
+   },
+   {
+    "requirement": "backlog#188: remote completion over the data channel after the reconnect",
+    "status": "met",
+    "evidence": "src/composables/useExternalSignIn.ts:254 reconnects to the pending remote ID, then exchanges the code; covered by tests/composables/useExternalSignIn.test.ts, \"exchanges the returned code on the server it was started on\"."
+   },
+   {
+    "requirement": "backlog#188: the login page offers every method that can return to the remote app",
+    "status": "met",
+    "evidence": "src/composables/useExternalSignIn.ts:166; tests/views/Login.test.ts:1448"
+   },
+   {
+    "requirement": "backlog#188: the profile offers every method that can return to the remote app",
+    "status": "met",
+    "evidence": "src/composables/useLinkSignIn.ts:90; tests/composables/useLinkSignIn.test.ts, \"offers every method that can return to the remote app\""
    },
    {
     "requirement": "backlog#188: the callback URL is listed everywhere a callback URL is shown",
     "status": "not-applicable",
-    "evidence": "The backlog item tracks this through the setup flow and server#9450, not this PR."
+    "evidence": "The backlog item assigns this to the setup flow and the READMEs in server#9450."
    },
    {
-    "requirement": "backlog#123: route onboarding at /onboarding, with the trigger in App.vue",
+    "requirement": "backlog#188: the callback page hands the result to the open app window and never redirects to an address taken from the URL",
     "status": "not-applicable",
-    "evidence": "backlog#123 only appears as the example in the PR template's comment; this PR doesn't cover it."
+    "evidence": "This is behaviour of the callback page in the portal repo, which this PR doesn't change."
    },
    {
-    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress",
+    "requirement": "backlog#123: route `onboarding` at `/onboarding`, with the trigger in `App.vue` routing there",
     "status": "not-applicable",
-    "evidence": "backlog#123 only appears as the example in the PR template's comment; this PR doesn't cover it."
+    "evidence": "backlog#123 appears only as an example in the PR template's comment; the PR links backlog#188."
    },
    {
-    "requirement": "backlog#123: a step that adds a provider opens the existing AddProviderDialog",
+    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress, and `?step=` deep-links a step",
     "status": "not-applicable",
-    "evidence": "backlog#123 only appears as the example in the PR template's comment; this PR doesn't cover it."
+    "evidence": "backlog#123 appears only as an example in the PR template's comment."
+   },
+   {
+    "requirement": "backlog#123: a step that adds a provider opens the existing `AddProviderDialog`, with at most one dialog open",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only as an example in the PR template's comment."
    },
    {
     "requirement": "backlog#123: shadcn/Tailwind only, no new Vuetify",
     "status": "not-applicable",
-    "evidence": "backlog#123 only appears as the example in the PR template's comment; this PR doesn't cover it."
+    "evidence": "backlog#123 appears only as an example in the PR template's comment."
    }
   ],
   "human_points": [],
@@ -74,7 +79,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This looks good and covers the frontend requirements of music-assistant/backlog#188. No changes requested.\n\nA maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good and meets the frontend requirements for music-assistant/backlog#188. No changes requested.\n\nA maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -84,13 +89,13 @@
    "breaking": false,
    "held": false,
    "board": {
-    "covers": "The frontend part of backlog#188: the login page and the profile offer every sign-in method that can return to the remote app.",
+    "covers": "The frontend part of music-assistant/backlog#188: the login page and the profile offer every sign-in method that can return to the remote app.",
     "draft": null
    }
   },
-  "summary": "No requested changes; the frontend part of backlog#188 is met. One optional test improvement was confirmed as minor."
+  "summary": "No changes are needed; the only confirmed finding is a minor one about a test title and a missing test case. The frontend part of music-assistant/backlog#188 is met."
  },
- "request_id": "frontend-3794-issue-8096085679",
- "seconds": 39.96153609000001,
- "credits": 43.73594
+ "request_id": "frontend-3794-push-26bf3acd2e10",
+ "seconds": 35.384730493999996,
+ "credits": 42.36558
 }
