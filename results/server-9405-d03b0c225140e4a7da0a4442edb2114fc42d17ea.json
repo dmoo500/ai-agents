@@ -1,0 +1,22 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "d03b0c225140e4a7da0a4442edb2114fc42d17ea",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/wled_audio_sync/bridge.py",
+   "line": 159,
+   "explanation": "The bridge sends silence only once over UDP multicast, then suppresses all further packets. If that datagram is lost, WLED keeps displaying the last non-silent values indefinitely; send a short burst of silence packets before going idle."
+  },
+  {
+   "severity": "minor",
+   "file": "tests/providers/wled_audio_sync/test_bridge.py",
+   "line": 145,
+   "explanation": "The within-timeout assertion reads the previous call's packet even if the render tick sends nothing. Reset the mock before this tick and assert a new packet was sent to verify that rendering continues until the timeout."
+  }
+ ],
+ "request_id": "server-9405-issue-8094900764",
+ "seconds": 14.788844364,
+ "credits": 20.64436
+}
