@@ -133,7 +133,7 @@
  {
   "request_id": "server-9449-issue-8097212975",
   "attempt": 1,
-  "time": "2026-12-26T16:07:14Z",
+  "time": "2026-12-26T16:07:20Z",
   "talk_at": "2026-12-26T16:01:08Z",
   "action": "review_again",
   "requested_by": "marcelveldt",
@@ -148,16 +148,22 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": "5950876794c3020d7c0e126d061f42746acbcd24",
+   "full_head": "5ae0d4e400e59e485ae6593ae12976d38e782cb7",
    "mode": "full"
   },
   "still_open": [
    "[problem] music_assistant/providers/hass/__init__.py:717: ai_query only raises InvalidDataError for a reply without data. A prompt that Home Assistant's AI task refuses comes out of send_command as FailedCommand, which the shared call counts as an engine error. Two in a row, such as the concept and"
   ],
   "verdict": "almost-ready",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9449#pullrequestreview-6515624588"
+  ],
+  "said": {
+   "review": [
+    "[problem] music_assistant/providers/hass/__init__.py:717: ai_query only raises InvalidDataError for a reply without data. A prompt that Home Assistant's AI task refuses comes out of send_command as FailedCommand, which the shared call counts as an engine error. Two in a row, such as the concept and"
+   ]
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -175,6 +181,25 @@
     ],
     "team": false
    }
-  ]
+  ],
+  "blocked": [
+   "the review doesn't find it ready to merge",
+   "a point in the conversation is still open",
+   "PR must be open and not a draft",
+   "XL PRs are never auto-approved",
+   "music_assistant/controllers/ai/README.md is outside providers",
+   "music_assistant/controllers/ai/controller.py is outside providers",
+   "music_assistant/controllers/ai/helpers.py is outside providers",
+   "music_assistant/controllers/config/troubleshoot/ai.py is outside providers",
+   "music_assistant/models/plugin.py is outside providers",
+   "tests/common.py is outside providers",
+   "tests/controllers/ai/common.py is outside providers",
+   "tests/controllers/ai/test_search.py is outside providers",
+   "tests/controllers/ai/test_text_engine.py is outside providers",
+   "tests/controllers/config/helpers.py is outside providers",
+   "tests/controllers/config/test_troubleshoot.py is outside providers",
+   "must touch exactly one provider, touches ['ai_radio', 'hass', 'music_quiz', 'playlist_metadata', 'smart_playlist']"
+  ],
+  "backport_applies": false
  }
 ]
