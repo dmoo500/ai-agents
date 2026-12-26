@@ -237,7 +237,7 @@
  {
   "request_id": "server-9425-issue-8095116548",
   "attempt": 1,
-  "time": "2026-12-26T14:26:36Z",
+  "time": "2026-12-26T14:26:40Z",
   "talk_at": "2026-12-26T14:23:37Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -257,9 +257,11 @@
   },
   "still_open": [],
   "verdict": "ready-to-merge",
-  "posted": [],
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9425#issuecomment-8095308284"
+  ],
   "said": {},
-  "outcome": "posting",
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -272,6 +274,21 @@
    "claude",
    "grok",
    "sage"
-  ]
+  ],
+  "blocked": [
+   "PR must be open and not a draft",
+   "base must be dev",
+   "music_assistant/controllers/webserver/README.md is outside providers",
+   "music_assistant/controllers/webserver/controller.py is outside providers",
+   "music_assistant/helpers/redirect_validation.py is outside providers",
+   "music_assistant/helpers/resources/common.css is outside providers",
+   "music_assistant/helpers/resources/login.html is outside providers",
+   "music_assistant/helpers/resources/sign_in_consent_card.html is outside providers",
+   "tests/controllers/webserver/test_auth_provider.py is outside providers",
+   "tests/controllers/webserver/test_sign_in_page.py is outside providers",
+   "tests/helpers/test_redirect_validation.py is outside providers",
+   "must touch exactly one provider, touches []"
+  ],
+  "backport_applies": false
  }
 ]
