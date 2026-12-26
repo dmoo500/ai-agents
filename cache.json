@@ -3033,7 +3033,7 @@
  },
  "server#9430": {
   "fingerprint": [
-   "2026-12-26T14:38:24Z",
+   "2026-12-26T16:34:24Z",
    "6f9eddf539f5c57030de94f3e8a6e749bbdf7201",
    "ad5530be2ecfcce1b60bd5579a52fc304560e1f7",
    false,
@@ -3046,17 +3046,17 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:43:31.568897+00:00",
+  "read_at": "2026-12-26T16:35:13.959666+00:00",
   "item": null,
   "support": true
  },
  "server#9433": {
   "fingerprint": [
-   "2026-12-26T14:07:31Z",
+   "2026-12-26T16:34:43Z",
    "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
    "d3eff3bf86581045b1574af2c31a0082ab66a5bc",
    false,
-   "e5a96bac18f515501786e10580bd982fa55fe01d",
+   "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
    null,
    null,
    null,
@@ -3065,8 +3065,23 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:10:56.685640+00:00",
-  "item": null,
+  "read_at": "2026-12-26T16:35:13.959666+00:00",
+  "item": {
+   "pr": "server#9433",
+   "url": "https://github.com/music-assistant/server/pull/9433",
+   "untrusted_title": "Keep the Spotify app's volume in step when you change one speaker of a group",
+   "author": "marcelveldt",
+   "needs": "address-feedback",
+   "why": "A maintainer's own PR has feedback to work on.",
+   "who": [
+    "marcelveldt"
+   ],
+   "since": "2026-12-26T16:34:43+00:00",
+   "verdict": "almost-ready",
+   "size": "M",
+   "flags": [],
+   "head_sha": "c911671b97a7a15a4ddb27748666cb4d7f57aa4f"
+  },
   "support": true
  },
  "server#9441": {
@@ -3166,42 +3181,6 @@
   "item": null,
   "support": false
  },
- "server#9450": {
-  "fingerprint": [
-   "2026-12-26T16:13:19Z",
-   "a3c889609023fa4e36ae067c64d95cfd0997b3dc",
-   "870706f379dfe04025d2d0d5db989f0b2864d76d",
-   false,
-   "a3c889609023fa4e36ae067c64d95cfd0997b3dc",
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T16:18:07.702849+00:00",
-  "item": {
-   "pr": "server#9450",
-   "url": "https://github.com/music-assistant/server/pull/9450",
-   "untrusted_title": "Describe signing in from the remote app for every sign-in method",
-   "author": "marcelveldt",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "admins"
-   ],
-   "since": "2026-12-26T16:13:19+00:00",
-   "verdict": "ready-to-merge",
-   "size": "M",
-   "flags": [],
-   "head_sha": "a3c889609023fa4e36ae067c64d95cfd0997b3dc"
-  },
-  "support": false
- },
  "server#9451": {
   "fingerprint": [
    "2026-12-26T15:58:08Z",
@@ -3242,8 +3221,27 @@
  },
  "server#9453": {
   "fingerprint": [
-   "2026-12-26T16:26:54Z",
+   "2026-12-26T16:32:22Z",
    "f4719a5398a236670dea5c745f7fe4645dafd57b",
+   "e27f156c644e1a4833b3109a7e3f4b961826ddfa",
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T16:35:13.959666+00:00",
+  "item": null,
+  "support": true
+ },
+ "server#9454": {
+  "fingerprint": [
+   "2026-12-26T16:34:34Z",
+   "05c0ee0146975d7c639cd63ec771d61044c31124",
    null,
    false,
    null,
@@ -3255,9 +3253,9 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:27:33.378612+00:00",
+  "read_at": "2026-12-26T16:35:13.959666+00:00",
   "item": null,
-  "support": true
+  "support": false
  },
  "support#6763": {
   "fingerprint": [
