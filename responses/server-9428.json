@@ -193,7 +193,7 @@
  {
   "request_id": "server-9428-issue-8095115356",
   "attempt": 1,
-  "time": "2026-12-26T14:19:44Z",
+  "time": "2026-12-26T14:19:47Z",
   "action": "reply",
   "requested_by": "marcelveldt",
   "head_sha": "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
@@ -202,8 +202,8 @@
   ],
   "writer": "ok",
   "credits": 10.29888,
-  "outcome": "posting",
-  "summary": "",
+  "outcome": "done",
+  "summary": "Writer: Maintainer reported all 21 lab checks passed before a README-only change. No reply needed; both earlier points were already resolved.",
   "still_open": [],
   "posted": []
  }
