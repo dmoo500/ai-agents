@@ -7,56 +7,46 @@
    {
     "ids": [
      "A1",
-     "B1",
-     "C2"
+     "B2",
+     "C1"
     ],
-    "decision": "confirmed",
-    "severity": "problem",
-    "reason": "A missing has_password silently becomes true, and the optional field, its comment and a test all cater for a server that leaves it out. The repository's standards rule out older-server fallbacks and defaults that mask a missing wire field. Until the server sends the field, an account without a password sees 'Change password' and has to fill in a current password it does not have.",
+    "decision": "rejected",
+    "severity": null,
+    "reason": "Already raised on this same commit, and a maintainer waived it: the default stays. A server that leaves out has_password also ignores current_password, so any text in that field lets the change through and nobody is stuck. It is not a critical or security issue, so the waiver holds.",
     "file": "src/helpers/users.ts",
     "line": 15
    },
    {
     "ids": [
-     "C1"
+     "B1"
     ],
-    "decision": "downgraded",
-    "severity": "minor",
-    "reason": "The preference writers do check the account before sending, and this code only checks it before storing the reply. For harm, another account would have to sign in within the same page while the change still waits in the queue. A browser logout clears the user and reloads the page after about 100 ms, so this is not plausible in normal use. An early check would only be a small consistency gain.",
-    "file": "src/components/profile/PasswordSettings.vue",
-    "line": 168
+    "decision": "rejected",
+    "severity": null,
+    "reason": "Not plausible in normal use. Signing out reloads the page or returns to the companion app's launcher, which drops the queued change, and a reconnect signs in again with the same stored token. The queue only waits for short preference writes, and a dropped connection rejects those.",
+    "file": "src/plugins/auth.ts",
+    "line": 292
    }
   ],
   "spec": [
    {
     "requirement": "backlog#186: a self password change asks the current password",
     "status": "met",
-    "evidence": "Frontend part: src/components/profile/PasswordSettings.vue:25 asks for it and src/plugins/api/index.ts:4121 sends it; covered by tests/components/profile/PasswordSettings.test.ts. The PR leaves the server check to a follow-up."
-   },
-   {
-    "requirement": "backlog#186: accounts get an e-mail and linked identities, attached by issuer and subject, verified e-mail or an explicit link, never by username",
-    "status": "not-applicable",
-    "evidence": "Server work outside this PR, which covers only the password part."
-   },
-   {
-    "requirement": "backlog#186: admins can create an account without a password and switch password sign-in off once an admin has a linked identity",
-    "status": "not-applicable",
-    "evidence": "Outside this PR, which covers only changing or setting your own password."
-   },
-   {
-    "requirement": "backlog#186: auth.db v7 with users.email, user_identities and an idempotent migration",
-    "status": "not-applicable",
-    "evidence": "Server work, ticked as done in server#9366."
-   },
-   {
-    "requirement": "backlog#186: resolve_federated_user",
-    "status": "not-applicable",
-    "evidence": "Server work, ticked as done in server#9366."
+    "evidence": "Frontend part: src/components/profile/PasswordSettings.vue:25 asks for it and line 168 sends it; covered by tests/components/profile/PasswordSettings.test.ts and tests/plugins/api/index.test.ts. The PR leaves the server check to a follow-up."
    },
    {
     "requirement": "backlog#186: auth/user/create without a password, has_password, login_methods on auth/users, e-mail editable by admins only",
     "status": "not-applicable",
-    "evidence": "Server work that is still open; this PR only reads has_password."
+    "evidence": "Server work outside this PR. The profile already reads has_password when it is sent (src/helpers/users.ts:15)."
+   },
+   {
+    "requirement": "backlog#186: auth.db v7 with users.email, user_identities, delete and prune lists, idempotent migration",
+    "status": "not-applicable",
+    "evidence": "Server work, ticked as done in server#9366."
+   },
+   {
+    "requirement": "backlog#186: resolve_federated_user by subject, explicit link or verified e-mail, with account creation",
+    "status": "not-applicable",
+    "evidence": "Server work, ticked as done in server#9366."
    },
    {
     "requirement": "backlog#186: auth/user/identities and auth/user/identity/unlink with the last-method guard",
@@ -66,60 +56,65 @@
    {
     "requirement": "backlog#186: sign-in policy commands, guard, fail-open and admins-only break-glass",
     "status": "not-applicable",
-    "evidence": "Server work outside this PR."
+    "evidence": "Server work outside this PR's stated scope."
    },
    {
     "requirement": "backlog#186: auth/signin_methods plus an update event; auth/providers gains name and icon",
     "status": "not-applicable",
-    "evidence": "Server work outside this PR."
+    "evidence": "Server work outside this PR's stated scope."
    },
    {
     "requirement": "backlog#186: next free API_SCHEMA_VERSION",
     "status": "not-applicable",
-    "evidence": "Server work outside this PR."
+    "evidence": "A server constant; this is a frontend PR."
    },
    {
-    "requirement": "backlog#186: tests for the migration, linking matrix and policy",
+    "requirement": "backlog#186: tests for migration, linking matrix and policy",
     "status": "not-applicable",
-    "evidence": "Server tests outside this PR."
+    "evidence": "Server tests outside this PR's stated scope."
    },
    {
-    "requirement": "backlog#123: route onboarding at /onboarding, opened by the trigger in App.vue",
+    "requirement": "backlog#123: route onboarding at /onboarding, requiresAdmin, with the App.vue trigger routed to it",
     "status": "not-applicable",
-    "evidence": "The description names backlog#123 only as an example in a template comment; this PR is not for it."
+    "evidence": "The PR covers the password card and user management, not the onboarding wizard."
    },
    {
     "requirement": "backlog#123: the page renders the current step inline with back, next, skip, progress and ?step= deep links",
     "status": "not-applicable",
-    "evidence": "This PR is not for backlog#123."
+    "evidence": "The PR does not touch the onboarding wizard."
    },
    {
-    "requirement": "backlog#123: a step that adds a provider opens the existing AddProviderDialog, with at most one dialog open",
+    "requirement": "backlog#123: a step that adds a provider opens AddProviderDialog, with at most one dialog open",
     "status": "not-applicable",
-    "evidence": "This PR is not for backlog#123."
+    "evidence": "The PR does not touch the onboarding wizard."
    },
    {
     "requirement": "backlog#123: shadcn/Tailwind from src/components/ui only, no new Vuetify",
     "status": "not-applicable",
-    "evidence": "This PR is not for backlog#123."
+    "evidence": "This requirement is for the onboarding wizard, which the PR does not touch."
    }
   ],
-  "human_points": [],
+  "human_points": [
+   {
+    "point": "Make has_password required in User and remove the default that treats a missing value as having a password.",
+    "raised_by": [
+     "pullreview-6514749099",
+     "review-5060766617"
+    ],
+    "settled_by": [
+     "review-5060820844"
+    ],
+    "status": "waived"
+   }
+  ],
   "hardware": {
    "needed": false,
    "evidence": []
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This is well put together and tested, and covers the frontend part of music-assistant/backlog#186. There's one change to make before merging.\n\n**Requested changes**\n\n1. [PROBLEM] Users without a password can't set their first one if the server doesn't say whether they have one (see the comment on `src/helpers/users.ts`).\n\nReply here if you'd like the technical details on any of these.",
-  "inline": [
-   {
-    "file": "src/helpers/users.ts",
-    "line": 15,
-    "body": "[PROBLEM] When the server leaves out `has_password`, the profile assumes the account has a password and shows \u201cChange password\u201d instead of \u201cSet a password\u201d. That leaves users without a password stuck at the required current password field. Since [we release the frontend and server together](https://github.com/music-assistant/frontend/pull/2083#discussion_r3565206399), make `has_password` required in `User`, remove the default for a loaded user and the test that expects it, and ship this with the server change that supplies the field.",
-    "suggestion": null
-   }
-  ],
+  "review": "Thanks @marcelveldt! This looks good, and the tests cover both changing a password and setting one for the first time. Your explanation clears up our earlier concern about older servers, so we're happy to keep the `has_password` default.\n\nNo changes requested. A maintainer will take it from here.",
+  "inline": [],
   "memory_candidates": [],
   "triage": {
    "author_says_untested": false,
@@ -128,13 +123,13 @@
    "breaking": false,
    "held": false,
    "board": {
-    "covers": "The frontend part of music-assistant/backlog#186: the profile asks for the current password on a change, and lets an account without one set a password. The server check follows separately.",
+    "covers": "The frontend part of music-assistant/backlog#186: changing your own password asks for the current one, and an account without a password can set one.",
     "draft": null
    }
   },
-  "summary": "One problem: a missing has_password is silently treated as true, against the lockstep standard. The frontend part of the linked backlog item is met."
+  "summary": "No changes requested: the has_password default was waived by a maintainer, and the account-switch concern is not plausible in normal use. The frontend part of backlog#186 is met."
  },
- "request_id": "frontend-3792-issue-8094109315",
- "seconds": 59.93236423400003,
- "credits": 52.98114
+ "request_id": "frontend-3792-issue-8094510502",
+ "seconds": 64.512681039,
+ "credits": 53.22798
 }
