@@ -8366,11 +8366,11 @@
     }
    ],
    "status": "started",
-   "attempt": 1,
+   "attempt": 2,
    "queued_at": "2026-12-26T14:32:29.901793+00:00",
-   "started_at": "2026-12-26T14:32:45.179929+00:00",
+   "started_at": "2026-12-26T14:35:52.078950+00:00",
    "moved": 0,
-   "tries": 0,
+   "tries": 1,
    "author_review": false
   },
   "server-9430-issue-8095380815": {
@@ -8631,6 +8631,12 @@
    "time": "2026-12-26T14:32:29.901793+00:00",
    "retry": false,
    "by": "marcelveldt"
+  },
+  {
+   "key": "server#9445",
+   "time": "2026-12-26T14:35:40.508415+00:00",
+   "retry": true,
+   "by": "marcelveldt"
   }
  ],
  "health": {
@@ -8659,8 +8665,10 @@
     "lacking": []
    }
   },
-  "posted_without": {},
+  "posted_without": {
+   "server#9445": "Bot-MArley couldn't finish a review: the judge didn't run, and it ran without Grok (exited with an error: refused), Sage (exited with an error: refused) and Claude (exited with an error: refused)"
+  },
   "posted_without_at": "2026-12-25T11:22:51.886994+00:00",
-  "pushes_seen": "2026-12-26T14:21:52.227489+00:00"
+  "pushes_seen": "2026-12-26T14:34:45.726724+00:00"
  }
 }
