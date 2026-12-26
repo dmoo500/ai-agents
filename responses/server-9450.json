@@ -1,0 +1,39 @@
+[
+ {
+  "request_id": "server-9450-issue-8096106326",
+  "attempt": 1,
+  "time": "2026-12-26T15:11:32Z",
+  "talk_at": "2026-12-26T15:07:19Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "8cba2417a4aa3b75b49e164ff3494a603d29b22d",
+  "comments": [
+   "issue-8096106326"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": null,
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/providers/oidc/README.md:106: get_auth_callback_base returns the remote app address before it checks https_only, and Google's public issuer supports the remote app. So 'every sign-in returns to that one' is wrong for Google and contradicts the paragraph this PR rewrote just"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
+ }
+]
