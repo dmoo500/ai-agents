@@ -1,0 +1,40 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "695809ecd0b52183c08829c770c6c78d91364f50",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/providers/spotify/provider.py",
+   "line": 2394,
+   "explanation": "An unchanged checksum returns without enforcing the weekly full-read interval. Ordinary pages retain the cache's 30-day default expiration, so even the weekly full sync can reuse stale pages and miss changes invisible to the first-item ETag."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/spotify/provider.py",
+   "line": 457,
+   "explanation": "The cached album listing can yield the entire library without suspending, unlike the updated track listing. Add a cooperative yield per item to avoid blocking playback on large libraries."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/spotify/provider.py",
+   "line": 482,
+   "explanation": "The saved-show generator can process an arbitrarily large cached listing without suspending. Add a cooperative yield per iteration, including for filtered-out shows."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/ard_audiothek/__init__.py",
+   "line": 549,
+   "explanation": "A cache hit now supplies the entire episode archive without network waits, but ranking and yielding the episodes still run without cooperative suspension. Yield to the event loop per episode and move expensive ranking off-loop."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/config/migrations.py",
+   "line": 1984,
+   "explanation": "The private migration helper's multiline docstring explains implementation details and marker handling. Keep the docstring to one line and move necessary rationale into inline comments."
+  }
+ ],
+ "request_id": "server-9341-push-695809ecd0b5",
+ "seconds": 28.43982993499999,
+ "credits": 259.20668
+}
