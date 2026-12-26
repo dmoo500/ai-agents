@@ -357,5 +357,43 @@
   ],
   "backport_applies": true,
   "context": "b1aded55deb53149a8718d7704b79ffb546bddf588d6de1748c843607f2d96a6"
+ },
+ {
+  "request_id": "server-9405-push-d03b0c225140",
+  "attempt": 1,
+  "time": "2026-12-26T14:20:51Z",
+  "talk_at": "2026-12-26T14:18:09Z",
+  "action": "push",
+  "requested_by": "",
+  "head_sha": "d03b0c225140e4a7da0a4442edb2114fc42d17ea",
+  "comments": [],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "d03b0c225140e4a7da0a4442edb2114fc42d17ea",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": true,
+   "ok": false
+  },
+  "open_points": [],
+  "reused": [
+   "claude",
+   "grok",
+   "sage"
+  ]
  }
 ]
