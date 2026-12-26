@@ -1,0 +1,26 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "55a1974a4fb0722e7858f50cabdd863f9ee0932c",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/config/migrations.py",
+   "line": 1983,
+   "explanation": "This stable backport ships a new settings migration (#9346): it writes a pending marker into every music provider's stored config, and the music controller then rewrites the stored 12 hour sync schedules to 24. Leave this commit out of the 2.11.3 backport and let the schedule change ship with the next release.",
+   "principle": "Won't support backporting a data migration to `stable`; it waits for the next release.",
+   "citation_url": "https://github.com/music-assistant/server/pull/6715#issuecomment-6010795110"
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/music/media/tracks.py",
+   "line": 809,
+   "explanation": "Removing the ListenBrainz top tracks deleted the only caller of `can_look_up_recordings()`, so it is now dead code. `store_listed_external_item()` in media/base.py likewise has no caller left outside the tests; remove what is no longer used along with the feature.",
+   "principle": "Prefer the simplest solution that works, and keep code simple and maintainable.",
+   "citation_url": "https://github.com/music-assistant/server/pull/4919#issuecomment-5083478791"
+  }
+ ],
+ "request_id": "server-9341-push-55a1974a4fb0",
+ "seconds": 195.622040527,
+ "credits": 310.21124
+}
