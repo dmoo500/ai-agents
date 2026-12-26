@@ -1064,5 +1064,23 @@
    "provider sendspin is excluded from auto-approval"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9263-review-5061953177",
+  "attempt": 1,
+  "time": "2026-12-26T17:47:45Z",
+  "action": "reply",
+  "requested_by": "Schnurzel700",
+  "head_sha": "3f1e452d12298c86577069b884d98c3cf8d9dd8b",
+  "comments": [
+   "review-5061953177",
+   "issue-8099335233"
+  ],
+  "writer": "ok",
+  "credits": 11.4854,
+  "outcome": "posting",
+  "summary": "",
+  "still_open": [],
+  "posted": []
  }
 ]
