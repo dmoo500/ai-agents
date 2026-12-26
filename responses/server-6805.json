@@ -146,5 +146,132 @@
    "must touch exactly one provider, touches ['filesystem_cloud', 'filesystem_google_drive', 'filesystem_local', 'webdav']"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-6805-push-65638e273dbb",
+  "attempt": 1,
+  "time": "2026-12-26T17:20:14Z",
+  "talk_at": "2026-12-26T17:15:59Z",
+  "action": "push",
+  "requested_by": "",
+  "head_sha": "65638e273dbb5e18fd56ff94351cbddfdc043a48",
+  "comments": [],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "65638e273dbb5e18fd56ff94351cbddfdc043a48",
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/helpers/tags.py:1615: An unsuffixed Vorbis RATING always goes to stars_from_number, so 0.8 reads as 1 star and 1.0 (5 stars as a fraction) also as 1 star, a dislike by default. Only RATING:&lt;email> is read as a fraction. Not critical: likes from ratings are off by default"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": [
+   {
+    "point": "Stop posting AI generated text as responses.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Changing the thresholds in the settings should correct the likes and dislikes an earlier import set.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Only an actual change to the rating in a file should replace a favourite set in Music Assistant, not any edit to the file.",
+    "raised_by": [
+     "OzGav",
+     "OzGav",
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "A rating that becomes neutral or is removed should clear a favourite the import set, and leave ones set in Music Assistant alone.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Merging two tracks should not stop later imports from updating favourites that came from the import.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Fix the failing lint check.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Correct the settings texts: the thresholds only handle tracks, the scale options need proper names, and the enable setting should describe when the library is read again.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Remove the unused setting name left in constants.py.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Add tests that read the ratings from MP3, FLAC and M4A files.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Update the PR description, which still described the old approach.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Reply to and close the open review conversations.",
+    "raised_by": [
+     "OzGav"
+    ],
+    "team": true
+   },
+   {
+    "point": "Import ratings from Windows Media Player, and offer a more flexible rating system than like and dislike.",
+    "raised_by": [
+     "rcb-hp3000"
+    ],
+    "team": false
+   }
+  ],
+  "reused": [
+   "claude",
+   "grok",
+   "sage"
+  ]
  }
 ]
