@@ -1,0 +1,16 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "70ef92a5f3ded4bbd4cd97a793c66929fdc3f12a",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "src/styles/style.css",
+   "line": 177,
+   "explanation": "Rounding only the translation does not guarantee whole-pixel placement. With an odd viewport width or height, the corresponding 50% anchor is still a half pixel, so subtracting an integer translation leaves the dialog on a half pixel and can reintroduce the Linux text blur."
+  }
+ ],
+ "request_id": "frontend-3798-issue-8098311295",
+ "seconds": 16.933434849999998,
+ "credits": 20.30544
+}
