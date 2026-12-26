@@ -1,4 +1,59 @@
 {
+ "client#407": {
+  "fingerprint": [
+   "2026-12-26T14:17:30Z",
+   "549c7eb098ddcc2f183c9ab17b18ca612cf3a529",
+   "290cc366d62991951cecc067df99fe6337d531fb",
+   false,
+   null,
+   null,
+   null,
+   null,
+   [
+    "done"
+   ],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T15:18:34.442358+00:00",
+  "item": {
+   "pr": "client#407",
+   "url": "https://github.com/music-assistant/client/pull/407",
+   "untrusted_title": "⬆ Update music-assistant-models to 1.1.277",
+   "author": "musicassistant-bot[bot]",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
+   "who": [
+    "admins"
+   ],
+   "since": "2026-12-26T14:17:30+00:00",
+   "verdict": "ready-to-merge",
+   "size": "S",
+   "flags": [],
+   "head_sha": "549c7eb098ddcc2f183c9ab17b18ca612cf3a529"
+  },
+  "support": false
+ },
+ "client#408": {
+  "fingerprint": [
+   "2026-12-26T14:48:06Z",
+   "9999de9c8d0ef132314d92fa80e20a191e73c22e",
+   "e0b3796269539ad6be54905fa5ededda6c0d4175",
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T14:51:40.239121+00:00",
+  "item": null,
+  "support": false
+ },
  "desktop-app#289": {
   "fingerprint": [
    "2026-12-18T12:31:45Z",
@@ -88,61 +143,6 @@
    ],
    "head_sha": "b102fac276c607a503bec29e6e478f8f680ea887"
   },
-  "support": false
- },
- "client#407": {
-  "fingerprint": [
-   "2026-12-26T14:17:30Z",
-   "549c7eb098ddcc2f183c9ab17b18ca612cf3a529",
-   "290cc366d62991951cecc067df99fe6337d531fb",
-   false,
-   null,
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T15:18:34.442358+00:00",
-  "item": {
-   "pr": "client#407",
-   "url": "https://github.com/music-assistant/client/pull/407",
-   "untrusted_title": "⬆ Update music-assistant-models to 1.1.277",
-   "author": "musicassistant-bot[bot]",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "admins"
-   ],
-   "since": "2026-12-26T14:17:30+00:00",
-   "verdict": "ready-to-merge",
-   "size": "S",
-   "flags": [],
-   "head_sha": "549c7eb098ddcc2f183c9ab17b18ca612cf3a529"
-  },
-  "support": false
- },
- "client#408": {
-  "fingerprint": [
-   "2026-12-26T14:48:06Z",
-   "9999de9c8d0ef132314d92fa80e20a191e73c22e",
-   "e0b3796269539ad6be54905fa5ededda6c0d4175",
-   false,
-   null,
-   null,
-   null,
-   null,
-   [],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T14:51:40.239121+00:00",
-  "item": null,
   "support": false
  },
  "frontend#2615": {
@@ -905,11 +905,11 @@
  },
  "frontend#3795": {
   "fingerprint": [
-   "2026-12-26T15:30:27Z",
+   "2026-12-26T15:32:49Z",
    "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
    "1171380daf8e1ff6b1c42d1d0d0c109e80cf91ae",
    false,
-   null,
+   "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
    null,
    null,
    null,
@@ -918,7 +918,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:31:53.212836+00:00",
+  "read_at": "2026-12-26T15:33:23.395818+00:00",
   "item": {
    "pr": "frontend#3795",
    "url": "https://github.com/music-assistant/frontend/pull/3795",
@@ -3152,7 +3152,7 @@
  },
  "server#9447": {
   "fingerprint": [
-   "2026-12-26T14:12:02Z",
+   "2026-12-26T15:32:19Z",
    "46c93207c1be4ad6e13f6ea3602c477805b75230",
    "bcfb1278d452ab3778abbb307dfaba497f82e740",
    false,
@@ -3165,7 +3165,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:12:15.317335+00:00",
+  "read_at": "2026-12-26T15:33:23.395818+00:00",
   "item": null,
   "support": false
  },
