@@ -1,0 +1,22 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "6db22a4c7552b62e72affd9e3b8e2a359c7193de",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "src/components/MediaItemThumb.vue",
+   "line": 10,
+   "explanation": "MediaImage already applies `relative` to its root, so passing `absolute` produces conflicting Tailwind positioning utilities whose precedence depends on generated CSS order. Remove `absolute inset-0` here since the shared component already fills its container with `size-full`."
+  },
+  {
+   "severity": "minor",
+   "file": "src/components/MediaImage.vue",
+   "line": 40,
+   "explanation": "Neither consumer uses `imageClass`, and both rely on lazy loading. The unused styling prop and configurable loading mode expand the shared component's API without a current use case; keep the interface limited to what the two consumers need."
+  }
+ ],
+ "request_id": "frontend-3796-push-6db22a4c7552",
+ "seconds": 20.423114806,
+ "credits": 32.98232
+}
