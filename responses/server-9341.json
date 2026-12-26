@@ -1485,5 +1485,38 @@
    "provider sonos is excluded from auto-approval"
   ],
   "backport_applies": true
+ },
+ {
+  "request_id": "server-9341-push-9d289c1be6c5",
+  "attempt": 1,
+  "time": "2026-12-26T17:42:47Z",
+  "talk_at": "2026-12-26T17:35:38Z",
+  "action": "push",
+  "requested_by": "",
+  "head_sha": "9d289c1be6c57c540a0c1064a6ff97e8fd2d659b",
+  "comments": [],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "695809ecd0b52183c08829c770c6c78d91364f50",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": true,
+   "ok": false
+  },
+  "open_points": []
  }
 ]
