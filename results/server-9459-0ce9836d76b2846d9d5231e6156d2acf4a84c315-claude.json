@@ -1,0 +1,49 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "0ce9836d76b2846d9d5231e6156d2acf4a84c315",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/sendspin/player.py",
+   "line": 2756,
+   "explanation": "A queue pause reaches this await through `_handle_stop`, `_handle_fake_pause` and `hold()` while `handle_play_action` holds the player's playback lock. Resume, next, seek, stop and regroup need the same lock, so they wait for the whole fade (over a second, up to 5 s if the source stalls) instead of taking over at once, and the generation check below never sees them. The queue also shows a play action in progress for that time.",
+   "fix": "Don't hold the playback lock during the fade: run the fade and the teardown after it in a task of the player that a play, stop or regroup cancels or supersedes, and let `hold()` return once the pause shows."
+  },
+  {
+   "severity": "minor",
+   "file": "tests/providers/sendspin/test_pause_fade.py",
+   "line": 274,
+   "explanation": "This test bumps `_play_generation` from inside the mocked `fade_out`, so it passes although a real resume or next can't reach `play_media` until the pause releases the playback lock.",
+   "fix": "Add a test that pauses through the queue controller and resumes during the fade, and check that the new playback starts before the fade ends."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The players controller calls `hold()` only for a fake pause, so a plain stop or power off never waits for the fade. The queue's pause path does hold the playback lock around this call, which is the reported problem.",
+   "file": "music_assistant/controllers/players/playback.py",
+   "line": 1184
+  },
+  {
+   "fact": "A sync group passes `hold()` on to the protocol of its active session, so a paused group gets the same fade and the same wait.",
+   "file": "music_assistant/providers/sync_group/player.py",
+   "line": 543
+  },
+  {
+   "fact": "`stop()` calls `_stop_playback` with `hold=False`, which skips the fade, so an explicit stop still cuts the audio as before once it runs.",
+   "file": "music_assistant/providers/sendspin/player.py",
+   "line": 1751
+  },
+  {
+   "fact": "An announcement that arrives during the fade is refused because `_announcement` is already set, and the caller raises `NativeAnnouncementUnavailable`, so it can't replace the fade.",
+   "file": "music_assistant/providers/sendspin/playback.py",
+   "line": 839
+  }
+ ],
+ "unread": [],
+ "summary": "One problem: the pause holds the playback lock while the music fades, so a resume, next or stop waits for the fade instead of taking over at once. One minor point about the test that misses this.",
+ "request_id": "server-9459-issue-8098698678",
+ "seconds": 134.639511589,
+ "credits": 148.1741
+}
