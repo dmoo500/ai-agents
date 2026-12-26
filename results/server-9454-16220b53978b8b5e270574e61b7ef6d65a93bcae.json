@@ -1,0 +1,40 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "16220b53978b8b5e270574e61b7ef6d65a93bcae",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2479,
+   "explanation": "Spotify's inner page cache ignores `force_refresh` and uses a snapshot ID that can lag behind external edits. If another app inserts a song at the start, this lookup can resolve the old position and Spotify's subsequent uncached lookup will delete the wrong song; verify the selected identity against fresh provider data before deleting."
+  },
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2495,
+   "explanation": "Rewriting pending positions loses their original identity for deduplication. For `[x, a, b, a]`, queue removal of the first `a` while removing `x`, then repeat that selection from the original listing during the second round: `(2, a)` no longer matches the rebased `(1, a)`, so the next round deletes the other `a` too."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 585,
+   "explanation": "The controller retains the last background task for every playlist/user pair indefinitely, including the entire pending selection after failure or cancellation. Remove settled entries, including tasks cancelled before their handler starts, so they can be reclaimed when task history expires."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2515,
+   "explanation": "The matching loop can process an entire playlist selection without yielding, and repeatedly scanning and removing duplicate candidates makes it quadratic for repeated URIs. Yield cooperatively on every iteration as required by the event-loop standard."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2438,
+   "explanation": "The new private-method docstrings here and on `_remove_listed_items`, `_current_positions` and `_uris_at_positions` contain multiline parameter lists. Keep them to one line and put any necessary implementation details beside the relevant code."
+  }
+ ],
+ "request_id": "server-9454-issue-8098342131",
+ "seconds": 36.004414198000006,
+ "credits": 152.39444
+}
