@@ -85,5 +85,44 @@
    "pnpm-lock.yaml is outside src, tests, public, docs and README.md"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "frontend-3795-issue-8096619059",
+  "attempt": 1,
+  "time": "2026-12-26T15:37:22Z",
+  "talk_at": "2026-12-26T15:35:13Z",
+  "action": "approve",
+  "requested_by": "marcelveldt",
+  "head_sha": "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
+  "comments": [
+   "issue-8096619059"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "ready-to-merge",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": [],
+  "reused": [
+   "claude",
+   "grok",
+   "sage"
+  ]
  }
 ]
