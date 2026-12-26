@@ -50,7 +50,7 @@
  {
   "request_id": "frontend-3792-review-5060820844",
   "attempt": 1,
-  "time": "2026-12-26T13:48:24Z",
+  "time": "2026-12-26T13:48:30Z",
   "action": "reply",
   "requested_by": "marcelveldt",
   "head_sha": "537aadecdb9b19aa1096a561afa5849e9d3754ea",
@@ -59,11 +59,13 @@
   ],
   "writer": "ok",
   "credits": 7.72084,
-  "outcome": "posting",
-  "summary": "",
+  "outcome": "done",
+  "summary": "Writer: Maintainer confirmed the has_password fallback is intentional for older servers; the only requested change is waived.",
   "still_open": [
-   "Not posted: @marcelveldt (review-5060820844): comment 5060766617, \"[PROBLEM] When the server leaves out `has_password`, the profile assumes the account has a password and shows \u201cChange password\u201d instead of \u201cSet a password\u201d. That leaves users without a password stuck\""
+   "Waived by @marcelveldt (review-5060820844): comment 5060766617, \"[PROBLEM] When the server leaves out `has_password`, the profile assumes the account has a password and shows \u201cChange password\u201d instead of \u201cSet a password\u201d. That leaves users without a password stuck\""
   ],
-  "posted": []
+  "posted": [
+   "https://github.com/music-assistant/frontend/pull/3792#discussion_r5060834093"
+  ]
  }
 ]
