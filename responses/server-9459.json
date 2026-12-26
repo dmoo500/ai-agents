@@ -1,0 +1,39 @@
+[
+ {
+  "request_id": "server-9459-issue-8098698678",
+  "attempt": 1,
+  "time": "2026-12-26T17:22:27Z",
+  "talk_at": "2026-12-26T17:14:50Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "0ce9836d76b2846d9d5231e6156d2acf4a84c315",
+  "comments": [
+   "issue-8098698678"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": null,
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/providers/sendspin/player.py:2756: A queue pause runs _handle_stop, _handle_fake_pause and hold() under the player's playback lock, and hold() now awaits the whole fade. Play, resume, next, seek and stop need the same lock, so they wait for the fade (over a second, at most"
+  ],
+  "verdict": "not-ready-yet",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": true,
+   "ok": false
+  },
+  "open_points": []
+ }
+]
