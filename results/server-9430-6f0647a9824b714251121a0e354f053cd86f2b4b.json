@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "6f0647a9824b714251121a0e354f053cd86f2b4b",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/player_queues/playback_tracker.py",
+   "line": 1522,
+   "explanation": "The fallback counts all wall-clock time since the last position report, including time spent paused. If a player returns without a position and is subsequently paused and unpaused within the same session, the queue jumps ahead by the pause duration and can select the wrong track. Freeze the estimated position on pause and rebase it on resume."
+  },
+  {
+   "severity": "problem",
+   "file": "tests/scenarios/test_attach_detach.py",
+   "line": 343,
+   "explanation": "The scenario covers repeated positionless reconnects but not the two explicit compatibility guarantees: a reported position (including zero) must take precedence, and a new stream session must ignore the saved position. Add regression cases for both."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/player_queues/playback_tracker.py",
+   "line": 604,
+   "explanation": "Use a single-line docstring without a parameter list for this private method."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/player_queues/playback_tracker.py",
+   "line": 1510,
+   "explanation": "The private helper's docstring can be reduced to its first sentence without the parameter list."
+  }
+ ],
+ "request_id": "server-9430-issue-8094868654",
+ "seconds": 24.38055337,
+ "credits": 172.33764
+}
