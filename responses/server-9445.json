@@ -122,5 +122,24 @@
    "must touch exactly one provider, touches []"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9445-review-5061485043",
+  "attempt": 1,
+  "time": "2026-12-26T16:00:46Z",
+  "action": "reply",
+  "requested_by": "marcelveldt",
+  "head_sha": "c661980d577d1188b6bd6a0b5504b3ea095eed8e",
+  "comments": [
+   "review-5061485043"
+  ],
+  "writer": "ok",
+  "credits": 11.01988,
+  "outcome": "posting",
+  "summary": "",
+  "still_open": [
+   "Not posted: @marcelveldt (review-5061485043): comment 5061086030, \"[PROBLEM] This keeps the HLS audio, but line 4221 still returns a 404 for playlist and segment requests while the playback protocol is disconnected. If the reload takes longer than the audio the speak\""
+  ],
+  "posted": []
  }
 ]
