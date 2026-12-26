@@ -35,40 +35,6 @@
   },
   "support": false
  },
- "client#408": {
-  "fingerprint": [
-   "2026-12-26T18:01:08Z",
-   "9999de9c8d0ef132314d92fa80e20a191e73c22e",
-   "b094436d1c6108e3a039e94a97fac0e9d7b393e7",
-   false,
-   null,
-   null,
-   null,
-   null,
-   [],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T18:03:47.639070+00:00",
-  "item": {
-   "pr": "client#408",
-   "url": "https://github.com/music-assistant/client/pull/408",
-   "untrusted_title": "Add helpers to sign in with an identity provider and manage linked sign-ins",
-   "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T18:03:44+00:00",
-   "verdict": "ready-to-merge",
-   "size": "L",
-   "flags": [],
-   "head_sha": "9999de9c8d0ef132314d92fa80e20a191e73c22e"
-  },
-  "support": false
- },
  "desktop-app#289": {
   "fingerprint": [
    "2026-12-18T12:31:45Z",
@@ -990,7 +956,7 @@
  },
  "frontend#3800": {
   "fingerprint": [
-   "2026-12-26T18:03:27Z",
+   "2026-12-26T18:04:56Z",
    "c61947949e9e7a495ca1b524c82720c8152aa9f3",
    null,
    false,
@@ -1003,7 +969,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T18:03:47.639070+00:00",
+  "read_at": "2026-12-26T18:05:58.359922+00:00",
   "item": null,
   "support": false
  },
@@ -3170,7 +3136,7 @@
  },
  "server#9453": {
   "fingerprint": [
-   "2026-12-26T18:01:04Z",
+   "2026-12-26T18:04:20Z",
    "4817cbc969d541d9c7ba9f8164fc0dc62e352513",
    "51dcc2b9703aac9bfd14b6357574f0266b83289f",
    false,
@@ -3183,7 +3149,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T18:04:29.761772+00:00",
+  "read_at": "2026-12-26T18:05:58.359922+00:00",
   "item": {
    "pr": "server#9453",
    "url": "https://github.com/music-assistant/server/pull/9453",
@@ -3261,8 +3227,8 @@
  },
  "server#9460": {
   "fingerprint": [
-   "2026-12-26T18:02:34Z",
-   "8a1d56e85990cb7a942cd493e6651411f6967e53",
+   "2026-12-26T18:05:01Z",
+   "e2ba1239899ff7fd39db88c581107f25a99ac5b2",
    "146074e19abc6fab216990474a7ef031fad805f4",
    false,
    null,
@@ -3274,7 +3240,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T18:03:25.822126+00:00",
+  "read_at": "2026-12-26T18:05:58.359922+00:00",
   "item": null,
   "support": true
  },
