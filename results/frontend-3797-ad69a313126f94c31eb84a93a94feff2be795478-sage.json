@@ -1,0 +1,26 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "ad69a313126f94c31eb84a93a94feff2be795478",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "src/helpers/server_connection.ts",
+   "line": 10,
+   "explanation": "This new helper file has no colocated `server_connection.test.ts`, unlike `server_address.ts` and `remembered_connection.ts` in the same PR. Login.test.ts only exercises it indirectly, so add direct tests for the `tryConnect` open, error and timeout outcomes and for the guest versus regular branch of `connectRemote`.",
+   "principle": "Put pure functions in `src/helpers/`, one file per concern, each with a colocated test (`src/helpers/foo.test.ts`); helpers with no test coverage should not be merged.",
+   "citation_url": "https://github.com/music-assistant/frontend/blob/HEAD/README.md"
+  },
+  {
+   "severity": "problem",
+   "file": "src/composables/login/useQrScanner.ts",
+   "line": 15,
+   "explanation": "This new composable ships without unit tests, and Login.test.ts stubs `QrcodeStream` and never emits a detected code, so its parsing is not covered. Add tests for a raw remote ID, a remote-only URL, a join link with and without a remote ID, an invalid code and a camera error.",
+   "principle": "MUST ship Vitest unit tests with new composables/helpers, covering edge cases.",
+   "citation_url": "https://github.com/music-assistant/frontend/pull/2005#discussion_r3516350399"
+  }
+ ],
+ "request_id": "frontend-3797-issue-8098243063",
+ "seconds": 36.52134329299999,
+ "credits": 73.59812
+}
