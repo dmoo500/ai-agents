@@ -963,25 +963,8 @@
   }
  },
  "pending": [],
- "started": [
-  {
-   "issue": 7696,
-   "event": "new",
-   "request_id": "support-7696-new-385013705106",
-   "comments": [],
-   "requested_by": null,
-   "reporter": "lbschenkel",
-   "attempt": 1,
-   "newest_at": "2026-12-26T15:38:16Z",
-   "at": "2026-12-26T15:47:38.104815+00:00"
-  }
- ],
+ "started": [],
  "starts": [
-  {
-   "time": "2026-12-26T14:54:23.952891+00:00",
-   "issue": 7694,
-   "by": "sandervv"
-  },
   {
    "time": "2026-12-26T15:11:53.009138+00:00",
    "issue": 7695,
