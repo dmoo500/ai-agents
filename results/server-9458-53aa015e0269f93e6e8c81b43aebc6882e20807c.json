@@ -1,0 +1,28 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "53aa015e0269f93e6e8c81b43aebc6882e20807c",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/streams/audio.py",
+   "line": 5163,
+   "explanation": "Takeover is considered only for the provider selected on the final pass. If two accounts are busy and only the lower-ranked account allows takeover, the final pass can select the higher-ranked account and refuse playback even though `refuse_held_item` accepted the request. Track eligible takeover candidates during probing and prefer one over a held account that cannot be taken over."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/streams/audio.py",
+   "line": 1438,
+   "explanation": "The streams controller README still describes slot reclamation only for paused queues and borrowed accounts. Update its `get_audio_buffer()` overview to document the new last-resort takeover of active playback, as required by the repository's controller documentation standard."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/player_queues/stream_slots.py",
+   "line": 620,
+   "explanation": "The new `_playback_holders` and `_takes_over_playback` private helpers have multiline docstrings with parameter lists; use concise single-line docstrings for private methods."
+  }
+ ],
+ "request_id": "server-9458-issue-8098698113",
+ "seconds": 20.356146789000007,
+ "credits": 38.01416
+}
