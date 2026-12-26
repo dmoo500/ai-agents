@@ -1,0 +1,28 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/providers/oidc/setup_flow.py",
+   "line": 299,
+   "explanation": "The flow selects `finish_linked` based on the user's choice before attempting to link the identity. If `link_identity` subsequently raises `AuthenticationFailed`, the exception is only logged and the user is incorrectly told that linking succeeded."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1586,
+   "explanation": "A refusal without a state still uses a different message from every other refusal route. Reuse the canonical `idp_refused` message here so the callback provides the same explanation regardless of whether the provider returned state."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1686,
+   "explanation": "The new private rendering and failure-handling methods have multiline docstrings with parameter lists. Keep private-method docstrings to one line, as required by the review guidelines."
+  }
+ ],
+ "request_id": "server-9428-issue-8094631459",
+ "seconds": 18.642506459999993,
+ "credits": 42.79404
+}
