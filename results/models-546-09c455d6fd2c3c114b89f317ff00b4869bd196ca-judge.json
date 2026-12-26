@@ -10,66 +10,66 @@
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The comment on password_login_enabled mostly repeats the field name. The one on can_disable_password_login adds only that it describes the current state. This is optional comment cleanup with no effect on behavior.",
+    "reason": "The comment on password_login_enabled mostly repeats the field name, and the one on can_disable_password_login adds only 'right now'. This is an optional comment-style point with no effect on behaviour.",
     "file": "music_assistant_models/auth.py",
     "line": 204
    }
   ],
   "spec": [
    {
-    "requirement": "Policy: a model for the sign-in policy that `auth/policy` and `auth/policy/update` read and change (the part this PR covers).",
+    "requirement": "Policy: a model for the sign-in policy that `auth/policy` and `auth/policy/update` read and change.",
     "status": "met",
-    "evidence": "music_assistant_models/auth.py:201 defines the two settings and the two guard fields; tests/test_auth.py:86 covers the defaults and the round trip."
+    "evidence": "music_assistant_models/auth.py:201, covered by test_auth_policy_defaults_and_roundtrip in tests/test_auth.py:86"
    },
    {
     "requirement": "Policy: the `auth/policy` and `auth/policy/update` commands, guard, fail-open and admins-only break-glass in the builtin provider.",
     "status": "not-applicable",
-    "evidence": "Server behavior; this PR adds only the shared model."
+    "evidence": "Server work; this PR covers only the model."
    },
    {
-    "requirement": "Accounts get an e-mail and linked identities, which attach by issuer and subject, verified e-mail or explicit link, never by username.",
+    "requirement": "Admins can switch password sign-in off once an admin has a linked identity.",
     "status": "not-applicable",
-    "evidence": "Outside this PR, which adds only the sign-in policy model."
+    "evidence": "The server enforces this. The model only carries the result, in can_disable_password_login and cannot_disable_reason (music_assistant_models/auth.py:209)."
    },
    {
-    "requirement": "auth.db v7: `users.email`, `user_identities`, delete and prune lists, idempotent migration.",
+    "requirement": "Accounts get an e-mail and a list of linked identities; auth.db v7 with `users.email`, `user_identities`, delete and prune lists and an idempotent migration.",
     "status": "not-applicable",
-    "evidence": "Server work, listed in the backlog item as done in server#9366."
+    "evidence": "Ticked in the backlog item as server#9366; not part of this PR."
    },
    {
-    "requirement": "`resolve_federated_user`: subject, explicit link, verified e-mail, and account creation with the default role and group mapping.",
+    "requirement": "`resolve_federated_user`: an identity attaches by issuer and subject, verified e-mail or explicit link, never by username; account creation with the default role and group mapping.",
     "status": "not-applicable",
-    "evidence": "Server work, listed in the backlog item as done in server#9366."
+    "evidence": "Ticked in the backlog item as server#9366; not part of this PR."
    },
    {
     "requirement": "`auth/user/create` without a password, `has_password`, `login_methods` on `auth/users`, e-mail editable by admins only.",
     "status": "not-applicable",
-    "evidence": "Outside this PR; the backlog item tracks it in server#9447."
+    "evidence": "Tracked in the backlog item as server#9447; not part of this PR."
    },
    {
     "requirement": "`auth/user/identities` and `auth/user/identity/unlink` with the last-method guard; old command names kept as aliases.",
     "status": "not-applicable",
-    "evidence": "Server work, listed in the backlog item as done in server#9416."
+    "evidence": "Ticked in the backlog item as server#9416; not part of this PR."
    },
    {
     "requirement": "A self password change asks the current password.",
     "status": "not-applicable",
-    "evidence": "Outside this PR; the backlog item tracks it in server#9447."
+    "evidence": "Tracked in the backlog item as server#9447; not part of this PR."
    },
    {
     "requirement": "`auth/signin_methods` plus an update event; `auth/providers` gains name and icon.",
     "status": "not-applicable",
-    "evidence": "Outside this PR, which adds only the sign-in policy model."
+    "evidence": "Not part of this PR, which only adds the policy model."
    },
    {
     "requirement": "Next free `API_SCHEMA_VERSION`.",
     "status": "not-applicable",
-    "evidence": "Server work; this PR is in the models repository."
+    "evidence": "Server work; not part of this PR."
    },
    {
     "requirement": "Tests: migration from a v5 fixture run twice, linking matrix, policy.",
     "status": "not-applicable",
-    "evidence": "These cover server behavior; the model added here has its own test at tests/test_auth.py:86."
+    "evidence": "These are server behaviour tests. The new model has its own test at tests/test_auth.py:86."
    }
   ],
   "human_points": [],
@@ -89,13 +89,13 @@
    "breaking": false,
    "held": false,
    "board": {
-    "covers": "Adds the shared sign-in policy model for backlog#186; the policy commands, guard and break-glass sign-in are server work outside this PR.",
+    "covers": "Adds the sign-in policy model (AuthPolicy) for backlog#186; the server commands, guard and break-glass sign-in are not part of this PR.",
     "draft": null
    }
   },
-  "summary": "The sign-in policy model is sound and tested, and existing models are unchanged. Only one optional comment cleanup was found, so no changes are requested."
+  "summary": "The new sign-in policy model is sound and tested, and no changes are needed. The only finding is a minor one about comment style."
  },
- "request_id": "models-546-push-09c455d6fd2c",
- "seconds": 26.24006981299999,
- "credits": 22.05114
+ "request_id": "models-546-issue-8099230320",
+ "seconds": 26.623396104999983,
+ "credits": 20.511
 }
