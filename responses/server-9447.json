@@ -128,7 +128,7 @@
  {
   "request_id": "server-9447-review-5060908905",
   "attempt": 1,
-  "time": "2026-12-26T14:07:52Z",
+  "time": "2026-12-26T14:07:56Z",
   "action": "reply",
   "requested_by": "marcelveldt",
   "head_sha": "46c93207c1be4ad6e13f6ea3602c477805b75230",
@@ -137,11 +137,13 @@
   ],
   "writer": "ok",
   "credits": 14.28232,
-  "outcome": "posting",
-  "summary": "",
+  "outcome": "done",
+  "summary": "Writer: Confirmed the self-unlink fix and recorded the maintainer\u2019s decision to allow removing another administrator\u2019s last sign-in.",
   "still_open": [
-   "Not posted: @marcelveldt (review-5060908905): comment 5060874294, \"[PROBLEM] Anyone with permission to manage users can remove their own password here and set a new one without entering the current one. An administrator with no other sign-in method linked can also lo\""
+   "Waived by @marcelveldt (review-5060908905): comment 5060874294, \"[PROBLEM] Anyone with permission to manage users can remove their own password here and set a new one without entering the current one. An administrator with no other sign-in method linked can also lo\""
   ],
-  "posted": []
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9447#discussion_r5060920603"
+  ]
  }
 ]
