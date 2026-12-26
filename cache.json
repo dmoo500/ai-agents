@@ -856,38 +856,21 @@
  },
  "frontend#3788": {
   "fingerprint": [
-   "2026-12-26T13:23:11Z",
-   "4b28e3dd807ea02bcf00614769356b3731780f8e",
+   "2026-12-26T13:32:45Z",
+   "35875522a55e7187021a92246644deac515db41a",
    "e9537e30611b7833616b40118fa02a61aca1272c",
    false,
    "4b28e3dd807ea02bcf00614769356b3731780f8e",
    null,
    null,
    null,
-   [
-    "done"
-   ],
+   [],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T13:26:47.634047+00:00",
-  "item": {
-   "pr": "frontend#3788",
-   "url": "https://github.com/music-assistant/frontend/pull/3788",
-   "untrusted_title": "Show why a sign-in with an identity provider failed, next to its button",
-   "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T13:26:05+00:00",
-   "verdict": "ready-to-merge",
-   "size": "L",
-   "flags": [],
-   "head_sha": "4b28e3dd807ea02bcf00614769356b3731780f8e"
-  },
+  "read_at": "2026-12-26T13:33:05.743362+00:00",
+  "item": null,
   "support": false
  },
  "frontend#3791": {
@@ -3196,7 +3179,7 @@
  },
  "server#9442": {
   "fingerprint": [
-   "2026-12-26T13:32:19Z",
+   "2026-12-26T13:32:35Z",
    "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d",
    "f1e52c1e01bc7736e795ba5847bb8d95cc701d9a",
    false,
@@ -3211,7 +3194,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:32:34.656710+00:00",
+  "read_at": "2026-12-26T13:33:05.743362+00:00",
   "item": {
    "pr": "server#9442",
    "url": "https://github.com/music-assistant/server/pull/9442",
