@@ -35,6 +35,25 @@
   },
   "support": false
  },
+ "client#408": {
+  "fingerprint": [
+   "2026-12-26T14:39:50Z",
+   "9999de9c8d0ef132314d92fa80e20a191e73c22e",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T14:42:58.084167+00:00",
+  "item": null,
+  "support": false
+ },
  "desktop-app#289": {
   "fingerprint": [
    "2026-12-18T12:31:45Z",
@@ -873,8 +892,8 @@
  },
  "frontend#3793": {
   "fingerprint": [
-   "2026-12-26T14:32:26Z",
-   "a8884985a67348848d2ffa3c1033a8feb6485aa0",
+   "2026-12-26T14:42:08Z",
+   "4971b72cf90a2d7de1016d257374ffa812a6125f",
    "7c12d797cd6bbf2a43236fd5a2a1fb81ebd030c7",
    false,
    null,
@@ -886,7 +905,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:33:03.734254+00:00",
+  "read_at": "2026-12-26T14:42:58.084167+00:00",
   "item": null,
   "support": false
  },
@@ -1382,7 +1401,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:38:44.081761+00:00",
+  "read_at": "2026-12-26T14:42:58.084167+00:00",
   "item": {
    "pr": "mobile-app#1628",
    "url": "https://github.com/music-assistant/mobile-app/pull/1628",
@@ -1416,7 +1435,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:38:44.081761+00:00",
+  "read_at": "2026-12-26T14:42:58.084167+00:00",
   "item": {
    "pr": "mobile-app#1629",
    "url": "https://github.com/music-assistant/mobile-app/pull/1629",
@@ -1518,7 +1537,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:38:44.081761+00:00",
+  "read_at": "2026-12-26T14:42:58.084167+00:00",
   "item": {
    "pr": "mobile-app#1632",
    "url": "https://github.com/music-assistant/mobile-app/pull/1632",
@@ -1694,7 +1713,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:38:44.081761+00:00",
+  "read_at": "2026-12-26T14:42:58.084167+00:00",
   "item": {
    "pr": "mobile-app#1637",
    "url": "https://github.com/music-assistant/mobile-app/pull/1637",
@@ -2775,7 +2794,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:38:44.081761+00:00",
+  "read_at": "2026-12-26T14:42:58.084167+00:00",
   "item": {
    "pr": "server#9263",
    "url": "https://github.com/music-assistant/server/pull/9263",
@@ -2900,22 +2919,20 @@
  },
  "server#9341": {
   "fingerprint": [
-   "2026-12-26T14:34:30Z",
-   "6a4b54ee2fa217d296c7e78ea599c5bf4a5b34a7",
+   "2026-12-26T14:36:38Z",
+   "0b0664fd4b367b7be0fcd7e98323af12b981cc10",
    "1079a08dbe94d2afc9f579ae51e78670bc3861f3",
    false,
    null,
    null,
    null,
    null,
-   [
-    "done"
-   ],
+   [],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T14:36:10.448222+00:00",
+  "read_at": "2026-12-26T14:42:58.084167+00:00",
   "item": null,
   "support": false
  },
@@ -3010,9 +3027,9 @@
  },
  "server#9430": {
   "fingerprint": [
-   "2026-12-26T14:30:06Z",
+   "2026-12-26T14:38:24Z",
    "6f9eddf539f5c57030de94f3e8a6e749bbdf7201",
-   "210d6f81e9b8dc1eef0bfb8b7b629e0830ba2458",
+   "ad5530be2ecfcce1b60bd5579a52fc304560e1f7",
    false,
    null,
    null,
@@ -3023,7 +3040,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:31:14.628264+00:00",
+  "read_at": "2026-12-26T14:42:58.084167+00:00",
   "item": null,
   "support": true
  },
