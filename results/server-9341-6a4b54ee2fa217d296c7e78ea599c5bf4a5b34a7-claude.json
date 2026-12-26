@@ -1,0 +1,52 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "6a4b54ee2fa217d296c7e78ea599c5bf4a5b34a7",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/music/media/tracks.py",
+   "line": 809,
+   "explanation": "Removing the ListenBrainz top tracks also removed the only caller of `can_look_up_recordings`, so this public method is now unused.",
+   "fix": "Remove the method on dev in a follow-up, along with any import only it needs."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The new sync skip only affects providers that return a marker. The base method returns None, so every other provider still syncs in full.",
+   "file": "music_assistant/models/music_provider.py",
+   "line": 1511
+  },
+  {
+   "fact": "The zero WAV data size is off by default and only HEOS turns it on, so other players keep the 0xFFFFFFFF header.",
+   "file": "music_assistant/models/player_protocol.py",
+   "line": 410
+  },
+  {
+   "fact": "Search terms now reach providers in lowercase. The providers found matching names locally compare against lowercased names, as Pandora does here.",
+   "file": "music_assistant/providers/pandora/provider.py",
+   "line": 822
+  },
+  {
+   "fact": "All YouTube Music clients are created in this one helper with the paced session, so no client bypasses the throttler.",
+   "file": "music_assistant/providers/ytmusic/helpers.py",
+   "line": 703
+  },
+  {
+   "fact": "Only the Bose player passed the removed `encoding` argument of `AVTransport`, and it no longer does. The request header already declares UTF-8.",
+   "file": "music_assistant/providers/bose_soundtouch/player.py",
+   "line": 350
+  },
+  {
+   "fact": "Announcement locks are taken in sorted player id order before any playback lock, so two announcements that share a member do not deadlock.",
+   "file": "music_assistant/controllers/players/announcements.py",
+   "line": null
+  }
+ ],
+ "unread": [],
+ "summary": "No blocking problems found in the 2.11.3 backport, only one minor point about a method left unused. The library sync schedule migration stays, as a maintainer decided.",
+ "request_id": "server-9341-push-6a4b54ee2fa2",
+ "seconds": 200.44995826999997,
+ "credits": 323.15016
+}
