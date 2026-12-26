@@ -1,0 +1,29 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "35875522a55e7187021a92246644deac515db41a",
+ "findings": [],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "handleAuthenticationError now only sets the password field's error. Its only caller is App.vue's sign-in handler, while refused returned sign-ins go through onRefused, which fills the new alert.",
+   "file": "src/App.vue",
+   "line": 278
+  },
+  {
+   "fact": "The error of a returned sign-in is now its key, with the readable reason in errorDescription. Both places that turn it into a message, here and in useLinkSignIn.ts, pass both values to getSignInErrorText, so unknown keys still show the readable reason.",
+   "file": "src/composables/useExternalSignIn.ts",
+   "line": 264
+  },
+  {
+   "fact": "getSignInErrorText can return undefined when a failed link has neither a known key nor a reason. showFailure treats the resulting empty message as missing and shows the general link failure text.",
+   "file": "src/composables/useLinkSignIn.ts",
+   "line": 109
+  }
+ ],
+ "unread": [],
+ "summary": "No findings. Failed identity provider sign-ins now show a translated reason above their buttons, password errors stay at the password field, and the callers of the changed code handle the new behavior.",
+ "request_id": "frontend-3788-issue-8094265876",
+ "seconds": 45.801920988000006,
+ "credits": 75.60128
+}
