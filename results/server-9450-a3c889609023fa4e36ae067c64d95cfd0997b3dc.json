@@ -1,0 +1,16 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "a3c889609023fa4e36ae067c64d95cfd0997b3dc",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/oidc/README.md",
+   "line": 172,
+   "explanation": "The troubleshooting instructions imply that all three redirect URIs should always be registered, but `_get_redirect_uris` only includes the remote app for public issuers and omits the base URL for Google. Qualify the list and spell out `https://app.music-assistant.io/auth/callback/` so users register the exact URI, including its trailing slash."
+  }
+ ],
+ "request_id": "server-9450-issue-8097129217",
+ "seconds": 18.16234011800003,
+ "credits": 32.8684
+}
