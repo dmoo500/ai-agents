@@ -162,7 +162,7 @@
  {
   "request_id": "server-9430-issue-8097910562",
   "attempt": 1,
-  "time": "2026-12-26T16:37:07Z",
+  "time": "2026-12-26T16:37:11Z",
   "action": "reply",
   "requested_by": "marcelveldt",
   "head_sha": "6f9eddf539f5c57030de94f3e8a6e749bbdf7201",
@@ -171,8 +171,8 @@
   ],
   "writer": "ok",
   "credits": 9.12608,
-  "outcome": "posting",
-  "summary": "",
+  "outcome": "done",
+  "summary": "Writer: Maintainer reported that the queue lab gate passed on the current head. No reply needed.",
   "still_open": [],
   "posted": []
  }
