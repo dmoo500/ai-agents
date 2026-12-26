@@ -46,7 +46,7 @@
  {
   "request_id": "client-408-refresh-9999de9c8d0e-2612261800",
   "attempt": 1,
-  "time": "2026-12-26T18:03:42Z",
+  "time": "2026-12-26T18:03:44Z",
   "talk_at": "2026-12-26T18:01:28Z",
   "action": "refresh",
   "requested_by": "",
@@ -66,7 +66,7 @@
   "verdict": "ready-to-merge",
   "posted": [],
   "said": {},
-  "outcome": "posting",
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "hardware": {
@@ -78,6 +78,11 @@
    "claude",
    "grok",
    "sage"
-  ]
+  ],
+  "blocked": [
+   "dependency bumps and PRs outside server, frontend and models are approved by the hourly review",
+   "outside server, frontend and models, only dependency bumps by dependabot/renovate/musicassistant-bot are approved"
+  ],
+  "backport_applies": null
  }
 ]
