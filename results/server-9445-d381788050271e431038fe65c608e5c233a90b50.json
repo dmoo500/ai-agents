@@ -1,0 +1,22 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "d381788050271e431038fe65c608e5c233a90b50",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/players/SCENARIOS.md",
+   "line": 232,
+   "explanation": "AWAY-37 omits the new `test_attach_detach.py::test_the_processing_details_of_a_queue_go_with_its_audio` test. Add it to the Proven by list, as every scenario test must appear in exactly one entry."
+  },
+  {
+   "severity": "minor",
+   "file": "tests/controllers/player_queues/test_detached_player_audio.py",
+   "line": 35,
+   "explanation": "Move the private `_start_flow` helper below the public tests and shorten its docstring to one line without parameter descriptions, following the project's private-helper conventions."
+  }
+ ],
+ "request_id": "server-9445-issue-8097222465",
+ "seconds": 20.573908361999997,
+ "credits": 191.88388
+}
