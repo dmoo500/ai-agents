@@ -872,40 +872,6 @@
   "item": null,
   "support": false
  },
- "frontend#3792": {
-  "fingerprint": [
-   "2026-12-26T14:00:32Z",
-   "0f21dbf0fd8db4593868c55905382433f31adb64",
-   "acd7bd07c6b69187928dae8c2ad0cfe19f147c2a",
-   false,
-   "537aadecdb9b19aa1096a561afa5849e9d3754ea",
-   null,
-   null,
-   null,
-   [],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T14:01:56.238650+00:00",
-  "item": {
-   "pr": "frontend#3792",
-   "url": "https://github.com/music-assistant/frontend/pull/3792",
-   "untrusted_title": "Ask for your current password when you change it on your profile",
-   "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T14:00:44+00:00",
-   "verdict": "ready-to-merge",
-   "size": "L",
-   "flags": [],
-   "head_sha": "0f21dbf0fd8db4593868c55905382433f31adb64"
-  },
-  "support": false
- },
  "local-audio-addon#69": {
   "fingerprint": [
    "2026-12-19T01:35:02Z",
@@ -3126,7 +3092,7 @@
   "fingerprint": [
    "2026-12-26T13:32:35Z",
    "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d",
-   "920ce46be11cb8c3a8bd9f2d789b76da8e83cf75",
+   "1702a4e8f016f80626e1e6184e65b13a7aa3dc02",
    false,
    null,
    null,
@@ -3139,7 +3105,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:38:44.081761+00:00",
+  "read_at": "2026-12-26T14:02:39.500874+00:00",
   "item": {
    "pr": "server#9442",
    "url": "https://github.com/music-assistant/server/pull/9442",
@@ -3150,7 +3116,7 @@
    "who": [
     "maintainers"
    ],
-   "since": "2026-12-26T13:36:09+00:00",
+   "since": "2026-12-26T14:02:24+00:00",
    "verdict": "ready-to-merge",
    "size": "L",
    "flags": [],
