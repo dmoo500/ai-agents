@@ -1001,7 +1001,7 @@
  {
   "request_id": "server-9263-push-00e6cb62a642",
   "attempt": 1,
-  "time": "2026-12-26T17:19:24Z",
+  "time": "2026-12-26T17:19:34Z",
   "talk_at": "2026-12-26T17:12:47Z",
   "action": "push",
   "requested_by": "",
@@ -1014,16 +1014,22 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": "c931d2021fee9c5e5d66a7fc5b650d39ab0b2d07",
+   "full_head": "00e6cb62a64292817759e6a2ceea542ba4b1e946",
    "mode": "full"
   },
   "still_open": [
    "[problem] music_assistant/constants.py:75: The PR sends the new word_lyrics field and turns the get_track_lyrics result from two items into three, but its diff no longer changes API_SCHEMA_VERSION, so the merged value is dev's own 143. The project standard asks for a bump here. Under the rule one-ap"
   ],
   "verdict": "almost-ready",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9263#pullrequestreview-6515987180"
+  ],
+  "said": {
+   "review": [
+    "[problem] music_assistant/constants.py:75: The PR sends the new word_lyrics field and turns the get_track_lyrics result from two items into three, but its diff no longer changes API_SCHEMA_VERSION, so the merged value is dev's own 143. The project standard asks for a bump here. Under the rule one-ap"
+   ]
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -1039,6 +1045,24 @@
     ],
     "team": false
    }
-  ]
+  ],
+  "blocked": [
+   "the review doesn't find it ready to merge",
+   "a point in the conversation is still open",
+   "first-time contributors are never auto-approved",
+   "music_assistant/providers/lrclib/manifest.json adds or changes requirements",
+   "XL PRs are never auto-approved",
+   "music_assistant/controllers/metadata/controller.py is outside providers",
+   "music_assistant/controllers/metadata/enrichment.py is outside providers",
+   "music_assistant/controllers/webserver/api_docs.py is outside providers",
+   "music_assistant/helpers/lyrics.py is outside providers",
+   "tests/controllers/metadata/test_enrichment.py is outside providers",
+   "tests/controllers/metadata/test_metadata.py is outside providers",
+   "tests/controllers/webserver/test_api_docs.py is outside providers",
+   "tests/helpers/test_lyrics.py is outside providers",
+   "must touch exactly one provider, touches ['ai_radio', 'filesystem_local', 'lrclib', 'opensubsonic', 'sendspin']",
+   "provider sendspin is excluded from auto-approval"
+  ],
+  "backport_applies": false
  }
 ]
