@@ -62,5 +62,42 @@
    "must touch exactly one provider, touches []"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9447-issue-8094627453",
+  "attempt": 1,
+  "time": "2026-12-26T13:58:26Z",
+  "talk_at": "2026-12-26T13:53:11Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "faf500e02370572aafe9e57d789c3095ebdf2b1a",
+  "comments": [
+   "issue-8094627453"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "dbac8a3d9fc0feb337ea9775f26d5e34d0c576f2",
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/controllers/webserver/auth.py:2202: unlink_provider deletes the builtin row without checking whose it is or whether another sign-in is left. A caller with users.manage can remove their own password and then set a new one without current_password, because has_password is the"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
  }
 ]
