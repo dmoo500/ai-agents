@@ -816,14 +816,12 @@
    null,
    null,
    null,
-   [
-    "done"
-   ],
+   [],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T16:07:56.219599+00:00",
+  "read_at": "2026-12-26T16:18:07.702849+00:00",
   "item": {
    "pr": "frontend#3779",
    "url": "https://github.com/music-assistant/frontend/pull/3779",
@@ -844,9 +842,9 @@
  },
  "frontend#3781": {
   "fingerprint": [
-   "2026-12-26T16:06:24Z",
+   "2026-12-26T16:14:19Z",
    "00e741e8f89282b93485a78a0b5cc4bb01b3f427",
-   "b415f6254542ba180e0676e0147f595373b2aec0",
+   "3e16b3c70299709a6836a031f809f103d21dbc21",
    false,
    null,
    null,
@@ -857,7 +855,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:07:56.219599+00:00",
+  "read_at": "2026-12-26T16:18:07.702849+00:00",
   "item": null,
   "support": false
  },
@@ -3084,42 +3082,6 @@
   "item": null,
   "support": false
  },
- "server#9442": {
-  "fingerprint": [
-   "2026-12-26T15:58:27Z",
-   "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d",
-   "8a73442d424266ed9b7ef5af3e50c8aebae452b4",
-   false,
-   null,
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T16:07:56.219599+00:00",
-  "item": {
-   "pr": "server#9442",
-   "url": "https://github.com/music-assistant/server/pull/9442",
-   "untrusted_title": "Avoid unnecessary lookups after a restart or when a music service was down",
-   "author": "OzGav",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "admins"
-   ],
-   "since": "2026-12-26T15:58:27+00:00",
-   "verdict": "ready-to-merge",
-   "size": "L",
-   "flags": [],
-   "head_sha": "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d"
-  },
-  "support": false
- },
  "server#9444": {
   "fingerprint": [
    "2026-12-26T12:39:56Z",
@@ -3198,31 +3160,33 @@
  },
  "server#9450": {
   "fingerprint": [
-   "2026-12-26T16:09:46Z",
+   "2026-12-26T16:13:19Z",
    "a3c889609023fa4e36ae067c64d95cfd0997b3dc",
-   "8eb2633d99efb92085d97d1dae45dce9180ece61",
+   "870706f379dfe04025d2d0d5db989f0b2864d76d",
    false,
    "a3c889609023fa4e36ae067c64d95cfd0997b3dc",
    null,
    null,
    null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T16:10:24.513777+00:00",
+  "read_at": "2026-12-26T16:18:07.702849+00:00",
   "item": {
    "pr": "server#9450",
    "url": "https://github.com/music-assistant/server/pull/9450",
    "untrusted_title": "Describe signing in from the remote app for every sign-in method",
    "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
    "who": [
-    "maintainers"
+    "admins"
    ],
-   "since": "2026-12-26T16:00:40+00:00",
+   "since": "2026-12-26T16:13:19+00:00",
    "verdict": "ready-to-merge",
    "size": "M",
    "flags": [],
@@ -3248,6 +3212,25 @@
   "read_at": "2026-12-26T15:58:26.950847+00:00",
   "item": null,
   "support": false
+ },
+ "server#9452": {
+  "fingerprint": [
+   "2026-12-26T16:17:30Z",
+   "dbf6f8f9d16b3227e5ac413075261a0f7a47b82f",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T16:18:07.702849+00:00",
+  "item": null,
+  "support": true
  },
  "support#6763": {
   "fingerprint": [
