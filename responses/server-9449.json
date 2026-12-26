@@ -129,5 +129,52 @@
    "must touch exactly one provider, touches ['ai_radio', 'music_quiz', 'playlist_metadata', 'smart_playlist']"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9449-issue-8097212975",
+  "attempt": 1,
+  "time": "2026-12-26T16:07:14Z",
+  "talk_at": "2026-12-26T16:01:08Z",
+  "action": "review_again",
+  "requested_by": "marcelveldt",
+  "head_sha": "5ae0d4e400e59e485ae6593ae12976d38e782cb7",
+  "comments": [
+   "issue-8097212975"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "5950876794c3020d7c0e126d061f42746acbcd24",
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/providers/hass/__init__.py:717: ai_query only raises InvalidDataError for a reply without data. A prompt that Home Assistant's AI task refuses comes out of send_command as FailedCommand, which the shared call counts as an engine error. Two in a row, such as the concept and"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": [
+   {
+    "point": "A prompt the engine refuses should stay with its playlist and not pause descriptions and covers for all playlists. Fixed for InvalidDataError and empty replies, but a prompt refused by Home Assistant still arrives as FailedCommand and counts as an engine failure.",
+    "raised_by": [
+     "Bot-MArley",
+     "Bot-MArley",
+     "Bot-MArley"
+    ],
+    "team": false
+   }
+  ]
  }
 ]
