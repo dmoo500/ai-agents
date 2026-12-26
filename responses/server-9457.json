@@ -2,7 +2,7 @@
  {
   "request_id": "server-9457-issue-8098577689",
   "attempt": 2,
-  "time": "2026-12-26T17:22:04Z",
+  "time": "2026-12-26T17:22:08Z",
   "talk_at": "2026-12-26T17:19:49Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -17,14 +17,16 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": null,
+   "full_head": "a49571160eb654d9935f8bcc2503d6497ac61d36",
    "mode": "full"
   },
   "still_open": [],
   "verdict": "ready-to-merge",
-  "posted": [],
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9457#issuecomment-8098869638"
+  ],
   "said": {},
-  "outcome": "posting",
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -37,7 +39,12 @@
    "claude",
    "grok",
    "sage"
-  ]
+  ],
+  "blocked": [
+   "provider airplay_receiver is excluded from auto-approval"
+  ],
+  "backport_applies": false,
+  "context": "fd1d41478565b9577bfd7be267f0d5e3ffb7cb2a56afa8be74615c075cd7033f"
  },
  {
   "request_id": "server-9457-issue-8098626322",
