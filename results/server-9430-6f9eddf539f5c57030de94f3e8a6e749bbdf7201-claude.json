@@ -1,0 +1,42 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "6f9eddf539f5c57030de94f3e8a6e749bbdf7201",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/player_queues/playback_tracker.py",
+   "line": 626,
+   "explanation": "If a paused Home Assistant player reads `unavailable` (mapped to idle) just before its protocol detaches, this line overwrites the saved `paused=True` with False, so when it comes back paused without a position, the time away is counted as playback and a resume can land on a later track. Reading the code doesn't settle whether Home Assistant sends that state before the connection drops, and the pause tests only detach while the player still reports paused.",
+   "fix": "Keep the saved `paused` value while the player is idle, only change it on a playing or paused report, and add a test that goes paused, idle, detach, return paused, resume."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The detach hook runs after the protocol is removed but before the player's state is published again, so the position it saves is still the one from before the detach.",
+   "file": "music_assistant/controllers/players/lifecycle.py",
+   "line": 760
+  },
+  {
+   "fact": "Every new playback gets a new session id, and a saved position is only used for a matching session, so it can't carry over into another stream.",
+   "file": "music_assistant/controllers/player_queues/controller.py",
+   "line": 3922
+  },
+  {
+   "fact": "A player that reports a position still has that position used for the flow stream; the saved one is only a fallback when it reports none.",
+   "file": "music_assistant/controllers/player_queues/playback_tracker.py",
+   "line": 1523
+  },
+  {
+   "fact": "The saved position is reset when a queue moves to another player, so the new player doesn't inherit it.",
+   "file": "music_assistant/controllers/player_queues/state.py",
+   "line": 489
+  }
+ ],
+ "unread": [],
+ "summary": "The queue now keeps its track through a Home Assistant restart, and pauses before the detach or after the return are held in the tested cases. One minor point remains: a paused player that reads idle just before it detaches loses its paused state.",
+ "request_id": "server-9430-issue-8095380815",
+ "seconds": 152.093226021,
+ "credits": 109.89184
+}
