@@ -8422,10 +8422,10 @@
      "role": "maintainer"
     }
    ],
-   "status": "pending",
-   "attempt": 0,
+   "status": "started",
+   "attempt": 1,
    "queued_at": "2026-12-26T16:50:37.737849+00:00",
-   "started_at": null,
+   "started_at": "2026-12-26T16:50:58.231070+00:00",
    "moved": 0,
    "tries": 0
   },
@@ -8619,6 +8619,12 @@
   {
    "key": "server#6805",
    "time": "2026-12-26T16:48:33.100253+00:00",
+   "retry": false,
+   "by": "marcelveldt"
+  },
+  {
+   "key": "server#9425",
+   "time": "2026-12-26T16:50:37.737849+00:00",
    "retry": false,
    "by": "marcelveldt"
   },
