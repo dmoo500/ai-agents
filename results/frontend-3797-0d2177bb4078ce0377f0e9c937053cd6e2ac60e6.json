@@ -1,0 +1,16 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "0d2177bb4078ce0377f0e9c937053cd6e2ac60e6",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "src/helpers/guest_session.ts",
+   "line": 63,
+   "explanation": "The new clearPendingGuestAuth helper duplicates the two storage removals in clearGuestSessionStorage. Call it from clearGuestSessionStorage so both cleanup paths stay consistent if pending guest state changes."
+  }
+ ],
+ "request_id": "frontend-3797-push-0d2177bb4078",
+ "seconds": 19.46504312799999,
+ "credits": 60.21904
+}
