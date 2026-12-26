@@ -360,5 +360,45 @@
   "summary": "Writer: Maintainer reported all 21 lab checks passed on the current head. No reply needed.",
   "still_open": [],
   "posted": []
+ },
+ {
+  "request_id": "server-9425-issue-8098230568",
+  "attempt": 1,
+  "time": "2026-12-26T16:54:26Z",
+  "talk_at": "2026-12-26T16:51:34Z",
+  "action": "approve",
+  "requested_by": "marcelveldt",
+  "head_sha": "e01495b1a061397dba82b058a770cf79f35415ee",
+  "comments": [
+   "issue-8098230568"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "e01495b1a061397dba82b058a770cf79f35415ee",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "ready-to-merge",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": [],
+  "reused": [
+   "claude",
+   "grok",
+   "sage"
+  ]
  }
 ]
