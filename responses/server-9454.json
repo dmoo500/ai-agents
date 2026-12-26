@@ -2,7 +2,7 @@
  {
   "request_id": "server-9454-issue-8097913962",
   "attempt": 1,
-  "time": "2026-12-26T16:43:19Z",
+  "time": "2026-12-26T16:43:26Z",
   "talk_at": "2026-12-26T16:35:51Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -17,7 +17,7 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": null,
+   "full_head": "05c0ee0146975d7c639cd63ec771d61044c31124",
    "mode": "full"
   },
   "still_open": [
@@ -26,9 +26,17 @@
    "[problem] music_assistant/controllers/music/media/playlists.py:2510: The example holds: once X and Y are gone from [X, Y, A, B, A], the copies of A are at 1 and 3, and a request for the A listed at 3 picks the last one. It needs a song that is in the playlist twice and a shift of at least two positi"
   ],
   "verdict": "not-ready-yet",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9454#pullrequestreview-6515799588"
+  ],
+  "said": {
+   "review": [
+    "[problem] music_assistant/controllers/music/media/playlists.py:2475: tracks() goes through _list_provider_playlist, which only logs a page that fails after the first and returns the items read so far. The removal never learns the listing is incomplete, so it reports songs as gone, drops their remova",
+    "[problem] music_assistant/controllers/music/media/playlists.py:2502: _current_positions and _uris_at_positions go over every item of the playlist without suspending. The event loop section of AGENTS.md asks for a suspension in every round of a loop over a long playlist, and the repository's review i",
+    "[problem] music_assistant/controllers/music/media/playlists.py:2510: The example holds: once X and Y are gone from [X, Y, A, B, A], the copies of A are at 1 and 3, and a request for the A listed at 3 picks the last one. It needs a song that is in the playlist twice and a shift of at least two positi"
+   ]
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -36,6 +44,18 @@
    "needed": false,
    "ok": true
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "the review doesn't find it ready to merge",
+   "PR must be open and not a draft",
+   "music_assistant/controllers/music/media/playlists.py is outside providers",
+   "tests/controllers/music/test_playlist_access.py is outside providers",
+   "tests/controllers/music/test_playlist_edits.py is outside providers",
+   "tests/controllers/music/test_playlist_move.py is outside providers",
+   "tests/controllers/music/test_playlist_removals.py is outside providers",
+   "must touch exactly one provider, touches ['mcp_server', 'spotify']",
+   "provider spotify is excluded from auto-approval"
+  ],
+  "backport_applies": false
  }
 ]
