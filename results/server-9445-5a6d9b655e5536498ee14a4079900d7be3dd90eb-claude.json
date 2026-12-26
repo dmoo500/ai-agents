@@ -1,10 +1,39 @@
 {
- "status": "failed",
+ "status": "ok",
  "model": "claude-opus-5.6",
  "head_sha": "5a6d9b655e5536498ee14a4079900d7be3dd90eb",
- "error": "exit",
  "findings": [],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The only production caller of on_player_detached passes provider_unloading from the provider of the detached protocol. The new parameter defaults to False, so a lost device still releases its audio at once.",
+   "file": "music_assistant/controllers/players/lifecycle.py",
+   "line": 760
+  },
+  {
+   "fact": "unload_provider sets provider.unloading before it unloads dependent providers and detaches the protocols, so a provider reload reaches the new branch with the flag set.",
+   "file": "music_assistant/mass.py",
+   "line": 1479
+  },
+  {
+   "fact": "A detach does not end the playback session, and a queue with a session keeps its current and next item in scope, so the later scope checks do not release the kept audio of the playing track.",
+   "file": "music_assistant/controllers/player_queues/controller.py",
+   "line": 2610
+  },
+  {
+   "fact": "An HLS encode ends after 30 seconds without a request, so a track sent as HLS that its player stopped fetching no longer counts as in use.",
+   "file": "music_assistant/controllers/streams/hls_stream.py",
+   "line": 339
+  },
+  {
+   "fact": "Kept audio does not hold a stream slot forever: a buffer that nobody reads is cleared by its inactivity monitor after BUFFER_INACTIVITY_TIMEOUT (300 seconds).",
+   "file": "music_assistant/controllers/streams/audio_buffer.py",
+   "line": 1215
+  }
+ ],
+ "unread": [],
+ "summary": "No findings. Audio is kept only when the provider unloads while the player still fetches the stream, HLS playback is now covered, and both READMEs describe the exception.",
  "request_id": "server-9445-issue-8095421380",
- "seconds": 24.285149020999995,
- "credits": 33.21584
+ "seconds": 117.82225253200001,
+ "credits": 136.30318
 }
