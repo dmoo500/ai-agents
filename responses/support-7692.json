@@ -40,5 +40,20 @@
   },
   "summary": "Reporter isolated the clipped mobile navigation to Home Assistant's embedded view. Acknowledged the working standalone workaround and flagged the layout issue for frontend review.",
   "credits": 38.28408
+ },
+ {
+  "request_id": "support-7692-reply-8098573742",
+  "issue": 7692,
+  "attempt": 1,
+  "time": "2026-12-26T17:20:55Z",
+  "outcome": "posting",
+  "verdict": "NOTHING_TO_SAY",
+  "posted": [],
+  "labels": {
+   "added": [],
+   "removed": []
+  },
+  "summary": "The maintainer took over troubleshooting. The reporter confirmed that the Home Assistant app works, Firefox improves when its toolbar disappears, and Chrome remains affected despite layout changes.",
+  "credits": 29.454079999999998
  }
 ]
