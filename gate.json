@@ -5011,16 +5011,6 @@
  ],
  "refreshes": {},
  "refreshes_ended": {
-  "server-9157-refresh-0e421ec87c4c-2612251604": {
-   "repo": "server",
-   "pr": 9157,
-   "head_sha": "0e421ec87c4c381d885ced6349854d4a49f60825",
-   "outcome": "done",
-   "at": "2026-12-25T16:13:03.280080+00:00",
-   "queued_at": "2026-12-25T16:04:50.647614+00:00",
-   "started_at": "2026-12-25T16:04:50.647614+00:00",
-   "since": "2026-12-24T02:55:13.526466+00:00"
-  },
   "server-9366-refresh-7d31d875b7f4-2612251742": {
    "repo": "server",
    "pr": 9366,
