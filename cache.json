@@ -902,7 +902,7 @@
  },
  "frontend#3796": {
   "fingerprint": [
-   "2026-12-26T15:58:07Z",
+   "2026-12-26T15:59:39Z",
    "19a7b94562b4857d98ea301191e1f6363bf6c5ee",
    null,
    false,
@@ -915,7 +915,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:58:26.950847+00:00",
+  "read_at": "2026-12-26T15:59:59.729222+00:00",
   "item": null,
   "support": false
  },
@@ -1848,6 +1848,25 @@
    ],
    "head_sha": "ef1d5926811676b4b664e4598f8d416fcadb5ca0"
   },
+  "support": false
+ },
+ "mobile-app#1656": {
+  "fingerprint": [
+   "2026-12-26T15:59:57Z",
+   "d0ac42c1f009ee1c585265137734891f781626d0",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T15:59:59.729222+00:00",
+  "item": null,
   "support": false
  },
  "mobile-app#809": {
@@ -3068,7 +3087,7 @@
   "fingerprint": [
    "2026-12-26T15:58:27Z",
    "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d",
-   "1702a4e8f016f80626e1e6184e65b13a7aa3dc02",
+   "bb620edb2fe5cc0b61ae121df3588c9bc36c22f6",
    false,
    null,
    null,
@@ -3081,7 +3100,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:59:07.040172+00:00",
+  "read_at": "2026-12-26T15:59:59.729222+00:00",
   "item": {
    "pr": "server#9442",
    "url": "https://github.com/music-assistant/server/pull/9442",
@@ -3121,8 +3140,8 @@
  },
  "server#9445": {
   "fingerprint": [
-   "2026-12-26T15:58:02Z",
-   "c661980d577d1188b6bd6a0b5504b3ea095eed8e",
+   "2026-12-26T15:59:34Z",
+   "d381788050271e431038fe65c608e5c233a90b50",
    "55c86925018aaca0cccff27a35c9d521739bdd4c",
    false,
    null,
@@ -3134,7 +3153,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:58:26.950847+00:00",
+  "read_at": "2026-12-26T15:59:59.729222+00:00",
   "item": null,
   "support": true
  },
@@ -3159,8 +3178,8 @@
  },
  "server#9449": {
   "fingerprint": [
-   "2026-12-26T14:25:05Z",
-   "00c28577aed94cf149d47daaf21a3426110e34b3",
+   "2026-12-26T15:59:40Z",
+   "5ae0d4e400e59e485ae6593ae12976d38e782cb7",
    "533419d728cd29613d340a50cd868e08f333be00",
    false,
    null,
@@ -3172,7 +3191,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:26:20.987936+00:00",
+  "read_at": "2026-12-26T15:59:59.729222+00:00",
   "item": null,
   "support": false
  },
