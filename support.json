@@ -958,25 +958,8 @@
   }
  },
  "pending": [],
- "started": [
-  {
-   "issue": 7695,
-   "event": "new",
-   "request_id": "support-7695-new-080168aa33ca",
-   "comments": [],
-   "requested_by": null,
-   "reporter": "S7T2V1oYMoKoqQPl9McG",
-   "attempt": 1,
-   "newest_at": "2026-12-26T15:06:05Z",
-   "at": "2026-12-26T15:11:53.009138+00:00"
-  }
- ],
+ "started": [],
  "starts": [
-  {
-   "time": "2026-12-26T14:15:34.625297+00:00",
-   "issue": 7693,
-   "by": "mohashn"
-  },
   {
    "time": "2026-12-26T14:54:23.952891+00:00",
    "issue": 7694,
