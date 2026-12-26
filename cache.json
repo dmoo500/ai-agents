@@ -905,9 +905,9 @@
  },
  "frontend#3795": {
   "fingerprint": [
-   "2026-12-26T15:32:49Z",
+   "2026-12-26T15:37:25Z",
    "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
-   "5dee9ecbdeddcb062576c3c4db7b3e37efd42f29",
+   "ac4339f5e2ff8234df13fa3d65f04f9cc04fc91a",
    false,
    "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
    null,
@@ -920,7 +920,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:36:28.267783+00:00",
+  "read_at": "2026-12-26T15:41:39.315963+00:00",
   "item": {
    "pr": "frontend#3795",
    "url": "https://github.com/music-assistant/frontend/pull/3795",
@@ -931,12 +931,31 @@
    "who": [
     "maintainers"
    ],
-   "since": "2026-12-26T15:34:31+00:00",
+   "since": "2026-12-26T15:37:25+00:00",
    "verdict": "ready-to-merge",
    "size": "M",
    "flags": [],
    "head_sha": "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400"
   },
+  "support": false
+ },
+ "frontend#3796": {
+  "fingerprint": [
+   "2026-12-26T15:40:49Z",
+   "19a7b94562b4857d98ea301191e1f6363bf6c5ee",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T15:41:39.315963+00:00",
+  "item": null,
   "support": false
  },
  "local-audio-addon#69": {
@@ -2949,20 +2968,22 @@
  },
  "server#9341": {
   "fingerprint": [
-   "2026-12-26T14:36:38Z",
+   "2026-12-26T15:39:12Z",
    "0b0664fd4b367b7be0fcd7e98323af12b981cc10",
-   "1079a08dbe94d2afc9f579ae51e78670bc3861f3",
+   "7aefdfdd5b44253c34565071182930e2f1d005a6",
    false,
    null,
    null,
    null,
    null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T14:42:58.084167+00:00",
+  "read_at": "2026-12-26T15:41:39.315963+00:00",
   "item": null,
   "support": false
  },
