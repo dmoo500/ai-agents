@@ -2,7 +2,7 @@
  {
   "request_id": "server-9456-issue-8098390065",
   "attempt": 1,
-  "time": "2026-12-26T17:04:14Z",
+  "time": "2026-12-26T17:04:22Z",
   "talk_at": "2026-12-26T16:59:37Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -17,14 +17,18 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": null,
+   "full_head": "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d",
    "mode": "full"
   },
   "still_open": [],
   "verdict": "ready-to-merge",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9456#pullrequestreview-6515902284"
+  ],
+  "said": {
+   "review": []
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -32,6 +36,11 @@
    "needed": false,
    "ok": true
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "PR must be open and not a draft",
+   "tests/integration/test_managed_pool_e2e.py is outside providers"
+  ],
+  "backport_applies": true
  }
 ]
