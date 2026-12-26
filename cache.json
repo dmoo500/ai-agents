@@ -856,9 +856,9 @@
  },
  "frontend#3788": {
   "fingerprint": [
-   "2026-12-26T13:33:13Z",
+   "2026-12-26T13:38:11Z",
    "35875522a55e7187021a92246644deac515db41a",
-   "e9537e30611b7833616b40118fa02a61aca1272c",
+   "072aaf25e29642134c07af8912be16b7d9b8ee56",
    false,
    "35875522a55e7187021a92246644deac515db41a",
    null,
@@ -869,8 +869,23 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:33:34.619670+00:00",
-  "item": null,
+  "read_at": "2026-12-26T13:38:44.081761+00:00",
+  "item": {
+   "pr": "frontend#3788",
+   "url": "https://github.com/music-assistant/frontend/pull/3788",
+   "untrusted_title": "Show why a sign-in with an identity provider failed, next to its button",
+   "author": "marcelveldt",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T13:38:13+00:00",
+   "verdict": "ready-to-merge",
+   "size": "L",
+   "flags": [],
+   "head_sha": "35875522a55e7187021a92246644deac515db41a"
+  },
   "support": false
  },
  "frontend#3791": {
@@ -1403,7 +1418,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T12:36:13.663059+00:00",
+  "read_at": "2026-12-26T13:38:44.081761+00:00",
   "item": {
    "pr": "mobile-app#1628",
    "url": "https://github.com/music-assistant/mobile-app/pull/1628",
@@ -1437,7 +1452,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T12:36:13.663059+00:00",
+  "read_at": "2026-12-26T13:38:44.081761+00:00",
   "item": {
    "pr": "mobile-app#1629",
    "url": "https://github.com/music-assistant/mobile-app/pull/1629",
@@ -1539,7 +1554,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T12:36:13.663059+00:00",
+  "read_at": "2026-12-26T13:38:44.081761+00:00",
   "item": {
    "pr": "mobile-app#1632",
    "url": "https://github.com/music-assistant/mobile-app/pull/1632",
@@ -1715,7 +1730,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T12:36:13.663059+00:00",
+  "read_at": "2026-12-26T13:38:44.081761+00:00",
   "item": {
    "pr": "mobile-app#1637",
    "url": "https://github.com/music-assistant/mobile-app/pull/1637",
@@ -2328,7 +2343,7 @@
  },
  "server#8894": {
   "fingerprint": [
-   "2026-12-26T13:04:14Z",
+   "2026-12-26T13:37:33Z",
    "5a68121f347eea6063895c71d64d601c1e15974c",
    "d4146670262e5b41e61164dc3edc2f9791cfa51d",
    false,
@@ -2343,7 +2358,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:07:01.024794+00:00",
+  "read_at": "2026-12-26T13:38:44.081761+00:00",
   "item": {
    "pr": "server#8894",
    "url": "https://github.com/music-assistant/server/pull/8894",
@@ -2832,7 +2847,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T12:36:13.663059+00:00",
+  "read_at": "2026-12-26T13:38:44.081761+00:00",
   "item": {
    "pr": "server#9263",
    "url": "https://github.com/music-assistant/server/pull/9263",
@@ -3052,9 +3067,9 @@
  },
  "server#9428": {
   "fingerprint": [
-   "2026-12-26T13:33:04Z",
+   "2026-12-26T13:38:27Z",
    "502a904cdd627c42984ada5ee0d4b64238e97a31",
-   "1bf942f33e7503c67f1e014151b6b36df4a7755f",
+   "4338ebe3574990b879e9d197ebf350b3db918691",
    false,
    null,
    null,
@@ -3065,7 +3080,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:33:34.619670+00:00",
+  "read_at": "2026-12-26T13:38:44.081761+00:00",
   "item": null,
   "support": false
  },
@@ -3183,7 +3198,7 @@
   "fingerprint": [
    "2026-12-26T13:32:35Z",
    "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d",
-   "7625258480328d82b4b1cfbaadde57a47412d020",
+   "920ce46be11cb8c3a8bd9f2d789b76da8e83cf75",
    false,
    null,
    null,
@@ -3196,19 +3211,19 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:35:49.328677+00:00",
+  "read_at": "2026-12-26T13:38:44.081761+00:00",
   "item": {
    "pr": "server#9442",
    "url": "https://github.com/music-assistant/server/pull/9442",
    "untrusted_title": "Avoid unnecessary lookups after a restart or when a music service was down",
    "author": "OzGav",
-   "needs": "address-feedback",
-   "why": "A maintainer's own PR has feedback to work on.",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
    "who": [
-    "OzGav"
+    "maintainers"
    ],
-   "since": "2026-12-26T09:14:53+00:00",
-   "verdict": "almost-ready",
+   "since": "2026-12-26T13:36:09+00:00",
+   "verdict": "ready-to-merge",
    "size": "L",
    "flags": [],
    "head_sha": "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d"
@@ -3287,6 +3302,25 @@
    "flags": [],
    "head_sha": "354fc62f2aa11994dc69628572b987d2d0cf8fc8"
   },
+  "support": false
+ },
+ "server#9447": {
+  "fingerprint": [
+   "2026-12-26T13:38:40Z",
+   "dbac8a3d9fc0feb337ea9775f26d5e34d0c576f2",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T13:38:44.081761+00:00",
+  "item": null,
   "support": false
  },
  "support#6763": {
