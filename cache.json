@@ -3231,42 +3231,6 @@
   "item": null,
   "support": false
  },
- "server#9455": {
-  "fingerprint": [
-   "2026-12-26T16:48:11Z",
-   "c1565f4801a339464476479453c50a3560b0ff37",
-   "4449290b0bd85ba9b3a8d0f9d230a817e1a62772",
-   false,
-   null,
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T16:49:05.025928+00:00",
-  "item": {
-   "pr": "server#9455",
-   "url": "https://github.com/music-assistant/server/pull/9455",
-   "untrusted_title": "⬆ Update music-assistant-frontend to 2.17.418",
-   "author": "musicassistant-bot[bot]",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T16:48:13+00:00",
-   "verdict": "ready-to-merge",
-   "size": "S",
-   "flags": [],
-   "head_sha": "c1565f4801a339464476479453c50a3560b0ff37"
-  },
-  "support": false
- },
  "server#9456": {
   "fingerprint": [
    "2026-12-26T17:04:20Z",
