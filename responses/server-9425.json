@@ -126,7 +126,7 @@
  {
   "request_id": "server-9425-issue-8094740465",
   "attempt": 1,
-  "time": "2026-12-26T14:03:58Z",
+  "time": "2026-12-26T14:04:06Z",
   "talk_at": "2026-12-26T13:59:16Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -141,16 +141,22 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": "c49fcf67ce389d1f348f571635189e4a77c007ed",
+   "full_head": "d85d03fd646445f55f20bf19f87f1703db284b39",
    "mode": "full"
   },
   "still_open": [
    "[problem] music_assistant/controllers/webserver/controller.py:1391: The card says 'You are signing in to Music Assistant at:' and 'Continue if this is where you opened Music Assistant. If not, choose Cancel.' On /login the address shown is the client's callback origin, such as Home Assistant on port"
   ],
   "verdict": "almost-ready",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9425#pullrequestreview-6514913340"
+  ],
+  "said": {
+   "review": [
+    "[problem] music_assistant/controllers/webserver/controller.py:1391: The card says 'You are signing in to Music Assistant at:' and 'Continue if this is where you opened Music Assistant. If not, choose Cancel.' On /login the address shown is the client's callback origin, such as Home Assistant on port"
+   ]
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -158,6 +164,20 @@
    "needed": false,
    "ok": true
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "the review doesn't find it ready to merge",
+   "PR must be open and not a draft",
+   "base must be dev",
+   "music_assistant/controllers/webserver/README.md is outside providers",
+   "music_assistant/controllers/webserver/controller.py is outside providers",
+   "music_assistant/helpers/redirect_validation.py is outside providers",
+   "music_assistant/helpers/resources/login.html is outside providers",
+   "tests/controllers/webserver/test_auth_provider.py is outside providers",
+   "tests/controllers/webserver/test_sign_in_page.py is outside providers",
+   "tests/helpers/test_redirect_validation.py is outside providers",
+   "must touch exactly one provider, touches []"
+  ],
+  "backport_applies": false
  }
 ]
