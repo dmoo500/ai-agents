@@ -980,31 +980,8 @@
    "newest_at": "2026-12-26T16:17:45Z"
   }
  ],
- "started": [
-  {
-   "issue": 7695,
-   "event": "reply",
-   "request_id": "support-7695-reply-8097369499",
-   "comments": [
-    {
-     "id": 8097369499,
-     "by": "S7T2V1oYMoKoqQPl9McG",
-     "role": "reporter"
-    }
-   ],
-   "requested_by": "S7T2V1oYMoKoqQPl9McG",
-   "reporter": "S7T2V1oYMoKoqQPl9McG",
-   "attempt": 1,
-   "newest_at": "2026-12-26T16:07:27Z",
-   "at": "2026-12-26T16:11:06.127624+00:00"
-  }
- ],
+ "started": [],
  "starts": [
-  {
-   "time": "2026-12-26T15:11:53.009138+00:00",
-   "issue": 7695,
-   "by": "s7t2v1oymokoqqpl9mcg"
-  },
   {
    "time": "2026-12-26T15:47:38.104815+00:00",
    "issue": 7696,
