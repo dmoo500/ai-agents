@@ -2936,22 +2936,20 @@
  },
  "server#9405": {
   "fingerprint": [
-   "2026-12-26T13:21:35Z",
-   "1113630d1e8f0e8ee8bd9bdcf7a838d31f80ec5b",
+   "2026-12-26T14:05:52Z",
+   "d03b0c225140e4a7da0a4442edb2114fc42d17ea",
    "219bfecb4a35679ad36093cd5846cdeffb9eb59b",
    false,
    null,
    null,
    null,
    null,
-   [
-    "done"
-   ],
+   [],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    "known",
    false
   ],
-  "read_at": "2026-12-26T13:26:13.464754+00:00",
+  "read_at": "2026-12-26T14:06:31.448337+00:00",
   "item": null,
   "support": false
  },
@@ -3162,46 +3160,10 @@
   "item": null,
   "support": true
  },
- "server#9446": {
-  "fingerprint": [
-   "2026-12-26T13:25:54Z",
-   "354fc62f2aa11994dc69628572b987d2d0cf8fc8",
-   "3a792bde3af451f9039381520778b7e34d1525bf",
-   false,
-   null,
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T13:26:47.634047+00:00",
-  "item": {
-   "pr": "server#9446",
-   "url": "https://github.com/music-assistant/server/pull/9446",
-   "untrusted_title": "⬆ Update music-assistant-models to 1.1.277",
-   "author": "musicassistant-bot[bot]",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T13:25:56+00:00",
-   "verdict": "ready-to-merge",
-   "size": "S",
-   "flags": [],
-   "head_sha": "354fc62f2aa11994dc69628572b987d2d0cf8fc8"
-  },
-  "support": false
- },
  "server#9447": {
   "fingerprint": [
-   "2026-12-26T13:58:32Z",
-   "faf500e02370572aafe9e57d789c3095ebdf2b1a",
+   "2026-12-26T14:05:14Z",
+   "46c93207c1be4ad6e13f6ea3602c477805b75230",
    "5dc1af54be2773bb4df6747f2abbbda99d55776f",
    false,
    null,
@@ -3213,44 +3175,8 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:59:00.817885+00:00",
+  "read_at": "2026-12-26T14:06:31.448337+00:00",
   "item": null,
-  "support": false
- },
- "server#9448": {
-  "fingerprint": [
-   "2026-12-26T13:50:24Z",
-   "f78f000362117ca7878e2dda03550d393d2beef5",
-   "10d29d0f75201b872e8c2e6bcc9d893b578070d2",
-   false,
-   null,
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T13:53:00.883647+00:00",
-  "item": {
-   "pr": "server#9448",
-   "url": "https://github.com/music-assistant/server/pull/9448",
-   "untrusted_title": "⬆ Update music-assistant-models to 1.1.277",
-   "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T13:50:26+00:00",
-   "verdict": "ready-to-merge",
-   "size": "M",
-   "flags": [],
-   "head_sha": "f78f000362117ca7878e2dda03550d393d2beef5"
-  },
   "support": false
  },
  "server#9449": {
