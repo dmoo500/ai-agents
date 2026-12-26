@@ -1,0 +1,49 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/players/state_updates.py",
+   "line": 241,
+   "explanation": "If a speaker is turned up with its own buttons within 2 seconds of a volume command, `_group_volume_nudge_base` still returns the commanded level: after a group command to 30 and a knob turn to 45, the group is at 45 but the source is told 30. Nothing tells it 45 when the target expires, so the app slider stays wrong until the group volume changes again.",
+   "fix": "When the level told differs from the published group volume, check again once the volume targets have expired and tell the source the level the group settled at."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/_demo_plugin_provider/__init__.py",
+   "line": 430,
+   "explanation": "The demo provider still says group volume changes fire once at the group level. The hook now also fires when a single member changes the group volume, and can pass the same volume more than once, so plugin authors who copy this template won't know to ignore repeats.",
+   "fix": "Update the comment to match the new `on_volume_change` docstring in `media_capabilities.py`."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "Only the player that holds the live source session is notified, so the extra call does nothing for groups without a live source and never passes on a member's own volume.",
+   "file": "music_assistant/controllers/players/audio_sources.py",
+   "line": 477
+  },
+  {
+   "fact": "Spotify Connect skips a volume equal to the last one it exchanged with its backend, so repeated notifications of the same group volume are not sent again.",
+   "file": "music_assistant/providers/spotify_connect/provider.py",
+   "line": 737
+  },
+  {
+   "fact": "Yandex Ynison skips a level it last sent or last applied, so a group level that came from its own app is not sent back.",
+   "file": "music_assistant/providers/yandex_ynison/provider.py",
+   "line": 740
+  },
+  {
+   "fact": "The loudest member is set to exactly the requested group level when scaling down, and the group volume is the maximum of its members, so the new notification matches the one the group command sends.",
+   "file": "music_assistant/controllers/players/volume.py",
+   "line": 321
+  }
+ ],
+ "unread": [],
+ "summary": "Two minor points: a speaker's own buttons used right after a volume command can leave the source at the old level, and the demo provider's comment is out of date. The description says this was tested with fake speakers, not with a real Spotify session.",
+ "request_id": "server-9433-issue-8094794964",
+ "seconds": 129.326494442,
+ "credits": 83.57132
+}
