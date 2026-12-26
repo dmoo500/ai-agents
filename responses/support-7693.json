@@ -3,13 +3,19 @@
   "request_id": "support-7693-new-b2595a584b8d",
   "issue": 7693,
   "attempt": 1,
-  "time": "2026-12-26T14:18:21Z",
-  "outcome": "posting",
+  "time": "2026-12-26T14:18:27Z",
+  "outcome": "done",
   "verdict": "LIKELY_CAUSE",
-  "posted": [],
+  "posted": [
+   "https://github.com/music-assistant/support/issues/7693#issuecomment-8095147152"
+  ],
   "labels": {
-   "added": [],
-   "removed": []
+   "added": [
+    "waiting-for-user"
+   ],
+   "removed": [
+    "triage"
+   ]
   },
   "summary": "Chrome web player stutters with Opus over HTTPS. Explained the existing Sendspin quality setting and requested a FLAC test over the same HTTPS connection to isolate the codec.",
   "credits": 43.4572
