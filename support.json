@@ -962,7 +962,8 @@
    "muted": false
   }
  },
- "pending": [
+ "pending": [],
+ "started": [
   {
    "issue": 7696,
    "event": "reply",
@@ -976,11 +977,11 @@
    ],
    "requested_by": "lbschenkel",
    "reporter": "lbschenkel",
-   "attempt": 0,
-   "newest_at": "2026-12-26T16:17:45Z"
+   "attempt": 1,
+   "newest_at": "2026-12-26T16:17:45Z",
+   "at": "2026-12-26T16:20:57.370065+00:00"
   }
  ],
- "started": [],
  "starts": [
   {
    "time": "2026-12-26T15:47:38.104815+00:00",
@@ -996,6 +997,11 @@
    "time": "2026-12-26T16:11:06.127624+00:00",
    "issue": 7695,
    "by": "s7t2v1oymokoqqpl9mcg"
+  },
+  {
+   "time": "2026-12-26T16:20:57.370065+00:00",
+   "issue": 7696,
+   "by": "lbschenkel"
   }
  ],
  "closed_told": {}
