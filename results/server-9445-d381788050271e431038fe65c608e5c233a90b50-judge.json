@@ -1,0 +1,120 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "d381788050271e431038fe65c608e5c233a90b50",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "C1"
+    ],
+    "decision": "confirmed",
+    "severity": "problem",
+    "reason": "The new scenario test test_the_processing_details_of_a_queue_go_with_its_audio is named nowhere in SCENARIOS.md. tests/controllers/players/test_scenarios_document.py reports every top-level scenario test that no entry names, so that check fails on this head.",
+    "file": "music_assistant/controllers/players/SCENARIOS.md",
+    "line": 232
+   },
+   {
+    "ids": [
+     "C2"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The private helper _start_flow sits above the tests and has a multi-line docstring with parameters, while the repository's instructions put private functions at the bottom of the file. This is style only and doesn't affect behaviour.",
+    "file": "tests/controllers/player_queues/test_detached_player_audio.py",
+    "line": 35
+   }
+  ],
+  "spec": [
+   {
+    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now; the trigger in `App.vue` routes here instead of `/settings`.",
+    "status": "not-applicable",
+    "evidence": "Frontend work. The PR only names backlog#123 as the example in the template's HTML comment; its related issue is support#7657."
+   },
+   {
+    "requirement": "The page renders the current step inline with back, next, skip and progress, without `KeepAlive`; `?step=` deep-links a step.",
+    "status": "not-applicable",
+    "evidence": "Frontend work that this server bugfix doesn't cover."
+   },
+   {
+    "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, which hands over to `SetupFlowDialog`; at most one dialog is open on top of the page.",
+    "status": "not-applicable",
+    "evidence": "Frontend work that this server bugfix doesn't cover."
+   },
+   {
+    "requirement": "shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
+    "status": "not-applicable",
+    "evidence": "Frontend work that this server bugfix doesn't cover."
+   }
+  ],
+  "human_points": [
+   {
+    "point": "The check for a device that still fetches its stream doesn't count HLS streams, so a provider reload can release their audio.",
+    "raised_by": [
+     "review-5060705501"
+    ],
+    "settled_by": [
+     "review-5061485043"
+    ],
+    "status": "waived"
+   },
+   {
+    "point": "The players README has to say that the queue keeps its audio when the provider unloads while the speaker still has a stream request open.",
+    "raised_by": [
+     "review-5060705506"
+    ],
+    "settled_by": [],
+    "status": "addressed"
+   },
+   {
+    "point": "The audio processing details were cleared before the decision to keep the stream, so they went missing for a stream that plays on.",
+    "raised_by": [
+     "review-5061086026"
+    ],
+    "settled_by": [],
+    "status": "addressed"
+   },
+   {
+    "point": "HLS playlist and segment requests get a 404 while the playback protocol is disconnected, so HLS playback can stop during a longer reload.",
+    "raised_by": [
+     "review-5061086030"
+    ],
+    "settled_by": [
+     "review-5061485043"
+    ],
+    "status": "waived"
+   }
+  ],
+  "hardware": {
+   "needed": true,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! The fix keeps playback going when the speaker is still fetching audio and releases the stream right away when the speaker is gone. One documentation check still fails.\n\nBoth earlier fixes are in place: audio processing details now stay with the stream while it plays on, and the players README explains when the queue keeps its audio.\n\n**Requested changes**\n\n1. [PROBLEM] The scenario documentation check fails because the new test for audio processing details isn't listed (see the comment on `SCENARIOS.md`).\n\nReply here if you'd like the technical details on any of these.",
+  "inline": [
+   {
+    "file": "music_assistant/controllers/players/SCENARIOS.md",
+    "line": 232,
+    "body": "[PROBLEM] The new test for keeping audio processing details with the stream isn't listed under any scenario. The documentation check requires each scenario test to appear exactly once, so it fails. Add the new test to the \u201cProven by\u201d list for AWAY-37 alongside the existing test.",
+    "suggestion": "- Proven by:\n  - `test_attach_detach.py::test_audio_is_kept_only_for_a_device_that_still_fetches_it`\n  - `test_attach_detach.py::test_the_processing_details_of_a_queue_go_with_its_audio`"
+   }
+  ],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "speaker connected through Home Assistant",
+   "bugfix": true,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "",
+    "draft": null
+   }
+  },
+  "summary": "The fix itself holds up. One problem remains: the new scenario test is missing from SCENARIOS.md, which fails the check that keeps that document in step."
+ },
+ "request_id": "server-9445-issue-8097222465",
+ "seconds": 52.679033292999975,
+ "credits": 43.77894
+}
