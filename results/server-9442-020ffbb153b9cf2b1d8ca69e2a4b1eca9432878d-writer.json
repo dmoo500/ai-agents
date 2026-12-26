@@ -2,7 +2,7 @@
  "status": "ok",
  "model": "gpt-6.3-astra",
  "head_sha": "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d",
- "request_id": "server-9442-refresh-020ffbb153b9-2612261309",
- "seconds": 10.932496597000068,
- "credits": 12.20708
+ "request_id": "server-9442-refresh-020ffbb153b9-2612261332",
+ "seconds": 8.349421313999983,
+ "credits": 10.63416
 }
