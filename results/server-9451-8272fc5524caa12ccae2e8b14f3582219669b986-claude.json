@@ -1,0 +1,37 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "8272fc5524caa12ccae2e8b14f3582219669b986",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/airplay_receiver/metadata.py",
+   "line": 309,
+   "explanation": "shairport-sync's `pbeg` and `pend` mark the begin and end of a play stream, which may not match the client's whole AirPlay 2 session. If a client closes only its stream during a long pause and keeps its connection, `pend` unpins the rate, the PTP daemon can restart, and resuming could still be silent; the files here can't settle this, and the PR's local test box is not ticked.",
+   "fix": "Log the metadata pipe while an iPhone and an Apple TV stay paused for several minutes, and check that no `pend` arrives before they disconnect. If one does, pin on a marker that covers the whole connection."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The rate keeper checks `rate_pinned` before it applies a new rate, so a receiver with `client_connected` set holds back the PTP daemon restart that a rate change causes.",
+   "file": "music_assistant/helpers/timeline_clock.py",
+   "line": 267
+  },
+  {
+   "fact": "The renamed pin callback is only registered here, and no reference to the old `_receiving_airplay2` is left in the repository.",
+   "file": "music_assistant/providers/airplay_receiver/provider.py",
+   "line": 1565
+  },
+  {
+   "fact": "A shairport-sync exit that leads to a restart clears `client_connected`, so a missing `pend` after a crash does not leave the rate pinned.",
+   "file": "music_assistant/providers/airplay_receiver/provider.py",
+   "line": 932
+  }
+ ],
+ "unread": [],
+ "summary": "The rate now stays pinned between `pbeg` and `pend`, and a shairport-sync crash clears the pin. One minor point: confirm on real devices that `pend` does not arrive during a long pause.",
+ "request_id": "server-9451-issue-8097075018",
+ "seconds": 68.70985460500003,
+ "credits": 81.35488
+}
