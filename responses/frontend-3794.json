@@ -79,5 +79,44 @@
   ],
   "blocked": [],
   "backport_applies": false
+ },
+ {
+  "request_id": "frontend-3794-issue-8096243731",
+  "attempt": 1,
+  "time": "2026-12-26T15:21:03Z",
+  "talk_at": "2026-12-26T15:18:51Z",
+  "action": "approve",
+  "requested_by": "marcelveldt",
+  "head_sha": "26bf3acd2e104111657e3506732ea8871942cf5a",
+  "comments": [
+   "issue-8096243731"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "26bf3acd2e104111657e3506732ea8871942cf5a",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "ready-to-merge",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": [],
+  "reused": [
+   "claude",
+   "grok",
+   "sage"
+  ]
  }
 ]
