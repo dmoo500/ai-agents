@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "4817cbc969d541d9c7ba9f8164fc0dc62e352513",
+ "findings": [],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The raise applies only to lossless codecs and only when every bit depth listed for the chosen sample rate is above the depth picked so far. Players that list 16 bit at that rate keep their old output, and lossy codecs stay at 16 bit.",
+   "file": "music_assistant/controllers/streams/audio.py",
+   "line": 6473
+  },
+  {
+   "fact": "item_output_format uses the same _output_format helper as get_output_format, so the size check for a WAV file sees the raised bit depth too.",
+   "file": "music_assistant/controllers/streams/audio.py",
+   "line": 2101
+  },
+  {
+   "fact": "The FLAC encoder picks its sample format from the output bit depth, so 16 bit audio raised to 24 bit is encoded as s32 without further changes.",
+   "file": "music_assistant/helpers/ffmpeg.py",
+   "line": 1050
+  },
+  {
+   "fact": "The squeezelite Sendspin bridge reads the session bit depth as an upper limit on the bits of a lossless stream, so a client that lists only 24 bit gets a limit of 24 instead of 16.",
+   "file": "music_assistant/providers/squeezelite/sendspin_bridge.py",
+   "line": 1053
+  }
+ ],
+ "unread": [],
+ "summary": "No findings: lossless audio now goes out in a bit depth the player lists, and players that list 16 bit keep their current output. The streams README describes the new behavior, and the tests cover tracks, radio, live sources, flow streams and lossy codecs.",
+ "request_id": "server-9453-issue-8098115047",
+ "seconds": 56.366860440999986,
+ "credits": 53.57602
+}
