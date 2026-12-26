@@ -789,14 +789,12 @@
    null,
    null,
    null,
-   [
-    "done"
-   ],
+   [],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T16:27:33.378612+00:00",
+  "read_at": "2026-12-26T17:22:31.291326+00:00",
   "item": {
    "pr": "frontend#3771",
    "url": "https://github.com/music-assistant/frontend/pull/3771",
@@ -811,7 +809,6 @@
    "verdict": "ready-to-merge",
    "size": "M",
    "flags": [
-    "behind",
     "first-time-contributor"
    ],
    "head_sha": "26e81e20c7565ab2166611753738b583dafa1049"
@@ -946,6 +943,25 @@
    false
   ],
   "read_at": "2026-12-26T17:21:59.398788+00:00",
+  "item": null,
+  "support": false
+ },
+ "frontend#3799": {
+  "fingerprint": [
+   "2026-12-26T17:22:07Z",
+   "004c2a52bf70c5ef27fe823e8715d8d2d5cb4121",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T17:22:31.291326+00:00",
   "item": null,
   "support": false
  },
@@ -3271,9 +3287,9 @@
  },
  "server#9457": {
   "fingerprint": [
-   "2026-12-26T17:17:19Z",
+   "2026-12-26T17:22:07Z",
    "a49571160eb654d9935f8bcc2503d6497ac61d36",
-   "eed31d05484f7f93e22c1014eefeacc933e43575",
+   "929c9b0e3845a8d9b3a26d05fccaa4348a0f10e3",
    false,
    "a49571160eb654d9935f8bcc2503d6497ac61d36",
    null,
@@ -3286,7 +3302,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:21:59.398788+00:00",
+  "read_at": "2026-12-26T17:22:31.291326+00:00",
   "item": {
    "pr": "server#9457",
    "url": "https://github.com/music-assistant/server/pull/9457",
@@ -3328,7 +3344,7 @@
   "fingerprint": [
    "2026-12-26T17:13:54Z",
    "0ce9836d76b2846d9d5231e6156d2acf4a84c315",
-   null,
+   "a2d64b1789c50404413377d64af7943373a7be8f",
    false,
    null,
    null,
@@ -3339,7 +3355,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:13:56.230239+00:00",
+  "read_at": "2026-12-26T17:22:31.291326+00:00",
   "item": null,
   "support": false
  },
