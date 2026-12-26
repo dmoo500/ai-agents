@@ -1292,7 +1292,7 @@
  {
   "request_id": "server-8894-review-5060790072",
   "attempt": 1,
-  "time": "2026-12-26T13:40:26Z",
+  "time": "2026-12-26T13:40:33Z",
   "action": "reply",
   "requested_by": "OzGav",
   "head_sha": "5a68121f347eea6063895c71d64d601c1e15974c",
@@ -1301,11 +1301,13 @@
   ],
   "writer": "ok",
   "credits": 10.474,
-  "outcome": "posting",
-  "summary": "",
+  "outcome": "done",
+  "summary": "Writer: OzGav decided to keep the existing web stream retry behaviour; acknowledged and waived the 429 point.",
   "still_open": [
-   "Not posted: @OzGav (review-5060790072): comment 5060644282, \"[PROBLEM] When someone starts an episode and the host responds with 429 (too many requests), Music Assistant treats the link as ready to play, so the player requests it again immediately. Stop there a\""
+   "Waived by @OzGav (review-5060790072): comment 5060644282, \"[PROBLEM] When someone starts an episode and the host responds with 429 (too many requests), Music Assistant treats the link as ready to play, so the player requests it again immediately. Stop there a\""
   ],
-  "posted": []
+  "posted": [
+   "https://github.com/music-assistant/server/pull/8894#discussion_r5060800608"
+  ]
  }
 ]
