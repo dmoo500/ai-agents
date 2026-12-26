@@ -988,6 +988,25 @@
   },
   "support": false
  },
+ "frontend#3800": {
+  "fingerprint": [
+   "2026-12-26T18:03:01Z",
+   "c61947949e9e7a495ca1b524c82720c8152aa9f3",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T18:03:25.822126+00:00",
+  "item": null,
+  "support": false
+ },
  "local-audio-addon#69": {
   "fingerprint": [
    "2026-12-19T01:35:02Z",
@@ -3153,7 +3172,7 @@
   "fingerprint": [
    "2026-12-26T18:01:04Z",
    "4817cbc969d541d9c7ba9f8164fc0dc62e352513",
-   "d7e6247778954cd8e7ad213ee3da1b59b3b7078d",
+   "f688d707aa7efb61e324ed3dd09bd2b6c86b090e",
    false,
    "4817cbc969d541d9c7ba9f8164fc0dc62e352513",
    null,
@@ -3164,7 +3183,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T18:01:43.216696+00:00",
+  "read_at": "2026-12-26T18:03:25.822126+00:00",
   "item": {
    "pr": "server#9453",
    "url": "https://github.com/music-assistant/server/pull/9453",
@@ -3242,7 +3261,7 @@
  },
  "server#9460": {
   "fingerprint": [
-   "2026-12-26T18:02:09Z",
+   "2026-12-26T18:02:34Z",
    "8a1d56e85990cb7a942cd493e6651411f6967e53",
    "146074e19abc6fab216990474a7ef031fad805f4",
    false,
@@ -3255,7 +3274,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T18:02:16.941687+00:00",
+  "read_at": "2026-12-26T18:03:25.822126+00:00",
   "item": null,
   "support": true
  },
