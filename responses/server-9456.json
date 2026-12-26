@@ -42,5 +42,45 @@
    "tests/integration/test_managed_pool_e2e.py is outside providers"
   ],
   "backport_applies": true
+ },
+ {
+  "request_id": "server-9456-issue-8098842691",
+  "attempt": 1,
+  "time": "2026-12-26T17:24:40Z",
+  "talk_at": "2026-12-26T17:22:12Z",
+  "action": "approve",
+  "requested_by": "marcelveldt",
+  "head_sha": "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d",
+  "comments": [
+   "issue-8098842691"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "ready-to-merge",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": [],
+  "reused": [
+   "claude",
+   "grok",
+   "sage"
+  ]
  }
 ]
