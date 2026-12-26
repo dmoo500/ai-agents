@@ -51,12 +51,12 @@
  },
  {
   "request_id": "frontend-3797-issue-8098828058",
-  "attempt": 2,
-  "time": "2026-12-26T17:32:23Z",
-  "talk_at": "2026-12-26T17:29:54Z",
+  "attempt": 3,
+  "time": "2026-12-26T17:40:12Z",
+  "talk_at": "2026-12-26T17:38:02Z",
   "action": "review",
   "requested_by": "marcelveldt",
-  "head_sha": "4c552655c308ccce6ab74e58693dfe74de11c260",
+  "head_sha": "0d2177bb4078ce0377f0e9c937053cd6e2ac60e6",
   "comments": [
    "issue-8098828058"
   ],
@@ -67,14 +67,14 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": "4c552655c308ccce6ab74e58693dfe74de11c260",
+   "full_head": "0d2177bb4078ce0377f0e9c937053cd6e2ac60e6",
    "mode": "full"
   },
   "still_open": [],
   "verdict": "ready-to-merge",
   "posted": [],
   "said": {},
-  "outcome": "moved",
+  "outcome": "posting",
   "memory": [],
   "read_all": true,
   "hardware": {
@@ -86,8 +86,7 @@
    "claude",
    "grok",
    "sage"
-  ],
-  "backport_applies": false
+  ]
  },
  {
   "request_id": "frontend-3797-issue-8098865918",
