@@ -1,0 +1,17 @@
+[
+ {
+  "request_id": "support-7695-new-080168aa33ca",
+  "issue": 7695,
+  "attempt": 1,
+  "time": "2026-12-26T15:14:38Z",
+  "outcome": "posting",
+  "verdict": "NEEDS_HARDWARE_TEST",
+  "posted": [],
+  "labels": {
+   "added": [],
+   "removed": []
+  },
+  "summary": "Roku Ultra pairs but stays off and cannot play. Explained app-based power state and requested a manual app launch and playback test.",
+  "credits": 37.9728
+ }
+]
