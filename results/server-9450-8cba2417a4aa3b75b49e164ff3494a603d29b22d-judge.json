@@ -1,0 +1,110 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "8cba2417a4aa3b75b49e164ff3494a603d29b22d",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "A1",
+     "B1",
+     "C1"
+    ],
+    "decision": "confirmed",
+    "severity": "problem",
+    "reason": "get_auth_callback_base returns the remote app address before it checks https_only, and Google's public issuer supports the remote app. So 'every sign-in returns to that one' is wrong for Google and contradicts the paragraph this PR rewrote just above it.",
+    "file": "music_assistant/providers/oidc/README.md",
+    "line": 106
+   },
+   {
+    "ids": [
+     "A2"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "The troubleshooting entry names only a secure address for linking in the profile, while the updated text at lines 58-60 also names the remote app. The advice still works, it is only incomplete.",
+    "file": "music_assistant/providers/oidc/README.md",
+    "line": 188
+   }
+  ],
+  "spec": [
+   {
+    "requirement": "backlog#188: `https://app.music-assistant.io/auth/callback/` listed everywhere a callback URL is shown (the README part is this PR).",
+    "status": "met",
+    "evidence": "music_assistant/providers/oidc/README.md:97 and :172, music_assistant/controllers/webserver/README.md:325; the setup flow already lists it for a public issuer at music_assistant/providers/oidc/setup_flow.py:488"
+   },
+   {
+    "requirement": "backlog#188: the remote app gets a page an identity provider can return to, which hands the result to the open app window and never redirects to an address taken from the URL.",
+    "status": "not-applicable",
+    "evidence": "This PR only changes two READMEs; the page is built in the portal repository."
+   },
+   {
+    "requirement": "backlog#188: `auth/callback/` static page in the portal repo, with BroadcastChannel and ack, opener, native `n.` forward, the pending record's return path and fallback to the portal root.",
+    "status": "not-applicable",
+    "evidence": "Belongs to the portal repository, not to this documentation PR."
+   },
+   {
+    "requirement": "backlog#188: verify the portal root forwarding.",
+    "status": "not-applicable",
+    "evidence": "Already ticked in the backlog item and not part of this PR."
+   },
+   {
+    "requirement": "backlog#188: frontend remote completion over the data channel after the reconnect; the login page and the profile offer every method that can return to the remote app.",
+    "status": "not-applicable",
+    "evidence": "The backlog item assigns this to frontend#3794."
+   },
+   {
+    "requirement": "backlog#123: route `onboarding` at `/onboarding`, with the trigger in `App.vue` routing there.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only in the example text of the PR template; this PR does not cover it."
+   },
+   {
+    "requirement": "backlog#123: the page renders the current step inline with back, next, skip and progress, and `?step=` deep-links a step.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only in the example text of the PR template; this PR does not cover it."
+   },
+   {
+    "requirement": "backlog#123: a step that adds a provider opens the existing `AddProviderDialog`, with at most one dialog open on top of the page.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only in the example text of the PR template; this PR does not cover it."
+   },
+   {
+    "requirement": "backlog#123: shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
+    "status": "not-applicable",
+    "evidence": "backlog#123 appears only in the example text of the PR template; this PR does not cover it."
+   }
+  ],
+  "human_points": [],
+  "hardware": {
+   "needed": false,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! The README updates cover the documentation part of backlog#188 and match how remote sign-in works, apart from one sentence about Google.\n\n**Requested changes**\n\n1. [PROBLEM] The Google instructions still say every sign-in returns to the External URL (see the comment on `music_assistant/providers/oidc/README.md`).\n\nReply here if you'd like the technical details on any of these.",
+  "inline": [
+   {
+    "file": "music_assistant/providers/oidc/README.md",
+    "line": 105,
+    "body": "[PROBLEM] Line 106 says every Google sign-in returns to the External URL, but when someone signs in with Google from the remote app, they return to `https://app.music-assistant.io/auth/callback/` instead. Make it clear that the External URL applies only to sign-ins that don't return to the remote app, and that users must register the remote app address with Google too.",
+    "suggestion": null
+   }
+  ],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "",
+   "bugfix": false,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "The README part of backlog#188: the webserver and OpenID Connect READMEs name the remote app callback address and describe signing in from the remote app for every method that supports it.",
+    "draft": null
+   }
+  },
+  "summary": "One problem: the Google paragraph in the OpenID Connect README contradicts the new remote app text. The README part of backlog#188 is met."
+ },
+ "request_id": "server-9450-issue-8096106326",
+ "seconds": 57.961739815000016,
+ "credits": 37.73714
+}
