@@ -1,5 +1,20 @@
 {
- "pushes": {},
+ "pushes": {
+  "server-9341-push-9d289c1be6c5": {
+   "repo": "server",
+   "pr": 9341,
+   "action": "push",
+   "head_sha": "9d289c1be6c57c540a0c1064a6ff97e8fd2d659b",
+   "requested_by": "",
+   "comments": [],
+   "status": "pending",
+   "attempt": 0,
+   "queued_at": "2026-12-26T17:08:06.769841+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0
+  }
+ },
  "starts": [
   {
    "key": "frontend#3794",
@@ -5640,10 +5655,6 @@
  "held": {
   "server#8261": [
    "retry incomplete review"
-  ],
-  "server#9433": [
-   "approve requested",
-   "reporter replied on support#7549"
   ]
  },
  "fired_at": "2026-12-15T15:44:25.420088+00:00",
