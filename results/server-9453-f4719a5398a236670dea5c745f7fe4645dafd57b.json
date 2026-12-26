@@ -1,0 +1,16 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "f4719a5398a236670dea5c745f7fe4645dafd57b",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/streams/audio.py",
+   "line": 6473,
+   "explanation": "The streams README describes reducing audio to the player's maximum supported bit depth but omits the new minimum-depth behavior. Update its Stream Entry Points section to explain that lossless output also widens to the lowest supported depth for the selected sample rate when necessary."
+  }
+ ],
+ "request_id": "server-9453-issue-8097752025",
+ "seconds": 20.226529571000015,
+ "credits": 168.97712
+}
