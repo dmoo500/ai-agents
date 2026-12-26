@@ -949,11 +949,11 @@
  },
  "frontend#3798": {
   "fingerprint": [
-   "2026-12-26T17:13:37Z",
+   "2026-12-26T17:14:01Z",
    "70ef92a5f3ded4bbd4cd97a793c66929fdc3f12a",
    "0e31ab3fb051a9ce66c7ee1facc4d99fdb6d4b28",
    false,
-   null,
+   "70ef92a5f3ded4bbd4cd97a793c66929fdc3f12a",
    null,
    null,
    null,
@@ -962,7 +962,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:13:56.230239+00:00",
+  "read_at": "2026-12-26T17:14:37.214648+00:00",
   "item": {
    "pr": "frontend#3798",
    "url": "https://github.com/music-assistant/frontend/pull/3798",
@@ -2025,7 +2025,7 @@
  },
  "server#6805": {
   "fingerprint": [
-   "2026-12-26T16:56:29Z",
+   "2026-12-26T17:14:30Z",
    "65638e273dbb5e18fd56ff94351cbddfdc043a48",
    "b62a255a15a6551c6c0f03206a6b94ed31753ecc",
    false,
@@ -2038,7 +2038,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:56:50.563912+00:00",
+  "read_at": "2026-12-26T17:14:37.214648+00:00",
   "item": null,
   "support": false
  },
