@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "5ae0d4e400e59e485ae6593ae12976d38e782cb7",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/ai/controller.py",
+   "line": 145,
+   "explanation": "The background gate consumes both rate-limit slots before checking whether the engine still exists. If a plugin is disabled while several requests are queued, those requests can consume another minute's quota and keep subsequent requests waiting even though no engine calls are made."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/smart_playlist/__init__.py",
+   "line": 290,
+   "explanation": "The new unload loop walks every smart playlist without yielding to the event loop, contrary to the repository's cooperative iteration requirement. Iterate over a snapshot and yield per item so a large collection cannot stall playback."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/playlist_metadata/ai.py",
+   "line": 1250,
+   "explanation": "The expanded private `_write_description` docstring adds a parameter list instead of keeping the existing one-line description, contrary to the private-method documentation guideline."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/playlist_metadata/ai.py",
+   "line": 1319,
+   "explanation": "Keep the private `_concept` docstring to one line rather than expanding it with a parameter list."
+  }
+ ],
+ "request_id": "server-9449-issue-8097212975",
+ "seconds": 23.70174952100001,
+ "credits": 48.8616
+}
