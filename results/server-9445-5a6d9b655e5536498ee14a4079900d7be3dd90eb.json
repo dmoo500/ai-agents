@@ -1,10 +1,22 @@
 {
- "status": "failed",
+ "status": "ok",
  "model": "gpt-6.3-astra",
  "head_sha": "5a6d9b655e5536498ee14a4079900d7be3dd90eb",
- "error": "exit",
- "findings": [],
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/streams/controller.py",
+   "line": 900,
+   "explanation": "Keeping an HLS stream alive does not let the speaker fetch its remaining segments during a provider reload: both HTTP routes call `_resolve_queue_request`, which returns 404 once the output protocol is detached. Serve requests for an already established HLS session while its provider is away, and test fetching the next segment during the detach."
+  },
+  {
+   "severity": "minor",
+   "file": "tests/controllers/player_queues/test_detached_player_audio.py",
+   "line": 35,
+   "explanation": "Move `_start_flow` below the public tests and shorten its docstring to one line without parameter descriptions, following the private-helper style guidelines."
+  }
+ ],
  "request_id": "server-9445-issue-8095421380",
- "seconds": 22.84132264600001,
- "credits": 556.72516
+ "seconds": 25.048994452000002,
+ "credits": 257.86136
 }
