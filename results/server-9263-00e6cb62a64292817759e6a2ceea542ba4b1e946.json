@@ -1,0 +1,40 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "00e6cb62a64292817759e6a2ceea542ba4b1e946",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/providers/lrclib/__init__.py",
+   "line": 128,
+   "explanation": "The provider still only requests `/get` and requires the Lyricsfile document to be embedded in that response. When LRCLIB advertises `hasWordSync` without returning the document inline, word lyrics are silently skipped; fetch the advertised Lyricsfile through the existing throttled, cached request path."
+  },
+  {
+   "severity": "critical",
+   "file": "music_assistant/helpers/lyrics.py",
+   "line": 215,
+   "explanation": "Rounding the shifted timestamp to the original tag's precision loses fractional offsets. For example, `[offset:+500]` followed by `[00:12]Hello` produces `[00:12]Hello` instead of `[00:11.500]Hello`, leaving line and word timings inconsistent."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/lrclib/lyricsfile.py",
+   "line": 71,
+   "explanation": "A malformed but valid YAML document containing a numeric `words` field raises TypeError during iteration, discarding even the usable synchronized lyrics returned alongside it. Validate that `words` is a list before iterating, as the parser already does for `lines`."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/lrclib/lyricsfile.py",
+   "line": 86,
+   "explanation": "The parser returns a word-level document even when no line contains any timed words. This makes `TrackLyrics.has_timed` stop further lookups for an untimed document and can suppress the plain-lyrics fallback; require at least one usable word timing."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/helpers/lyrics.py",
+   "line": 103,
+   "explanation": "The docstring says only the first line timestamp is retained, but the implementation and repeat test expand every timestamp and shift the word timings. Document the actual behavior."
+  }
+ ],
+ "request_id": "server-9263-push-00e6cb62a642",
+ "seconds": 30.190397970999996,
+ "credits": 58.00388
+}
