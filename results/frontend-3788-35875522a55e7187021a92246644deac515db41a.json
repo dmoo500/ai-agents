@@ -1,0 +1,22 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "35875522a55e7187021a92246644deac515db41a",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "src/composables/useLinkSignIn.ts",
+   "line": 115,
+   "explanation": "Failed account links still go through `showFailure`, which displays a transient toast rather than the promised alert above the sign-in buttons. Both startup and completion failures need persistent feedback alongside the linking methods."
+  },
+  {
+   "severity": "minor",
+   "file": "src/views/Login.vue",
+   "line": 229,
+   "explanation": "The new template comment restates what the conditional error alert and the immediately following sign-in buttons already make clear."
+  }
+ ],
+ "request_id": "frontend-3788-issue-8094265876",
+ "seconds": 22.629038619,
+ "credits": 153.49264
+}
