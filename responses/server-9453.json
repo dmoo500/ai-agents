@@ -120,7 +120,7 @@
  {
   "request_id": "server-9453-issue-8099636746",
   "attempt": 1,
-  "time": "2026-12-26T18:04:14Z",
+  "time": "2026-12-26T18:04:20Z",
   "talk_at": "2026-12-26T18:01:56Z",
   "action": "approve",
   "requested_by": "marcelveldt",
@@ -140,9 +140,13 @@
   },
   "still_open": [],
   "verdict": "ready-to-merge",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9453#pullrequestreview-6516220675"
+  ],
+  "said": {
+   "approval": []
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -155,6 +159,9 @@
    "claude",
    "grok",
    "sage"
-  ]
+  ],
+  "blocked": [],
+  "backport_applies": true,
+  "context": "af5cd724148e43ab73776e861198b9f492939bcb50f6b55284a6acd25ed3d332"
  }
 ]
