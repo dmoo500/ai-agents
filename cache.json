@@ -271,7 +271,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:07:56.219599+00:00",
+  "read_at": "2026-12-26T17:08:35.226365+00:00",
   "item": {
    "pr": "frontend#3180",
    "url": "https://github.com/music-assistant/frontend/pull/3180",
@@ -347,7 +347,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:07:56.219599+00:00",
+  "read_at": "2026-12-26T17:08:35.226365+00:00",
   "item": {
    "pr": "frontend#3553",
    "url": "https://github.com/music-assistant/frontend/pull/3553",
@@ -362,6 +362,7 @@
    "verdict": "almost-ready",
    "size": "S",
    "flags": [
+    "behind",
     "first-time-contributor"
    ],
    "head_sha": "528982e1fd391776ef53b7c42d47091982599284"
@@ -1145,7 +1146,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:07:56.219599+00:00",
+  "read_at": "2026-12-26T17:08:35.226365+00:00",
   "item": {
    "pr": "mobile-app#1619",
    "url": "https://github.com/music-assistant/mobile-app/pull/1619",
@@ -1181,7 +1182,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:07:56.219599+00:00",
+  "read_at": "2026-12-26T17:08:35.226365+00:00",
   "item": {
    "pr": "mobile-app#1620",
    "url": "https://github.com/music-assistant/mobile-app/pull/1620",
@@ -1215,7 +1216,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:07:56.219599+00:00",
+  "read_at": "2026-12-26T17:08:35.226365+00:00",
   "item": {
    "pr": "mobile-app#1621",
    "url": "https://github.com/music-assistant/mobile-app/pull/1621",
@@ -1249,7 +1250,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:07:56.219599+00:00",
+  "read_at": "2026-12-26T17:08:35.226365+00:00",
   "item": {
    "pr": "mobile-app#1622",
    "url": "https://github.com/music-assistant/mobile-app/pull/1622",
@@ -1701,7 +1702,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:07:56.219599+00:00",
+  "read_at": "2026-12-26T17:08:35.226365+00:00",
   "item": {
    "pr": "mobile-app#1635",
    "url": "https://github.com/music-assistant/mobile-app/pull/1635",
@@ -1951,7 +1952,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:07:56.219599+00:00",
+  "read_at": "2026-12-26T17:08:35.226365+00:00",
   "item": {
    "pr": "models#538",
    "url": "https://github.com/music-assistant/models/pull/538",
@@ -2997,22 +2998,20 @@
  },
  "server#9341": {
   "fingerprint": [
-   "2026-12-26T16:43:29Z",
-   "695809ecd0b52183c08829c770c6c78d91364f50",
+   "2026-12-26T17:04:50Z",
+   "9d289c1be6c57c540a0c1064a6ff97e8fd2d659b",
    "dfda526d458c39d63d19b8318b1d6cf52af401e1",
    false,
    null,
    null,
    null,
    null,
-   [
-    "done"
-   ],
+   [],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T16:44:05.432357+00:00",
+  "read_at": "2026-12-26T17:08:35.226365+00:00",
   "item": null,
   "support": false
  },
@@ -3084,74 +3083,6 @@
   },
   "support": false
  },
- "server#9430": {
-  "fingerprint": [
-   "2026-12-26T16:47:38Z",
-   "6f9eddf539f5c57030de94f3e8a6e749bbdf7201",
-   "a2c143dce9b12b6e856469cbb48213d9247534fe",
-   false,
-   "6f9eddf539f5c57030de94f3e8a6e749bbdf7201",
-   null,
-   null,
-   null,
-   [],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T16:51:43.790702+00:00",
-  "item": {
-   "pr": "server#9430",
-   "url": "https://github.com/music-assistant/server/pull/9430",
-   "untrusted_title": "Keep the queue on the playing track when Home Assistant restarts",
-   "author": "marcelveldt",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "admins"
-   ],
-   "since": "2026-12-26T16:47:38+00:00",
-   "verdict": "ready-to-merge",
-   "size": "M",
-   "flags": [],
-   "head_sha": "6f9eddf539f5c57030de94f3e8a6e749bbdf7201"
-  },
-  "support": true
- },
- "server#9433": {
-  "fingerprint": [
-   "2026-12-26T16:41:41Z",
-   "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
-   "85b803934186587de7fa70de944fb748a9d053b5",
-   false,
-   "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
-   null,
-   null,
-   null,
-   [],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T16:43:29.178088+00:00",
-  "item": {
-   "pr": "server#9433",
-   "url": "https://github.com/music-assistant/server/pull/9433",
-   "untrusted_title": "Keep the Spotify app's volume in step when you change one speaker of a group",
-   "author": "marcelveldt",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "admins"
-   ],
-   "since": "2026-12-26T16:41:41+00:00",
-   "verdict": "ready-to-merge",
-   "size": "M",
-   "flags": [],
-   "head_sha": "c911671b97a7a15a4ddb27748666cb4d7f57aa4f"
-  },
-  "support": true
- },
  "server#9441": {
   "fingerprint": [
    "2026-12-26T07:19:26Z",
@@ -3194,7 +3125,7 @@
  },
  "server#9445": {
   "fingerprint": [
-   "2026-12-26T16:59:54Z",
+   "2026-12-26T17:07:17Z",
    "49398404b5e977b3c1196519f73646f979435333",
    "e5127a70c2ebd4e79cc54a20c5a2890909cd49f8",
    false,
@@ -3207,7 +3138,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:01:09.626952+00:00",
+  "read_at": "2026-12-26T17:08:35.226365+00:00",
   "item": null,
   "support": true
  },
@@ -3247,40 +3178,6 @@
   ],
   "read_at": "2026-12-26T16:12:25.029636+00:00",
   "item": null,
-  "support": false
- },
- "server#9451": {
-  "fingerprint": [
-   "2026-12-26T16:43:15Z",
-   "8272fc5524caa12ccae2e8b14f3582219669b986",
-   "1684f33f6349286638196bfa32ebf5fd1d4fda64",
-   false,
-   "8272fc5524caa12ccae2e8b14f3582219669b986",
-   null,
-   null,
-   null,
-   [],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T16:49:05.025928+00:00",
-  "item": {
-   "pr": "server#9451",
-   "url": "https://github.com/music-assistant/server/pull/9451",
-   "untrusted_title": "Fix silence after a long pause when receiving AirPlay 2",
-   "author": "marcelveldt",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T16:43:15+00:00",
-   "verdict": "ready-to-merge",
-   "size": "M",
-   "flags": [],
-   "head_sha": "8272fc5524caa12ccae2e8b14f3582219669b986"
-  },
   "support": false
  },
  "server#9452": {
@@ -3323,9 +3220,9 @@
  },
  "server#9454": {
   "fingerprint": [
-   "2026-12-26T16:55:52Z",
+   "2026-12-26T17:04:55Z",
    "16220b53978b8b5e270574e61b7ef6d65a93bcae",
-   "975fa246ef1a2b848bbcaf2c17c01a8a273578b9",
+   "b9778a9bd27a41927b6af8e937445feb62d0567c",
    false,
    null,
    null,
@@ -3336,7 +3233,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:56:50.563912+00:00",
+  "read_at": "2026-12-26T17:08:35.226365+00:00",
   "item": null,
   "support": false
  },
@@ -3378,8 +3275,27 @@
  },
  "server#9456": {
   "fingerprint": [
-   "2026-12-26T16:58:18Z",
+   "2026-12-26T17:04:20Z",
    "f2d2fcb62bb84e0b625626ca2a23fd61e022fb2d",
+   "5ee34bff5f27329948356d079ce6cf49f208c0ae",
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T17:08:35.226365+00:00",
+  "item": null,
+  "support": true
+ },
+ "server#9457": {
+  "fingerprint": [
+   "2026-12-26T17:07:54Z",
+   "ab798b2d8c1ba91f8d384b31918ba17ff8f69270",
    null,
    false,
    null,
@@ -3391,9 +3307,9 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:58:33.215941+00:00",
+  "read_at": "2026-12-26T17:08:35.226365+00:00",
   "item": null,
-  "support": true
+  "support": false
  },
  "support#6763": {
   "fingerprint": [
