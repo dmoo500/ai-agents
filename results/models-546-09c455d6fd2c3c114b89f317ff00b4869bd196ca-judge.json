@@ -10,41 +10,36 @@
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The comment on password_login_enabled mostly repeats the field name, and the one on can_disable_password_login adds only that it applies right now. This is optional comment cleanup with no effect on behaviour.",
+    "reason": "The comment on password_login_enabled mostly repeats the field name. The one on can_disable_password_login adds only that it describes the current state. This is optional comment cleanup with no effect on behavior.",
     "file": "music_assistant_models/auth.py",
     "line": 204
    }
   ],
   "spec": [
    {
-    "requirement": "Policy: a model for `auth/policy` and `auth/policy/update` (the part this PR covers).",
+    "requirement": "Policy: a model for the sign-in policy that `auth/policy` and `auth/policy/update` read and change (the part this PR covers).",
     "status": "met",
-    "evidence": "music_assistant_models/auth.py:201 holds both settings, whether password sign-in can be switched off, and the reason why not; tests/test_auth.py:86 covers the defaults and round trip."
+    "evidence": "music_assistant_models/auth.py:201 defines the two settings and the two guard fields; tests/test_auth.py:86 covers the defaults and the round trip."
    },
    {
     "requirement": "Policy: the `auth/policy` and `auth/policy/update` commands, guard, fail-open and admins-only break-glass in the builtin provider.",
     "status": "not-applicable",
-    "evidence": "Server work; the PR description says it only adds the model."
+    "evidence": "Server behavior; this PR adds only the shared model."
    },
    {
-    "requirement": "Accounts get an e-mail and a list of linked identities; an identity attaches by issuer and subject, verified e-mail or explicit link, never by username.",
+    "requirement": "Accounts get an e-mail and linked identities, which attach by issuer and subject, verified e-mail or explicit link, never by username.",
     "status": "not-applicable",
-    "evidence": "Outside this PR, which only adds the policy model."
-   },
-   {
-    "requirement": "Admins can create an account without a password and switch password sign-in off once an admin has a linked identity.",
-    "status": "not-applicable",
-    "evidence": "Enforced in the server; this PR only adds the model that carries the policy."
+    "evidence": "Outside this PR, which adds only the sign-in policy model."
    },
    {
     "requirement": "auth.db v7: `users.email`, `user_identities`, delete and prune lists, idempotent migration.",
     "status": "not-applicable",
-    "evidence": "Server work, ticked in the backlog item as server#9366."
+    "evidence": "Server work, listed in the backlog item as done in server#9366."
    },
    {
-    "requirement": "`resolve_federated_user`: subject, explicit link, verified e-mail, account creation with default role and group mapping, valid generated usernames.",
+    "requirement": "`resolve_federated_user`: subject, explicit link, verified e-mail, and account creation with the default role and group mapping.",
     "status": "not-applicable",
-    "evidence": "Server work, ticked in the backlog item as server#9366."
+    "evidence": "Server work, listed in the backlog item as done in server#9366."
    },
    {
     "requirement": "`auth/user/create` without a password, `has_password`, `login_methods` on `auth/users`, e-mail editable by admins only.",
@@ -54,7 +49,7 @@
    {
     "requirement": "`auth/user/identities` and `auth/user/identity/unlink` with the last-method guard; old command names kept as aliases.",
     "status": "not-applicable",
-    "evidence": "Server work, ticked in the backlog item as server#9416."
+    "evidence": "Server work, listed in the backlog item as done in server#9416."
    },
    {
     "requirement": "A self password change asks the current password.",
@@ -64,17 +59,17 @@
    {
     "requirement": "`auth/signin_methods` plus an update event; `auth/providers` gains name and icon.",
     "status": "not-applicable",
-    "evidence": "Outside this PR, which only adds the policy model."
+    "evidence": "Outside this PR, which adds only the sign-in policy model."
    },
    {
     "requirement": "Next free `API_SCHEMA_VERSION`.",
     "status": "not-applicable",
-    "evidence": "Outside this PR, which only adds the policy model to the models package."
+    "evidence": "Server work; this PR is in the models repository."
    },
    {
     "requirement": "Tests: migration from a v5 fixture run twice, linking matrix, policy.",
     "status": "not-applicable",
-    "evidence": "These cover server behaviour; the new model has its own test at tests/test_auth.py:86."
+    "evidence": "These cover server behavior; the model added here has its own test at tests/test_auth.py:86."
    }
   ],
   "human_points": [],
@@ -84,7 +79,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This looks good. The defaults are safe, and the test checks both the defaults and that the settings survive saving and loading without affecting existing models.\n\nNo changes requested. A maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good. The defaults are safe, the test checks that settings are preserved when saved and loaded, and existing models are unchanged.\n\nNo changes requested. A maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -94,13 +89,13 @@
    "breaking": false,
    "held": false,
    "board": {
-    "covers": "Adds the sign-in policy model for music-assistant/backlog#186; the server commands, guard and break-glass are not part of this PR.",
+    "covers": "Adds the shared sign-in policy model for backlog#186; the policy commands, guard and break-glass sign-in are server work outside this PR.",
     "draft": null
    }
   },
-  "summary": "The new sign-in policy model is additive, tested and covers its part of the backlog item. Only an optional comment cleanup was found, so no changes are requested."
+  "summary": "The sign-in policy model is sound and tested, and existing models are unchanged. Only one optional comment cleanup was found, so no changes are requested."
  },
- "request_id": "models-546-issue-8099109344",
- "seconds": 25.85543446300001,
- "credits": 20.41108
+ "request_id": "models-546-push-09c455d6fd2c",
+ "seconds": 26.24006981299999,
+ "credits": 22.05114
 }
