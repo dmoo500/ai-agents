@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "d07eac489f7d1b0056b68faf1cab45d91b7bbc06",
+ "findings": [],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The only production caller of on_player_detached passes the unloading flag of the detached protocol's own provider. A device lost while its provider stays loaded therefore still has its audio released at once.",
+   "file": "music_assistant/controllers/players/lifecycle.py",
+   "line": 760
+  },
+  {
+   "fact": "The provider is marked as unloading before its protocols are unregistered, so the flag is already set when the detach reads it.",
+   "file": "music_assistant/mass.py",
+   "line": 1479
+  },
+  {
+   "fact": "Only open GET requests of the current session with a live connection count as still fetching, so a request whose player closed the connection does not keep the audio.",
+   "file": "music_assistant/controllers/streams/queue_stream_requests.py",
+   "line": 491
+  },
+  {
+   "fact": "Audio that is kept but no longer read is cleared by the buffer's inactivity monitor, so a device that stops after all does not hold a stream slot indefinitely.",
+   "file": "music_assistant/controllers/streams/audio_buffer.py",
+   "line": 1215
+  }
+ ],
+ "unread": [],
+ "summary": "No open points. The queue keeps its audio and processing details when the provider unloads while the speaker still has a stream request open, and releases both at once otherwise.",
+ "request_id": "server-9445-issue-8098640477",
+ "seconds": 59.715798362000015,
+ "credits": 81.35984
+}
