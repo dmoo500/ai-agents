@@ -105,5 +105,39 @@
    "L and XL frontend PRs are never auto-approved"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "frontend-3793-issue-8095620256",
+  "attempt": 1,
+  "time": "2026-12-26T14:49:15Z",
+  "talk_at": "2026-12-26T14:44:40Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "4971b72cf90a2d7de1016d257374ffa812a6125f",
+  "comments": [
+   "issue-8095620256"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "a8884985a67348848d2ffa3c1033a8feb6485aa0",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "ready-to-merge",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
  }
 ]
