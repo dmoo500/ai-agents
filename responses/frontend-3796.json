@@ -47,7 +47,7 @@
  {
   "request_id": "frontend-3796-review-5061986955",
   "attempt": 1,
-  "time": "2026-12-26T17:53:58Z",
+  "time": "2026-12-26T17:54:05Z",
   "action": "reply",
   "requested_by": "dmoo500",
   "head_sha": "6db22a4c7552b62e72affd9e3b8e2a359c7193de",
@@ -57,9 +57,12 @@
   ],
   "writer": "ok",
   "credits": 13.373,
-  "outcome": "posting",
-  "summary": "",
+  "outcome": "done",
+  "summary": "Writer: Verified the thumbnail sizing fix in both threads. No review points remain open.",
   "still_open": [],
-  "posted": []
+  "posted": [
+   "https://github.com/music-assistant/frontend/pull/3796#discussion_r5062006923",
+   "https://github.com/music-assistant/frontend/pull/3796#discussion_r5062007014"
+  ]
  }
 ]
