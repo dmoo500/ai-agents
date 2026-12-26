@@ -6,35 +6,35 @@
   "decisions": [
    {
     "ids": [
-     "C1"
+     "B1"
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "Nothing in the code shows that a client ends its play stream while it stays connected, and the finding says it can't settle this. The author's Apple TV test points the other way: sound came back after pauses of 20 to 90 seconds, 8 of 8, and the PTP daemon stayed up as long as the Apple TV was connected. An iPhone and longer pauses were not tested, but that alone doesn't show a fault.",
+    "reason": "Speculative: nothing in the code shows that a client closes its stream while paused. The author's test on a real Apple TV had sound back after 8 of 8 pauses of 20 to 90 seconds, with the PTP daemon up as long as the Apple TV was connected. An iPhone and longer pauses were not tested, but no evidence points to a failure there.",
     "file": "music_assistant/providers/airplay_receiver/metadata.py",
     "line": 309
    }
   ],
   "spec": [
    {
-    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now; the trigger in `App.vue` routes there instead of `/settings`.",
+    "requirement": "Route `onboarding` at `/onboarding`, `requiresAdmin` for now; the trigger in `App.vue` routes here instead of `/settings`.",
     "status": "not-applicable",
-    "evidence": "backlog#123 appears only in the PR template's example comment in the description. The PR changes the AirPlay receiver in the server and states no related issue, as a follow-up to #9371."
+    "evidence": "The PR does not cover this item: backlog#123 appears only as an example in the PR template's comment, and the description says there is no related issue."
    },
    {
     "requirement": "The page renders the current step inline with back, next, skip and progress, without `KeepAlive`; `?step=` deep-links a step.",
     "status": "not-applicable",
-    "evidence": "Frontend item, linked only through the PR template's example comment; not part of this PR."
+    "evidence": "Frontend work from the template's example link; this PR only changes the AirPlay receiver in the server."
    },
    {
     "requirement": "A step that adds a provider opens the existing `AddProviderDialog`, which hands over to `SetupFlowDialog`; at most one dialog is open on top of the page.",
     "status": "not-applicable",
-    "evidence": "Frontend item, linked only through the PR template's example comment; not part of this PR."
+    "evidence": "Frontend work from the template's example link; this PR only changes the AirPlay receiver in the server."
    },
    {
     "requirement": "shadcn/Tailwind from `src/components/ui/*` only, no new Vuetify.",
     "status": "not-applicable",
-    "evidence": "Frontend item, linked only through the PR template's example comment; not part of this PR."
+    "evidence": "Frontend work from the template's example link; this PR only changes the AirPlay receiver in the server."
    }
   ],
   "human_points": [],
@@ -46,12 +46,12 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @marcelveldt! This looks good. Your Apple TV tests confirm that sound returns on both speakers after a long pause and that the clock correction waits until the last AirPlay 2 connection closes.\n\nNo changes requested. A maintainer will take it from here.",
+  "review": "Thanks @marcelveldt! This looks good. Waiting until the last AirPlay 2 client disconnects keeps the clock correction from interrupting a pause. In your Apple TV 4K tests, sound returned on both speakers after all eight pauses of 20 to 90 seconds.\n\nNo changes requested. A maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
    "author_says_untested": false,
-   "device": "Apple TV or iPhone",
+   "device": "Apple TV",
    "bugfix": true,
    "breaking": false,
    "held": false,
@@ -60,9 +60,9 @@
     "draft": null
    }
   },
-  "summary": "No changes needed: the rate correction now waits for the end of the AirPlay 2 session, and the author confirmed the fix on an Apple TV 4K with two speakers. The linked backlog item comes from the PR template's example text and doesn't apply."
+  "summary": "No changes are needed: the one minor concern raised is speculative and was rejected. The fix was confirmed on a real Apple TV."
  },
- "request_id": "server-9451-issue-8098010225",
- "seconds": 29.53434789299996,
- "credits": 31.22566
+ "request_id": "server-9451-refresh-8272fc5524ca-2612261639",
+ "seconds": 27.476650125999996,
+ "credits": 25.83524
 }
