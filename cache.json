@@ -3066,7 +3066,7 @@
  },
  "server#9442": {
   "fingerprint": [
-   "2026-12-26T13:32:35Z",
+   "2026-12-26T15:55:58Z",
    "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d",
    "1702a4e8f016f80626e1e6184e65b13a7aa3dc02",
    false,
@@ -3081,7 +3081,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:05:58.413209+00:00",
+  "read_at": "2026-12-26T15:56:26.174964+00:00",
   "item": {
    "pr": "server#9442",
    "url": "https://github.com/music-assistant/server/pull/9442",
@@ -3178,7 +3178,7 @@
  },
  "server#9450": {
   "fingerprint": [
-   "2026-12-26T15:55:19Z",
+   "2026-12-26T15:55:41Z",
    "a3c889609023fa4e36ae067c64d95cfd0997b3dc",
    "bee7d392c82024179433f27ef8c1e9bb5086739c",
    false,
@@ -3191,7 +3191,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:55:37.522415+00:00",
+  "read_at": "2026-12-26T15:56:26.174964+00:00",
   "item": null,
   "support": false
  },
