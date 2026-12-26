@@ -909,11 +909,11 @@
  },
  "frontend#3792": {
   "fingerprint": [
-   "2026-12-26T13:38:50Z",
+   "2026-12-26T13:46:19Z",
    "537aadecdb9b19aa1096a561afa5849e9d3754ea",
    "ed63667bafe17896710c6a3642f8f1588eff6f5a",
    false,
-   null,
+   "537aadecdb9b19aa1096a561afa5849e9d3754ea",
    null,
    null,
    null,
@@ -922,8 +922,23 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:39:55.693735+00:00",
-  "item": null,
+  "read_at": "2026-12-26T13:46:56.481351+00:00",
+  "item": {
+   "pr": "frontend#3792",
+   "url": "https://github.com/music-assistant/frontend/pull/3792",
+   "untrusted_title": "Ask for your current password when you change it on your profile",
+   "author": "marcelveldt",
+   "needs": "address-feedback",
+   "why": "A maintainer's own PR has feedback to work on.",
+   "who": [
+    "marcelveldt"
+   ],
+   "since": "2026-12-26T13:46:19+00:00",
+   "verdict": "almost-ready",
+   "size": "L",
+   "flags": [],
+   "head_sha": "537aadecdb9b19aa1096a561afa5849e9d3754ea"
+  },
   "support": false
  },
  "local-audio-addon#69": {
@@ -2572,44 +2587,6 @@
   "item": null,
   "support": false
  },
- "server#8991": {
-  "fingerprint": [
-   "2026-12-26T13:15:24Z",
-   "279e68e5a7ee3095a85ed045bee4aad00b5be4f2",
-   "5c5b4bac2e8084025651e0b5b9d73381d5929fdc",
-   false,
-   null,
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
-  "item": {
-   "pr": "server#8991",
-   "url": "https://github.com/music-assistant/server/pull/8991",
-   "untrusted_title": "Give a retagged file its own track when its recording id changed",
-   "author": "pcc0x",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "admins"
-   ],
-   "since": "2026-12-26T13:12:33+00:00",
-   "verdict": "almost-ready",
-   "size": "L",
-   "flags": [
-    "open-maintainer-point"
-   ],
-   "head_sha": "279e68e5a7ee3095a85ed045bee4aad00b5be4f2"
-  },
-  "support": false
- },
  "server#9037": {
   "fingerprint": [
    "2026-12-16T08:45:59Z",
@@ -3306,8 +3283,27 @@
  },
  "server#9447": {
   "fingerprint": [
-   "2026-12-26T13:39:08Z",
+   "2026-12-26T13:46:00Z",
    "dbac8a3d9fc0feb337ea9775f26d5e34d0c576f2",
+   "40d58e3add5d8aef6083487b059b3fd6611b6b5f",
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T13:46:56.481351+00:00",
+  "item": null,
+  "support": false
+ },
+ "server#9448": {
+  "fingerprint": [
+   "2026-12-26T13:46:02Z",
+   "f78f000362117ca7878e2dda03550d393d2beef5",
    null,
    false,
    null,
@@ -3319,7 +3315,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:39:55.693735+00:00",
+  "read_at": "2026-12-26T13:46:56.481351+00:00",
   "item": null,
   "support": false
  },
