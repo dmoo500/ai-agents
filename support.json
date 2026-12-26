@@ -962,7 +962,8 @@
    "muted": false
   }
  },
- "pending": [
+ "pending": [],
+ "started": [
   {
    "issue": 7695,
    "event": "reply",
@@ -976,32 +977,9 @@
    ],
    "requested_by": "S7T2V1oYMoKoqQPl9McG",
    "reporter": "S7T2V1oYMoKoqQPl9McG",
-   "attempt": 0,
-   "newest_at": "2026-12-26T16:07:27Z"
-  }
- ],
- "started": [
-  {
-   "issue": 7629,
-   "event": "reply",
-   "request_id": "support-7629-reply-8097132276",
-   "comments": [
-    {
-     "id": 8080464060,
-     "by": "marcelveldt",
-     "role": "maintainer"
-    },
-    {
-     "id": 8097132276,
-     "by": "MrBiek",
-     "role": "reporter"
-    }
-   ],
-   "requested_by": "MrBiek",
-   "reporter": "MrBiek",
    "attempt": 1,
-   "newest_at": "2026-12-26T15:55:28Z",
-   "at": "2026-12-26T16:07:54.501060+00:00"
+   "newest_at": "2026-12-26T16:07:27Z",
+   "at": "2026-12-26T16:11:06.127624+00:00"
   }
  ],
  "starts": [
@@ -1019,6 +997,11 @@
    "time": "2026-12-26T16:07:54.501060+00:00",
    "issue": 7629,
    "by": "mrbiek"
+  },
+  {
+   "time": "2026-12-26T16:11:06.127624+00:00",
+   "issue": 7695,
+   "by": "s7t2v1oymokoqqpl9mcg"
   }
  ],
  "closed_told": {}
