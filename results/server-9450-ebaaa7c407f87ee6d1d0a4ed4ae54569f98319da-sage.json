@@ -1,0 +1,26 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "ebaaa7c407f87ee6d1d0a4ed4ae54569f98319da",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/oidc/README.md",
+   "line": 96,
+   "explanation": "This makes the Setup section (lines 89-90) wrong: it says a test returns to the address a sign-in from the same browser returns to, but `start_sign_in_test` never passes `redirect_target=\"app\"`, so a test started in the remote app returns to the server's callback (External URL, else base URL), not to app.music-assistant.io. State that exception here or in Setup, and in the same claim about tests in the webserver README, so that a failing or passing remote test is not taken as a check of the remote app's redirect URI.",
+   "principle": "A README describes how a controller or provider works as it is now; a change that makes it wrong or incomplete updates it in the same PR.",
+   "citation_url": "https://github.com/music-assistant/server/blob/HEAD/AGENTS.md"
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/oidc/README.md",
+   "line": 188,
+   "explanation": "The troubleshooting entry for \"An administrator account has your email address\" still says to link the sign-in in the profile only on a secure address (https or localhost), while the updated text at lines 58-60 says the profile also offers linking through the remote app. Add the remote app here so the two sections agree.",
+   "principle": "A README describes how a controller or provider works as it is now; a change that makes it wrong or incomplete updates it in the same PR.",
+   "citation_url": "https://github.com/music-assistant/server/blob/HEAD/AGENTS.md"
+  }
+ ],
+ "request_id": "server-9450-issue-8096357739",
+ "seconds": 42.249585454,
+ "credits": 54.66832
+}
