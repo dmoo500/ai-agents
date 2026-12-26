@@ -3,13 +3,19 @@
   "request_id": "support-7695-new-080168aa33ca",
   "issue": 7695,
   "attempt": 1,
-  "time": "2026-12-26T15:14:38Z",
-  "outcome": "posting",
+  "time": "2026-12-26T15:14:44Z",
+  "outcome": "done",
   "verdict": "NEEDS_HARDWARE_TEST",
-  "posted": [],
+  "posted": [
+   "https://github.com/music-assistant/support/issues/7695#issuecomment-8096300878"
+  ],
   "labels": {
-   "added": [],
-   "removed": []
+   "added": [
+    "waiting-for-user"
+   ],
+   "removed": [
+    "triage"
+   ]
   },
   "summary": "Roku Ultra pairs but stays off and cannot play. Explained app-based power state and requested a manual app launch and playback test.",
   "credits": 37.9728
