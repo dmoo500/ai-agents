@@ -1,0 +1,26 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "faf500e02370572aafe9e57d789c3095ebdf2b1a",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 2202,
+   "explanation": "`auth/user/unlink_provider` still deletes a `builtin` row with no check, so an administrator without a linked identity can lose its only way to sign in, although this PR states that an administrator always keeps a password or a linked sign-in. A session with `users.manage` can also unlink its own password and then set a new one through `auth/user/update` without `current_password`, because `has_password` is then false; refuse unlinking the caller's own password here, and the last sign-in of an administrator.",
+   "principle": "A self password change asks for the current password, and unlinking has a last-method guard (accounts, linked identities and sign-in policy requirements).",
+   "citation_url": "https://github.com/music-assistant/backlog/issues/186"
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 2091,
+   "explanation": "Only a non-empty email is checked here, so `auth/user/update` with `email=\"\"` clears the address of a user that has no password and no linked identity yet. That user can then no longer be found at its first sign-in, the state `auth/user/create` refuses with `email_or_password_required`; apply the same check when the address is cleared.",
+   "principle": "An account without a password requires an email address (accounts, linked identities and sign-in policy requirements).",
+   "citation_url": "https://github.com/music-assistant/backlog/issues/186"
+  }
+ ],
+ "request_id": "server-9447-issue-8094627453",
+ "seconds": 80.7801492829999,
+ "credits": 84.10106
+}
