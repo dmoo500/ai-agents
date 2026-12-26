@@ -1,0 +1,18 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/oidc/setup_flow.py",
+   "line": 299,
+   "explanation": "`finish_linked` is chosen from the user's answer, and `session.finish()` publishes it (\"This sign-in is linked to your account\") before `link_identity()` runs. If linking then raises `AuthenticationFailed` (for example, another user linked the identity in the meantime), the error is only logged and the user has already been told it succeeded; the final step should reflect the actual link result.",
+   "principle": "MUST never silently swallow errors or anomalous data: let it propagate or raise; don't collapse failures into a bool, `None`, or a silent default.",
+   "citation_url": "https://github.com/music-assistant/server/pull/1214#discussion_r1557137671"
+  }
+ ],
+ "request_id": "server-9428-issue-8094631459",
+ "seconds": 80.84670640800002,
+ "credits": 98.60434
+}
