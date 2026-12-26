@@ -949,7 +949,7 @@
  },
  "frontend#3798": {
   "fingerprint": [
-   "2026-12-26T17:00:15Z",
+   "2026-12-26T17:13:37Z",
    "70ef92a5f3ded4bbd4cd97a793c66929fdc3f12a",
    "0e31ab3fb051a9ce66c7ee1facc4d99fdb6d4b28",
    false,
@@ -962,8 +962,23 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T17:01:09.626952+00:00",
-  "item": null,
+  "read_at": "2026-12-26T17:13:56.230239+00:00",
+  "item": {
+   "pr": "frontend#3798",
+   "url": "https://github.com/music-assistant/frontend/pull/3798",
+   "untrusted_title": "Show dialogs at their right size in Safari and the macOS app",
+   "author": "marcelveldt",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
+   "who": [
+    "maintainers"
+   ],
+   "since": "2026-12-26T17:00:17+00:00",
+   "verdict": "ready-to-merge",
+   "size": "M",
+   "flags": [],
+   "head_sha": "70ef92a5f3ded4bbd4cd97a793c66929fdc3f12a"
+  },
   "support": true
  },
  "local-audio-addon#69": {
@@ -3287,6 +3302,44 @@
    false
   ],
   "read_at": "2026-12-26T17:13:12.331228+00:00",
+  "item": null,
+  "support": false
+ },
+ "server#9458": {
+  "fingerprint": [
+   "2026-12-26T17:13:50Z",
+   "53aa015e0269f93e6e8c81b43aebc6882e20807c",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T17:13:56.230239+00:00",
+  "item": null,
+  "support": false
+ },
+ "server#9459": {
+  "fingerprint": [
+   "2026-12-26T17:13:54Z",
+   "0ce9836d76b2846d9d5231e6156d2acf4a84c315",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T17:13:56.230239+00:00",
   "item": null,
   "support": false
  },
