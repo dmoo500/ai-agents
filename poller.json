@@ -8408,28 +8408,6 @@
    "tries": 0,
    "author_review": false
   },
-  "server-9425-issue-8098229867": {
-   "repo": "server",
-   "pr": 9425,
-   "action": "reply",
-   "head_sha": "e01495b1a061397dba82b058a770cf79f35415ee",
-   "requested_by": "marcelveldt",
-   "comments": [
-    {
-     "kind": "issue",
-     "id": 8098229867,
-     "thread": null,
-     "by": "marcelveldt",
-     "role": "maintainer"
-    }
-   ],
-   "status": "started",
-   "attempt": 1,
-   "queued_at": "2026-12-26T16:50:37.737849+00:00",
-   "started_at": "2026-12-26T16:50:54.966903+00:00",
-   "moved": 0,
-   "tries": 0
-  },
   "server-9425-issue-8098230568": {
    "repo": "server",
    "pr": 9425,
