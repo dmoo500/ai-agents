@@ -1,0 +1,22 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "a8884985a67348848d2ffa3c1033a8feb6485aa0",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "src/components/users/CreateUserDialog.vue",
+   "line": 366,
+   "explanation": "The dialog retains the previous provider list while refreshing it on reopen. If the last identity provider was removed, an administrator can still select passwordless creation before the refresh completes; the selector then disappears without resetting `signInWith`, leaving the password fields hidden and no usable provider."
+  },
+  {
+   "severity": "minor",
+   "file": "src/components/users/CreateUserDialog.vue",
+   "line": 345,
+   "explanation": "The comment restates the field-reset logic without explaining why explicit revalidation is necessary. Remove it or explain the stale validation error that switching sign-in modes must clear."
+  }
+ ],
+ "request_id": "frontend-3793-issue-8095252332",
+ "seconds": 26.22982127199998,
+ "credits": 54.31004
+}
