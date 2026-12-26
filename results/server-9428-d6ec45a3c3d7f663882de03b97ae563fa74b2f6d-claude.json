@@ -1,0 +1,49 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/webserver/identities.py",
+   "line": 454,
+   "explanation": "The English text of login_role_unavailable still differs from strings.json, which adds that an administrator finds the reason in the log. A user refused on the token route or the /login page gets the shorter text with no next step, although the PR aims for the same refusal text on every route.",
+   "fix": "Use the full sentence from strings.json here and update the expected text in test_auth_provider.py."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1761,
+   "explanation": "The error page loads its styles and logo relative to the callback (`../`), but its default button leads to `/`. When the External URL has a path, such as https://example.com/ma, an expired sign-in shows a correct page whose \"Back to Music Assistant\" button opens the root of the domain instead of Music Assistant.",
+   "fix": "Default back_url to `../`, like the root of the page, and update the tests that expect `/`."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "Provider setup only keeps a finish step that the flow set itself; the session starts with \"finish\", so flows that set nothing still get the library import variant. Among the provider setup flows only the OpenID Connect one sets its own; the Sendspin ones are player flows with another finish handler.",
+   "file": "music_assistant/controllers/config/flows.py",
+   "line": 685
+  },
+  {
+   "fact": "Failed sign-ins now always carry their return_url, and the callback validates it again before it links or redirects there, so a blocked address is never used.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1728
+  },
+  {
+   "fact": "error.html is only rendered through _render_error_page, which fills every new placeholder; the existing callers for ingress and setup keep the old title, button and relative paths through the defaults.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1331
+  },
+  {
+   "fact": "from_sign_in_page defaults to False and only the /auth/authorize route sets it, so sign-ins started with the auth/authorization_url command still return to their own return_url.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1560
+  }
+ ],
+ "unread": [],
+ "summary": "No blocking problems found. Two minor points remain: one refusal text still differs between routes, and the default button on the error page ignores a path in the External URL.",
+ "request_id": "server-9428-issue-8094631459",
+ "seconds": 98.06388582699998,
+ "credits": 113.102
+}
