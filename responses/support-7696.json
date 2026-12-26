@@ -3,13 +3,20 @@
   "request_id": "support-7696-new-385013705106",
   "issue": 7696,
   "attempt": 1,
-  "time": "2026-12-26T15:50:50Z",
-  "outcome": "posting",
+  "time": "2026-12-26T15:50:57Z",
+  "outcome": "done",
   "verdict": "NEEDS_DECISION",
-  "posted": [],
+  "posted": [
+   "https://github.com/music-assistant/support/issues/7696#issuecomment-8097042585"
+  ],
   "labels": {
-   "added": [],
-   "removed": []
+   "added": [
+    "dlna",
+    "needs-attention"
+   ],
+   "removed": [
+    "triage"
+   ]
   },
   "summary": "Reported DLNA bit-depth regression since 2.11. Explained the playback-quality changes and possible source-depth cap; flagged whether explicit 24-bit-only selections should take precedence for maintainer review.",
   "credits": 86.13248
