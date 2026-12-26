@@ -150,7 +150,7 @@
  {
   "request_id": "server-6805-push-65638e273dbb",
   "attempt": 1,
-  "time": "2026-12-26T17:20:14Z",
+  "time": "2026-12-26T17:20:16Z",
   "talk_at": "2026-12-26T17:15:59Z",
   "action": "push",
   "requested_by": "",
@@ -172,7 +172,7 @@
   "verdict": "almost-ready",
   "posted": [],
   "said": {},
-  "outcome": "posting",
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -272,6 +272,20 @@
    "claude",
    "grok",
    "sage"
-  ]
+  ],
+  "blocked": [
+   "the review doesn't find it ready to merge",
+   "a point in the conversation is still open",
+   "XL PRs are never auto-approved",
+   "music_assistant/controllers/music/favorites.py is outside providers",
+   "music_assistant/controllers/translations/references.json is outside providers",
+   "music_assistant/helpers/rating.py is outside providers",
+   "music_assistant/helpers/tags.py is outside providers",
+   "music_assistant/translations/en.json is outside providers",
+   "tests/controllers/music/test_favorites.py is outside providers",
+   "tests/helpers/test_rating_favorite.py is outside providers",
+   "must touch exactly one provider, touches ['filesystem_cloud', 'filesystem_google_drive', 'filesystem_local', 'webdav']"
+  ],
+  "backport_applies": false
  }
 ]
