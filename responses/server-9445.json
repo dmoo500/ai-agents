@@ -126,7 +126,7 @@
  {
   "request_id": "server-9445-review-5061485043",
   "attempt": 1,
-  "time": "2026-12-26T16:00:46Z",
+  "time": "2026-12-26T16:00:52Z",
   "action": "reply",
   "requested_by": "marcelveldt",
   "head_sha": "c661980d577d1188b6bd6a0b5504b3ea095eed8e",
@@ -135,11 +135,14 @@
   ],
   "writer": "ok",
   "credits": 11.01988,
-  "outcome": "posting",
-  "summary": "",
+  "outcome": "done",
+  "summary": "Writer: Acknowledged the decision to defer HLS support during provider reloads; the audio processing issue remains open.",
   "still_open": [
-   "Not posted: @marcelveldt (review-5061485043): comment 5061086030, \"[PROBLEM] This keeps the HLS audio, but line 4221 still returns a 404 for playlist and segment requests while the playback protocol is disconnected. If the reload takes longer than the audio the speak\""
+   "Waived by @marcelveldt (review-5061485043): comment 5061086030, \"[PROBLEM] This keeps the HLS audio, but line 4221 still returns a 404 for playlist and segment requests while the playback protocol is disconnected. If the reload takes longer than the audio the speak\"",
+   "Open: Audio processing details are cleared even when the flow stream is kept."
   ],
-  "posted": []
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9445#discussion_r5061496361"
+  ]
  }
 ]
