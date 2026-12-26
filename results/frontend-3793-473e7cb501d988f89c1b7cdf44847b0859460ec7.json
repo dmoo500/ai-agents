@@ -1,0 +1,22 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "473e7cb501d988f89c1b7cdf44847b0859460ec7",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "src/helpers/sign_in_methods.ts",
+   "line": 62,
+   "explanation": "Requiring an email address suppresses the \u201cNo active sign-in\u201d badge for accounts with no email and an explicitly empty login_methods list. Clearing the email of a passwordless account without linked identities leaves the administrator with no indication that the user cannot sign in."
+  },
+  {
+   "severity": "problem",
+   "file": "src/helpers/sign_in_methods.ts",
+   "line": 54,
+   "explanation": "A listed identity provider with no name is silently omitted from the sign-in badges, even though AuthProvider.name is optional and the create dialog already falls back to provider_id. Use the same fallback for listed providers so an active sign-in does not disappear from the user list."
+  }
+ ],
+ "request_id": "frontend-3793-issue-8099621958",
+ "seconds": 24.833953358000002,
+ "credits": 50.976
+}
