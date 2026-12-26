@@ -1,0 +1,16 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "49398404b5e977b3c1196519f73646f979435333",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "tests/controllers/player_queues/test_detached_player_audio.py",
+   "line": 35,
+   "explanation": "Move the private `_start_flow` helper below the public tests and shorten its docstring to one line without parameter descriptions, following the project's review guidelines."
+  }
+ ],
+ "request_id": "server-9445-issue-8098303390",
+ "seconds": 16.454929399999997,
+ "credits": 183.66052
+}
