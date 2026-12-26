@@ -1,0 +1,37 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "c1565f4801a339464476479453c50a3560b0ff37",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 1966,
+   "explanation": "The release notes say the profile page now asks for the current password, but `auth/user/update` has no parameter for it and the server silently drops unknown arguments. If the frontend sends it with this call, a wrong current password is still accepted; the frontend code isn't in this repository, so this couldn't be settled by reading.",
+   "fix": "Confirm how frontend PR 3792 checks the current password. If it relies on this command, merge the server change that verifies it first."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The server's only Python import of the frontend package is its `where` function, used to locate the static files, so the bump is safe on the Python side as long as the new wheel still exports it.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 32
+  },
+  {
+   "fact": "The frontend pin has the same version, URL and sha256 in `pyproject.toml` and `requirements_all.txt`, so both install paths get the same wheel.",
+   "file": "pyproject.toml",
+   "line": 31
+  },
+  {
+   "fact": "Arguments a command doesn't know are ignored, because the websocket API parses them without strict mode. An extra field from the new frontend doesn't raise an error, but it isn't checked either.",
+   "file": "music_assistant/controllers/webserver/websocket_client.py",
+   "line": 387
+  }
+ ],
+ "unread": [],
+ "summary": "The frontend pin is updated consistently in both files. One minor point: confirm that the new current password prompt is actually verified, since the server's profile update command doesn't check it.",
+ "request_id": "server-9455-push-c1565f4801a3",
+ "seconds": 38.42761132799998,
+ "credits": 37.0313
+}
