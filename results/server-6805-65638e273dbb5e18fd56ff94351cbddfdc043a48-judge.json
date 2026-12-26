@@ -6,13 +6,33 @@
   "decisions": [
    {
     "ids": [
-     "B1"
+     "A1"
     ],
     "decision": "downgraded",
     "severity": "problem",
-    "reason": "An unsuffixed Vorbis RATING always goes to stars_from_number, so 0.8 reads as 1 star and 1.0 (5 stars as a fraction) also as 1 star, a dislike by default. Only RATING:<email> is read as a fraction. Not critical: likes from ratings are off by default, the suffixed form is handled, and the unsuffixed fraction needs a tagger set up without a rating email. That tagger behaviour is not shown in the repository.",
+    "reason": "An unsuffixed Vorbis RATING always goes through stars_from_number, so \"0.8\" is stored as 1 star and counts as a dislike with the default thresholds; only RATING:<email> is read as a fraction. This is a real misread, but Picard only leaves out the suffix when its rating email is empty, which isn't the default, and likes from ratings are off by default.",
     "file": "music_assistant/helpers/tags.py",
     "line": 1615
+   },
+   {
+    "ids": [
+     "A2"
+    ],
+    "decision": "rejected",
+    "severity": null,
+    "reason": "Small fixture copies and tag writes in a test's own loop stall no playback. The existing async tests in tests/helpers/test_tags.py do the same, including the ffmpeg-made WMA file, and the blocking-IO check only covers music_assistant/.",
+    "file": "tests/helpers/test_tags.py",
+    "line": 1272
+   },
+   {
+    "ids": [
+     "B1"
+    ],
+    "decision": "confirmed",
+    "severity": "minor",
+    "reason": "With an unchanged rating only record_from_provider can run, and it never replaces an existing state, so a like given under an older threshold stays after reading all files again. A maintainer already raised the changed-thresholds case on the PR, so it isn't raised again.",
+    "file": "music_assistant/providers/filesystem_local/__init__.py",
+    "line": 3535
    },
    {
     "ids": [
@@ -20,27 +40,7 @@
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "The event loop rule protects playback in the running server, and the blocking-call check only scans music_assistant/. Existing async tests in tests/helpers/test_tags.py prepare files the same way, with shutil.copy, mutagen saves and an ffmpeg call for WMA. Nothing else runs on the loop of these tests.",
-    "file": "tests/helpers/test_rating_favorite.py",
-    "line": 211
-   },
-   {
-    "ids": [
-     "A1"
-    ],
-    "decision": "confirmed",
-    "severity": "minor",
-    "reason": "With an unchanged rating, _apply_rating only calls record_from_provider, which never replaces an existing state, so stricter thresholds leave earlier likes in place even after reading all files again. The setting's description and the README don't say so. A maintainer already raised changed thresholds on the PR, so it is not raised again.",
-    "file": "music_assistant/providers/filesystem_local/__init__.py",
-    "line": 3535
-   },
-   {
-    "ids": [
-     "A2"
-    ],
-    "decision": "confirmed",
-    "severity": "minor",
-    "reason": "The PR fills metadata.rating on tracks and leaves API_SCHEMA_VERSION at 143. Under one-api-schema-bump-per-release a bump is only needed if the latest release, nightlies included, already has 143. These files don't show that number, so this is a check for a maintainer and not a proven defect.",
+    "reason": "The rule one-api-schema-bump-per-release says to compare with the latest release before asking for a bump. Nothing here shows that a release already has 143, and the finding itself says it could not be settled.",
     "file": "music_assistant/constants.py",
     "line": 75
    }
@@ -48,7 +48,7 @@
   "spec": [],
   "human_points": [
    {
-    "point": "Slim down the verbose comments and docstrings.",
+    "point": "Slim down the overly long comments and docstrings.",
     "raised_by": [
      "issue-6097505671"
     ],
@@ -68,7 +68,7 @@
     "status": "addressed"
    },
    {
-    "point": "Stop posting AI generated text as responses.",
+    "point": "Stop posting AI-generated text as replies.",
     "raised_by": [
      "issue-6103391141"
     ],
@@ -86,7 +86,16 @@
     "status": "addressed"
    },
    {
-    "point": "Changing the thresholds in the settings should correct the likes and dislikes an earlier import set.",
+    "point": "A rating changed in the file should come through, also over a favourite changed earlier in Music Assistant.",
+    "raised_by": [
+     "issue-6558573240",
+     "issue-7090755140"
+    ],
+    "settled_by": [],
+    "status": "open"
+   },
+   {
+    "point": "Changing the thresholds in the settings should correct the favourites an earlier import set.",
     "raised_by": [
      "issue-6558573240"
     ],
@@ -94,17 +103,7 @@
     "status": "open"
    },
    {
-    "point": "Only an actual change to the rating in a file should replace a favourite set in Music Assistant, not any edit to the file.",
-    "raised_by": [
-     "issue-6558573240",
-     "issue-7090755140",
-     "issue-7875793556"
-    ],
-    "settled_by": [],
-    "status": "open"
-   },
-   {
-    "point": "A rating that becomes neutral or is removed should clear a favourite the import set, and leave ones set in Music Assistant alone.",
+    "point": "Only an actual change to the rating should win, not any other edit to the file.",
     "raised_by": [
      "issue-7875793556"
     ],
@@ -112,7 +111,15 @@
     "status": "open"
    },
    {
-    "point": "Merging two tracks should not stop later imports from updating favourites that came from the import.",
+    "point": "Favourites the import set should go back to neutral when the rating becomes neutral or is removed; ones set in Music Assistant should be left alone.",
+    "raised_by": [
+     "issue-7875793556"
+    ],
+    "settled_by": [],
+    "status": "open"
+   },
+   {
+    "point": "Merging two tracks should not lose the record of which favourites came from the import.",
     "raised_by": [
      "issue-7875793556"
     ],
@@ -128,7 +135,7 @@
     "status": "open"
    },
    {
-    "point": "Correct the settings texts: the thresholds only handle tracks, the scale options need proper names, and the enable setting should describe when the library is read again.",
+    "point": "Correct the settings texts: thresholds only cover tracks, scale options need proper names, and the enable setting should describe the re-read correctly.",
     "raised_by": [
      "issue-7875793556"
     ],
@@ -136,7 +143,7 @@
     "status": "open"
    },
    {
-    "point": "Remove the unused setting name left in constants.py.",
+    "point": "Remove the leftover unused setting name in constants.py.",
     "raised_by": [
      "issue-7875793556"
     ],
@@ -152,7 +159,7 @@
     "status": "open"
    },
    {
-    "point": "Update the PR description, which still described the old approach.",
+    "point": "Update the PR description to the new approach.",
     "raised_by": [
      "issue-7875793556"
     ],
@@ -160,7 +167,7 @@
     "status": "open"
    },
    {
-    "point": "Reply to and close the open review conversations.",
+    "point": "Answer and close the open review conversations.",
     "raised_by": [
      "issue-7875793556"
     ],
@@ -168,7 +175,17 @@
     "status": "open"
    },
    {
-    "point": "Import ratings from Windows Media Player, and offer a more flexible rating system than like and dislike.",
+    "point": "Import the ratings written by Windows Media Player.",
+    "raised_by": [
+     "issue-7896705900"
+    ],
+    "settled_by": [
+     "issue-8098185076"
+    ],
+    "status": "addressed"
+   },
+   {
+    "point": "Offer a more flexible rating than like or dislike, to play music by its number of stars.",
     "raised_by": [
      "issue-7896705900"
     ],
@@ -186,12 +203,12 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @kiwipaulrob! The design is sound and the tests cover a lot of ground. There's one rating format that still needs a fix.\n\n**Requested changes**\n\n1. [PROBLEM] A four-star rating in a FLAC or Ogg file can turn into a dislike when the rating tag has no email suffix (see the comment on `tags.py`).\n\nReply here if you'd like the technical details on any of these.",
+  "review": "Thanks @kiwipaulrob! The implementation is solid and well tested. There's one rating format that still needs a fix.\n\n**Requested changes**\n\n1. [PROBLEM] Some four- and five-star ratings from Picard are imported as one star and can turn into dislikes (see the comment on `tags.py`).\n\nReply here if you'd like the technical details on any of these.",
   "inline": [
    {
     "file": "music_assistant/helpers/tags.py",
     "line": 1615,
-    "body": "[PROBLEM] When a FLAC or Ogg file stores four stars as `RATING=0.8`, Music Assistant reads it as one star, which counts as a dislike with the default thresholds. Please handle fractions in `RATING` just as you do in `RATING:<email>`. Decide how to interpret `1.0`, which could mean one star or five, and add a test covering both examples.",
+    "body": "[PROBLEM] When Picard's rating email is blank, it writes ratings to FLAC and Ogg files as fractions in a plain `RATING` tag. Music Assistant reads both `0.8` (four stars) and `1.0` (five stars) as one star, so both become dislikes with the default thresholds if rating-based likes are enabled. Please handle fractional ratings even when the tag has no email suffix and add a test for these cases.",
     "suggestion": null
    }
   ],
@@ -207,9 +224,9 @@
     "draft": null
    }
   },
-  "summary": "One problem: a fractional RATING tag without an email suffix is read as too few stars. A maintainer should also check whether the latest release already has API schema version 143, which these files don't show."
+  "summary": "One problem: a fractional RATING tag without an email suffix is read as about one star. Several of a maintainer's earlier points still await that maintainer's confirmation after the rework."
  },
- "request_id": "server-6805-push-65638e273dbb",
- "seconds": 134.32707799500002,
- "credits": 84.76044
+ "request_id": "server-6805-refresh-65638e273dbb-2612261720",
+ "seconds": 122.376316298,
+ "credits": 80.39778
 }
