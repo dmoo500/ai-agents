@@ -148,7 +148,7 @@
  {
   "request_id": "server-9445-issue-8097222465",
   "attempt": 1,
-  "time": "2026-12-26T16:06:08Z",
+  "time": "2026-12-26T16:06:16Z",
   "talk_at": "2026-12-26T16:01:44Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -163,16 +163,22 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": "5a6d9b655e5536498ee14a4079900d7be3dd90eb",
+   "full_head": "d381788050271e431038fe65c608e5c233a90b50",
    "mode": "full"
   },
   "still_open": [
    "[problem] music_assistant/controllers/players/SCENARIOS.md:232: The new scenario test test_the_processing_details_of_a_queue_go_with_its_audio is named nowhere in SCENARIOS.md. tests/controllers/players/test_scenarios_document.py reports every top-level scenario test that no entry names, so that che"
   ],
   "verdict": "almost-ready",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9445#pullrequestreview-6515619649"
+  ],
+  "said": {
+   "review": [
+    "[problem] music_assistant/controllers/players/SCENARIOS.md:232: The new scenario test test_the_processing_details_of_a_queue_go_with_its_audio is named nowhere in SCENARIOS.md. tests/controllers/players/test_scenarios_document.py reports every top-level scenario test that no entry names, so that che"
+   ]
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -180,6 +186,21 @@
    "needed": true,
    "ok": false
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "the review doesn't find it ready to merge",
+   "it needs a test on real hardware that the author hasn't confirmed",
+   "PR must be open and not a draft",
+   "base must be dev",
+   "music_assistant/controllers/player_queues/README.md is outside providers",
+   "music_assistant/controllers/player_queues/controller.py is outside providers",
+   "music_assistant/controllers/players/README.md is outside providers",
+   "music_assistant/controllers/players/SCENARIOS.md is outside providers",
+   "music_assistant/controllers/players/lifecycle.py is outside providers",
+   "tests/controllers/player_queues/test_detached_player_audio.py is outside providers",
+   "tests/scenarios/test_attach_detach.py is outside providers",
+   "must touch exactly one provider, touches []"
+  ],
+  "backport_applies": false
  }
 ]
