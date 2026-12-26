@@ -854,40 +854,6 @@
   "item": null,
   "support": false
  },
- "frontend#3788": {
-  "fingerprint": [
-   "2026-12-26T13:38:11Z",
-   "35875522a55e7187021a92246644deac515db41a",
-   "072aaf25e29642134c07af8912be16b7d9b8ee56",
-   false,
-   "35875522a55e7187021a92246644deac515db41a",
-   null,
-   null,
-   null,
-   [],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T13:38:44.081761+00:00",
-  "item": {
-   "pr": "frontend#3788",
-   "url": "https://github.com/music-assistant/frontend/pull/3788",
-   "untrusted_title": "Show why a sign-in with an identity provider failed, next to its button",
-   "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T13:38:13+00:00",
-   "verdict": "ready-to-merge",
-   "size": "L",
-   "flags": [],
-   "head_sha": "35875522a55e7187021a92246644deac515db41a"
-  },
-  "support": false
- },
  "frontend#3791": {
   "fingerprint": [
    "2026-12-26T12:47:49Z",
@@ -911,7 +877,7 @@
   "fingerprint": [
    "2026-12-26T13:50:29Z",
    "537aadecdb9b19aa1096a561afa5849e9d3754ea",
-   "af1a65b687cb2a1ae99df72ee0d02165f7a0ecdf",
+   "bd7054cbb8942460d08b017c7d5f27d3e0ac38dd",
    false,
    "537aadecdb9b19aa1096a561afa5849e9d3754ea",
    null,
@@ -922,7 +888,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:51:55.682862+00:00",
+  "read_at": "2026-12-26T13:53:46.024455+00:00",
   "item": {
    "pr": "frontend#3792",
    "url": "https://github.com/music-assistant/frontend/pull/3792",
@@ -933,10 +899,12 @@
    "who": [
     "maintainers"
    ],
-   "since": "2026-12-26T13:50:29+00:00",
+   "since": "2026-12-26T13:53:48+00:00",
    "verdict": "ready-to-merge",
    "size": "L",
-   "flags": [],
+   "flags": [
+    "behind"
+   ],
    "head_sha": "537aadecdb9b19aa1096a561afa5849e9d3754ea"
   },
   "support": false
