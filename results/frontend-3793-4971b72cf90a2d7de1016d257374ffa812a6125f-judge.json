@@ -1,0 +1,111 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "4971b72cf90a2d7de1016d257374ffa812a6125f",
+ "answer": {
+  "decisions": [
+   {
+    "ids": [
+     "B1"
+    ],
+    "decision": "rejected",
+    "severity": null,
+    "reason": "The API type documents that only the username and password method has no name, and that method gets its own badge. The sign-in button also relies on listed identity providers having a name, so a listed provider without one isn't expected in normal use.",
+    "file": "src/plugins/api/interfaces.ts",
+    "line": 2453
+   },
+   {
+    "ids": [
+     "B2"
+    ],
+    "decision": "downgraded",
+    "severity": "minor",
+    "reason": "The badge is indeed left out for an account with an empty login_methods list and no email address. It takes an unusual state, such as a passwordless account whose address was cleared and whose last sign-in was unlinked. The only effect is a missing informational badge: nothing wrong is shown and no action is blocked. The tests cover the omission explicitly.",
+    "file": "src/helpers/sign_in_methods.ts",
+    "line": 62
+   }
+  ],
+  "spec": [
+   {
+    "requirement": "backlog#191: admin create dialog with e-mail and \"How will they sign in?\"",
+    "status": "met",
+    "evidence": "src/components/users/CreateUserDialog.vue:33; covered by tests/components/users/CreateUserDialog.test.ts (\"CreateUserDialog sign-in choice\")"
+   },
+   {
+    "requirement": "backlog#191: identities in the edit dialog",
+    "status": "met",
+    "evidence": "src/components/users/EditUserDialog.vue:142; covered by tests/components/users/EditUserDialog.test.ts (\"EditUserDialog linked sign-ins\")"
+   },
+   {
+    "requirement": "backlog#191: e-mail and sign-in badges in the users table",
+    "status": "met",
+    "evidence": "src/views/settings/UserManagement.vue:76 and src/views/settings/UserManagement.vue:148; covered by tests/views/UserManagement.test.ts (\"UserManagement sign-ins\")"
+   },
+   {
+    "requirement": "backlog#191: tests, screenshots",
+    "status": "met",
+    "evidence": "Tests added for the create and edit dialogs, the user list, the security page, the API and the helpers; the PR description has desktop and phone screenshots"
+   },
+   {
+    "requirement": "backlog#191: profile card to link and unlink, \"Set a password\" and the current password on change",
+    "status": "not-applicable",
+    "evidence": "Already delivered in frontend#3782 and frontend#3792; this PR reuses the list in src/components/profile/LinkedSignIns.vue:14"
+   },
+   {
+    "requirement": "backlog#186: server accounts, linked identities, password rules, sign-in policy, schema version and server tests",
+    "status": "not-applicable",
+    "evidence": "Server work; this PR is the frontend part and links music-assistant/server#9447 for creating a user without a password"
+   },
+   {
+    "requirement": "backlog#123: route, step page and provider dialog of the onboarding wizard",
+    "status": "not-applicable",
+    "evidence": "Only named in the example text of the PR template; this PR doesn't cover the wizard"
+   }
+  ],
+  "human_points": [
+   {
+    "point": "An email error still blocked user creation after switching back to a password.",
+    "raised_by": [
+     "review-5060953106",
+     "pullreview-6514970039"
+    ],
+    "settled_by": [],
+    "status": "addressed"
+   },
+   {
+    "point": "The user list said a user had not signed in yet, or had no linked sign-in, when the sign-in provider was only disabled.",
+    "raised_by": [
+     "review-5060953113",
+     "pullreview-6514970039",
+     "pullreview-6515077520"
+    ],
+    "settled_by": [],
+    "status": "addressed"
+   }
+  ],
+  "hardware": {
+   "needed": false,
+   "evidence": []
+  },
+  "vendored": [],
+  "verdict": "almost-ready",
+  "review": "Thanks @marcelveldt! This looks good and covers the admin requirements in music-assistant/backlog#191, with tests. Both earlier requests are now fixed:\n\n- Switching back to a password when creating a user clears the email error, and a test covers that case.\n- The user list now says \u201cNo active sign-in\u201d, which is accurate even when a linked provider is disabled.\n\nNo further changes requested. A maintainer will take it from here.",
+  "inline": [],
+  "memory_candidates": [],
+  "triage": {
+   "author_says_untested": false,
+   "device": "",
+   "bugfix": false,
+   "breaking": false,
+   "held": false,
+   "board": {
+    "covers": "The admin part of music-assistant/backlog#191: creating users without a password, linked sign-ins in the edit dialog, and email and sign-in badges in the user list. It is the frontend side of music-assistant/backlog#186.",
+    "draft": null
+   }
+  },
+  "summary": "No requested changes: the admin requirements of music-assistant/backlog#191 are met and both earlier requested changes are fixed. One minor point about a missing badge remains and is left out of the review."
+ },
+ "request_id": "frontend-3793-issue-8095620256",
+ "seconds": 58.885634154,
+ "credits": 57.37012
+}
