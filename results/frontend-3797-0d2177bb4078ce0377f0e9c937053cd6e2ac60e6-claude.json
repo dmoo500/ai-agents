@@ -1,0 +1,39 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "0d2177bb4078ce0377f0e9c937053cd6e2ac60e6",
+ "findings": [],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The login page still exposes both error handlers that App.vue calls through its component ref, so failed sign-ins and connections are still reported.",
+   "file": "src/views/Login.vue",
+   "line": 584
+  },
+  {
+   "fact": "The three login events keep their names and payload types, so the listeners in App.vue still match.",
+   "file": "src/composables/login/useConnectState.ts",
+   "line": 17
+  },
+  {
+   "fact": "The storage keys for the server address and the remote ID keep their values, so connections already remembered in a browser are still found.",
+   "file": "src/helpers/remembered_connection.ts",
+   "line": 11
+  },
+  {
+   "fact": "The page registers its display delay before it calls useConnectFlow, so the delay still starts before auto-connect, as it did in the single mount hook.",
+   "file": "src/views/Login.vue",
+   "line": 467
+  },
+  {
+   "fact": "Auto-connect still runs on mount only when the API is disconnected or failed, so a reconnect already under way is left alone.",
+   "file": "src/composables/useConnectFlow.ts",
+   "line": 483
+  }
+ ],
+ "unread": [],
+ "summary": "The connection logic moved without a change in behavior that we could find, and it meets the first parity step of backlog#187. There are no findings.",
+ "request_id": "frontend-3797-push-0d2177bb4078",
+ "seconds": 57.249229219,
+ "credits": 76.8229
+}
