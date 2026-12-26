@@ -3054,7 +3054,7 @@
   "fingerprint": [
    "2026-12-26T16:34:43Z",
    "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
-   "a0b17dfeb4bf28427346ab179b53e59483d29af3",
+   "85b803934186587de7fa70de944fb748a9d053b5",
    false,
    "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
    null,
@@ -3065,18 +3065,18 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:40:33.718789+00:00",
+  "read_at": "2026-12-26T16:41:43.613503+00:00",
   "item": {
    "pr": "server#9433",
    "url": "https://github.com/music-assistant/server/pull/9433",
    "untrusted_title": "Keep the Spotify app's volume in step when you change one speaker of a group",
    "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
+   "needs": "merge",
+   "why": "Approved: it can be merged once its checks are green.",
    "who": [
-    "maintainers"
+    "admins"
    ],
-   "since": "2026-12-26T16:38:25+00:00",
+   "since": "2026-12-26T16:41:41+00:00",
    "verdict": "ready-to-merge",
    "size": "M",
    "flags": [],
