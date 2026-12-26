@@ -900,42 +900,6 @@
   "item": null,
   "support": false
  },
- "frontend#3795": {
-  "fingerprint": [
-   "2026-12-26T15:37:25Z",
-   "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
-   "ac4339f5e2ff8234df13fa3d65f04f9cc04fc91a",
-   false,
-   "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T15:41:39.315963+00:00",
-  "item": {
-   "pr": "frontend#3795",
-   "url": "https://github.com/music-assistant/frontend/pull/3795",
-   "untrusted_title": "Sign in and link with an identity provider on a plain http address",
-   "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T15:37:25+00:00",
-   "verdict": "ready-to-merge",
-   "size": "M",
-   "flags": [],
-   "head_sha": "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400"
-  },
-  "support": false
- },
  "frontend#3796": {
   "fingerprint": [
    "2026-12-26T15:48:03Z",
@@ -2971,22 +2935,20 @@
  },
  "server#9341": {
   "fingerprint": [
-   "2026-12-26T15:39:12Z",
-   "0b0664fd4b367b7be0fcd7e98323af12b981cc10",
+   "2026-12-26T15:54:29Z",
+   "5e6074304928a43b7c6a286583c8a58867bd38f3",
    "7aefdfdd5b44253c34565071182930e2f1d005a6",
    false,
    null,
    null,
    null,
    null,
-   [
-    "done"
-   ],
+   [],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T15:41:39.315963+00:00",
+  "read_at": "2026-12-26T15:54:42.811234+00:00",
   "item": null,
   "support": false
  },
