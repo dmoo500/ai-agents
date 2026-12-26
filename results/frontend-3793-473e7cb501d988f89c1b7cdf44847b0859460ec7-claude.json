@@ -1,0 +1,37 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "473e7cb501d988f89c1b7cdf44847b0859460ec7",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "src/helpers/sign_in_methods.ts",
+   "line": 62,
+   "explanation": "\"No active sign-in\" only shows for a user with an email address. If an admin unlinks the last sign-in of a user who has neither a password nor an email address, such as one who only signed in through Home Assistant, the user's card shows no sign-in badge at all.",
+   "fix": "Show the badge whenever `login_methods` is an empty list, leaving out the system account, and adjust the test that expects no badge without an email address."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The create user dialog is the only caller of `api.createUser` in `src/`, and it passes the new `email` argument in the right position, before the player filter.",
+   "file": "src/components/users/CreateUserDialog.vue",
+   "line": 314
+  },
+  {
+   "fact": "The new user id of `getUserIdentities` and `unlinkIdentity` is optional and only sent when given, so the profile page still reads and unlinks the signed-in user's own accounts.",
+   "file": "src/plugins/api/account.ts",
+   "line": 114
+  },
+  {
+   "fact": "The profile card passes no user to the extracted list and reloads it through the exposed `reload` after linking, so its earlier behavior is kept.",
+   "file": "src/components/profile/LinkedSignIns.vue",
+   "line": 75
+  }
+ ],
+ "unread": [],
+ "summary": "The PR covers the admin requirements for accounts without a password and linked sign-ins, with tests. One minor point: a user with no way to sign in and no email address gets no badge.",
+ "request_id": "frontend-3793-issue-8099621958",
+ "seconds": 77.409736361,
+ "credits": 75.67394
+}
