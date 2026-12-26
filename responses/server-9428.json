@@ -189,5 +189,22 @@
    "must touch exactly one provider, touches ['hass_auth', 'oidc']"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9428-issue-8095115356",
+  "attempt": 1,
+  "time": "2026-12-26T14:19:44Z",
+  "action": "reply",
+  "requested_by": "marcelveldt",
+  "head_sha": "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
+  "comments": [
+   "issue-8095115356"
+  ],
+  "writer": "ok",
+  "credits": 10.29888,
+  "outcome": "posting",
+  "summary": "",
+  "still_open": [],
+  "posted": []
  }
 ]
