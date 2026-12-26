@@ -1,0 +1,44 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "d85d03fd646445f55f20bf19f87f1703db284b39",
+ "findings": [],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "Password sign-in returns before create_token when a valid return address is not trusted and return_url_confirmed is not exactly true, so a local address that lost its automatic trust gets no token without a confirmation.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1464
+  },
+  {
+   "fact": "The sign-in page renders the question for every return address classed as external, the only class for which the login answers with confirm_return_url, so the page can always show the question it is told to ask.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1389
+  },
+  {
+   "fact": "The callback that carries a token already asks for any external address, so local addresses that are no longer trusted get the existing question instead of failing.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1646
+  },
+  {
+   "fact": "The one-time code callback redirects without asking only for trusted addresses and otherwise renders the existing consent page, so a local address still has a way to complete the sign-in.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1696
+  },
+  {
+   "fact": "First-time setup has no consent step and refuses any address that is not trusted. Unknown local addresses are now refused there too, which the PR description states as intended.",
+   "file": "music_assistant/controllers/webserver/controller.py",
+   "line": 1811
+  },
+  {
+   "fact": "The auth/authorization_url command only uses the validity result and ignores the category, so starting a sign-in from a local address still works.",
+   "file": "music_assistant/controllers/webserver/auth.py",
+   "line": 1266
+  }
+ ],
+ "unread": [],
+ "summary": "No findings. The stricter return address check is applied consistently in the password, redirect and setup flows, and no token is made for an address that still needs confirmation.",
+ "request_id": "server-9425-issue-8094740465",
+ "seconds": 84.09729622200001,
+ "credits": 106.0713
+}
