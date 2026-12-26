@@ -61,7 +61,7 @@
  {
   "request_id": "server-9445-issue-8095421380",
   "attempt": 2,
-  "time": "2026-12-26T14:43:22Z",
+  "time": "2026-12-26T14:43:28Z",
   "talk_at": "2026-12-26T14:36:28Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -76,7 +76,7 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": "a1e262dd0660a22d107ef620646020c1ca98c67f",
+   "full_head": "5a6d9b655e5536498ee14a4079900d7be3dd90eb",
    "mode": "full"
   },
   "still_open": [
@@ -85,10 +85,16 @@
   ],
   "verdict": "almost-ready",
   "posted": [
-   "https://github.com/music-assistant/server/pull/9445#issuecomment-8095494954"
+   "https://github.com/music-assistant/server/pull/9445#issuecomment-8095494954",
+   "https://github.com/music-assistant/server/pull/9445#pullrequestreview-6515132940"
   ],
-  "said": {},
-  "outcome": "posting",
+  "said": {
+   "review": [
+    "[problem] music_assistant/controllers/streams/controller.py:4221: Both queue routes call `_resolve_queue_request`, which answers 404 when the output protocol is detached, so segments and playlists are refused during a reload although the audio is kept. It is not critical: the plain stream of the rep",
+    "[problem] music_assistant/controllers/player_queues/controller.py:2033: `audio_processing.clear` runs before the decision to keep the stream. A flow stream only calls `start_session` when it starts, and later updates return early when the session is missing, so an open flow stream shows no processin"
+   ]
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -96,6 +102,25 @@
    "needed": true,
    "ok": false
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "the review doesn't find it ready to merge",
+   "it needs a test on real hardware that the author hasn't confirmed",
+   "PR must be open and not a draft",
+   "base must be dev",
+   "music_assistant/controllers/player_queues/README.md is outside providers",
+   "music_assistant/controllers/player_queues/controller.py is outside providers",
+   "music_assistant/controllers/players/README.md is outside providers",
+   "music_assistant/controllers/players/SCENARIOS.md is outside providers",
+   "music_assistant/controllers/players/lifecycle.py is outside providers",
+   "music_assistant/controllers/streams/controller.py is outside providers",
+   "music_assistant/controllers/streams/kept_streams.py is outside providers",
+   "tests/controllers/player_queues/test_detached_player_audio.py is outside providers",
+   "tests/controllers/streams/test_hls_route.py is outside providers",
+   "tests/controllers/streams/test_live_hls_route.py is outside providers",
+   "tests/scenarios/test_attach_detach.py is outside providers",
+   "must touch exactly one provider, touches []"
+  ],
+  "backport_applies": false
  }
 ]
