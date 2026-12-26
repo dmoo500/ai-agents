@@ -1,0 +1,21 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "ab798b2d8c1ba91f8d384b31918ba17ff8f69270",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/airplay_receiver/README.md",
+   "line": 33,
+   "explanation": "The Failure bullet says a shairport-sync that exits is started again and that only its own receiver is given up. If the process exits within 0.1 seconds of its start, or before it logs anything, `_handle_runner_exit` calls `unload_with_error` instead, which takes down the whole provider with all its receivers and does no restart.",
+   "fix": "Add that a shairport-sync that exits right at its start, before any of its output is read, unloads the whole provider with an error."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [],
+ "unread": [],
+ "summary": "Documentation only: the new README matches the code on the audio path, the shared PTP daemon and the client events. One minor point: the failure description leaves out the case that unloads the whole provider.",
+ "request_id": "server-9457-issue-8098577689",
+ "seconds": 58.92503197400001,
+ "credits": 67.37936
+}
