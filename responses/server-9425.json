@@ -347,7 +347,7 @@
  {
   "request_id": "server-9425-issue-8098229867",
   "attempt": 1,
-  "time": "2026-12-26T16:52:43Z",
+  "time": "2026-12-26T16:52:47Z",
   "action": "reply",
   "requested_by": "marcelveldt",
   "head_sha": "e01495b1a061397dba82b058a770cf79f35415ee",
@@ -356,8 +356,8 @@
   ],
   "writer": "ok",
   "credits": 10.95776,
-  "outcome": "posting",
-  "summary": "",
+  "outcome": "done",
+  "summary": "Writer: Maintainer reported all 21 lab checks passed on the current head. No reply needed.",
   "still_open": [],
   "posted": []
  }
