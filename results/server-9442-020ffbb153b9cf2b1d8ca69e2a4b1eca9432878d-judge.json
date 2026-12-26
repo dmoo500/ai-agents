@@ -6,41 +6,41 @@
   "decisions": [
    {
     "ids": [
-     "B1"
+     "A1"
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "The mapping helper falls back to an unavailable instance on purpose, and an existing test covers it. The link is built from the MusicBrainz URL without a request to the service, so it is still valid when the service is back, and an item that got one is not selected for a recheck. Apple Music albums that can't be verified during an outage get no link and are picked up by the catch-up.",
+    "reason": "The helper prefers an available instance and deliberately maps to an unavailable one when it is the only one, which its own test covers. The mapping is built from the MusicBrainz link without a request to the service, so the item gets a correct link and needs no catch-up. The relink phases only skip work; they do not require that no such link is made.",
     "file": "music_assistant/controllers/music/helpers.py",
     "line": 428
    },
    {
     "ids": [
-     "B2"
+     "A2"
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "Already raised on the PR by a person, and answered by the maintainer who wrote it: treating both outages as one is on purpose. It only happens when a service goes down again before the catch-up is finished, costs some extra lookups and loses nothing.",
+    "reason": "Already raised on the PR in review-5060667490 and answered by a maintainer in review-5060769387: treating both outages as one is on purpose. It costs some extra lookups in a rare case and loses nothing.",
     "file": "music_assistant/controllers/metadata/controller.py",
     "line": 997
    },
    {
     "ids": [
-     "B3"
+     "A3"
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "The two-hour margin is deliberate and documented: runs are an hour apart and one can be skipped during a sync, so the real start of an outage is unknown. The extra rechecks are limited to unlinked items looked up in that short window, and the maintainer who wrote the PR said on it that the catch-up is approximate and not worth extra timestamps.",
-    "file": "music_assistant/controllers/metadata/constants.py",
-    "line": 110
+    "reason": "The two-hour margin is deliberate, because runs are an hour apart and one can be skipped during a sync. It only adds the identified, still unmapped items looked up in those two hours, a small set given the 50-item limit per run. In review-5060767799 a maintainer also decided that extra timestamps are not worth storing for this window.",
+    "file": "music_assistant/controllers/metadata/controller.py",
+    "line": 998
    },
    {
     "ids": [
-     "B4"
+     "A4"
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The private method has a multi-line docstring that explains how the stored state is seeded and kept, while the team's guideline is one line for private methods. It is optional, and the method already had a multi-line docstring before this PR.",
+    "reason": "The private method has a multi-line docstring that explains how providers are remembered and seeded, while the team's guidelines ask for one line on private methods. This is style only.",
     "file": "music_assistant/controllers/metadata/controller.py",
     "line": 946
    }
@@ -58,7 +58,7 @@
     "status": "addressed"
    },
    {
-    "point": "A delayed availability check can leave a missed lookup outside the two-hour window; could the window start from a recorded availability change or the last known healthy observation?",
+    "point": "A delayed availability check can leave a missed lookup outside the two-hour window; start the window from a recorded availability change or the last known healthy observation.",
     "raised_by": [
      "review-5060667482"
     ],
@@ -68,7 +68,7 @@
     "status": "addressed"
    },
    {
-    "point": "Reopening the previous outage also includes the healthy period between outages; would separate intervals be practical?",
+    "point": "Reopening the previous outage also includes the healthy period between outages; keep separate intervals until each one drains.",
     "raised_by": [
      "review-5060667490"
     ],
@@ -96,7 +96,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @OzGav! This looks good. No further changes are needed.\n\nA maintainer will take it from here.",
+  "review": "Thanks @OzGav! This looks good. A slow startup or a temporary outage no longer causes Music Assistant to recheck the whole library when a service comes back.\n\nA maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -110,9 +110,9 @@
     "draft": null
    }
   },
-  "summary": "No changes are needed: the only confirmed finding is a minor docstring style point. The questions about how exact the catch-up is were answered on the PR."
+  "summary": "No changes are needed: the only confirmed finding is a minor docstring style point. The earlier requested change is fixed and the points people raised have been answered."
  },
- "request_id": "server-9442-refresh-020ffbb153b9-2612261332",
- "seconds": 49.553981445999995,
- "credits": 55.35392
+ "request_id": "server-9442-refresh-020ffbb153b9-2612261339",
+ "seconds": 57.240002598000004,
+ "credits": 59.60908
 }
