@@ -875,8 +875,8 @@
  },
  "frontend#3792": {
   "fingerprint": [
-   "2026-12-26T13:50:29Z",
-   "537aadecdb9b19aa1096a561afa5849e9d3754ea",
+   "2026-12-26T13:54:07Z",
+   "0f21dbf0fd8db4593868c55905382433f31adb64",
    "bd7054cbb8942460d08b017c7d5f27d3e0ac38dd",
    false,
    "537aadecdb9b19aa1096a561afa5849e9d3754ea",
@@ -888,25 +888,8 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:53:46.024455+00:00",
-  "item": {
-   "pr": "frontend#3792",
-   "url": "https://github.com/music-assistant/frontend/pull/3792",
-   "untrusted_title": "Ask for your current password when you change it on your profile",
-   "author": "marcelveldt",
-   "needs": "approve",
-   "why": "The bot found nothing left to fix: it needs an approval.",
-   "who": [
-    "maintainers"
-   ],
-   "since": "2026-12-26T13:53:48+00:00",
-   "verdict": "ready-to-merge",
-   "size": "L",
-   "flags": [
-    "behind"
-   ],
-   "head_sha": "537aadecdb9b19aa1096a561afa5849e9d3754ea"
-  },
+  "read_at": "2026-12-26T13:54:20.184325+00:00",
+  "item": null,
   "support": false
  },
  "local-audio-addon#69": {
@@ -3013,7 +2996,7 @@
  },
  "server#9428": {
   "fingerprint": [
-   "2026-12-26T13:52:15Z",
+   "2026-12-26T13:53:48Z",
    "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
    "4338ebe3574990b879e9d197ebf350b3db918691",
    false,
@@ -3026,7 +3009,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:53:00.883647+00:00",
+  "read_at": "2026-12-26T13:54:20.184325+00:00",
   "item": null,
   "support": false
  },
@@ -3087,7 +3070,7 @@
  },
  "server#9433": {
   "fingerprint": [
-   "2026-12-26T13:18:15Z",
+   "2026-12-26T13:53:56Z",
    "e5a96bac18f515501786e10580bd982fa55fe01d",
    "d082151313a669b4932df4d5e34b9a3ccf8210ba",
    false,
@@ -3100,23 +3083,8 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
-  "item": {
-   "pr": "server#9433",
-   "url": "https://github.com/music-assistant/server/pull/9433",
-   "untrusted_title": "Keep the Spotify app's volume in step when you change one speaker of a group",
-   "author": "marcelveldt",
-   "needs": "address-feedback",
-   "why": "A maintainer's own PR has feedback to work on.",
-   "who": [
-    "marcelveldt"
-   ],
-   "since": "2026-12-26T13:18:15+00:00",
-   "verdict": "almost-ready",
-   "size": "M",
-   "flags": [],
-   "head_sha": "e5a96bac18f515501786e10580bd982fa55fe01d"
-  },
+  "read_at": "2026-12-26T13:54:20.184325+00:00",
+  "item": null,
   "support": true
  },
  "server#9441": {
