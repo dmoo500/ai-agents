@@ -1,35 +1,35 @@
 [
  {
   "request_id": "server-9455-push-c1565f4801a3",
-  "attempt": 1,
-  "time": "2026-12-26T16:43:16Z",
+  "attempt": 2,
+  "time": "2026-12-26T16:48:04Z",
+  "talk_at": "2026-12-26T16:44:47Z",
   "action": "push",
   "requested_by": "",
   "head_sha": "c1565f4801a339464476479453c50a3560b0ff37",
   "comments": [],
   "legs": {
-   "claude": "no-run",
-   "grok": "no-run",
-   "sage": "no-run"
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
   },
-  "judge": "no-run",
+  "judge": "ok",
   "review": {
    "full_head": null,
-   "mode": null
+   "mode": "full"
   },
   "still_open": [],
-  "verdict": null,
+  "verdict": "ready-to-merge",
   "posted": [],
   "said": {},
-  "outcome": "incomplete",
+  "outcome": "posting",
   "memory": [],
-  "read_all": false,
-  "backport_applies": null,
-  "bump": {
-   "approve": false,
-   "why": [
-    "the review can't be checked for this head yet"
-   ]
-  }
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
  }
 ]
