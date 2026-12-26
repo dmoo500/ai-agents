@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "d381788050271e431038fe65c608e5c233a90b50",
+ "findings": [],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The only production caller of on_player_detached is _unbind, which passes the unloading flag of the protocol's provider. A lost, removed or disabled device whose provider stays loaded still releases its audio at once.",
+   "file": "music_assistant/controllers/players/lifecycle.py",
+   "line": 760
+  },
+  {
+   "fact": "unload_provider sets provider.unloading before it unloads dependent providers and detaches protocols, so a Home Assistant reload also reaches the new branch for the players of hass_players.",
+   "file": "music_assistant/mass.py",
+   "line": 1479
+  },
+  {
+   "fact": "Only GET requests of the current session whose connection is still open count as fetching, so a closed connection does not keep the audio.",
+   "file": "music_assistant/controllers/streams/queue_stream_requests.py",
+   "line": 512
+  },
+  {
+   "fact": "Audio that was kept but is no longer read is cleared by the buffer's inactivity check, so it does not hold a stream slot indefinitely.",
+   "file": "music_assistant/controllers/streams/audio_buffer.py",
+   "line": 1216
+  }
+ ],
+ "unread": [],
+ "summary": "No findings: the audio and its processing details are kept only while the provider unloads and the device still has an open stream request, and a lost device still releases them at once. The earlier points on processing details and the players README are fixed, and the maintainer waived HLS support.",
+ "request_id": "server-9445-issue-8097222465",
+ "seconds": 67.06464503499996,
+ "credits": 94.58522
+}
