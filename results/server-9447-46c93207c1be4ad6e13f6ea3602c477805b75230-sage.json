@@ -1,0 +1,9 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "46c93207c1be4ad6e13f6ea3602c477805b75230",
+ "findings": [],
+ "request_id": "server-9447-issue-8094888631",
+ "seconds": 91.92876678299999,
+ "credits": 91.4178
+}
