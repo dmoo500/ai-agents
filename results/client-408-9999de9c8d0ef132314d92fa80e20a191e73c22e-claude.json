@@ -1,0 +1,42 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "9999de9c8d0ef132314d92fa80e20a191e73c22e",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "README.md",
+   "line": null,
+   "explanation": "The Authentication section lists the ways to sign in but not the new identity provider flow. An app has to call four helpers in the right order and keep the verifier and state between them, which can only be pieced together from the separate docstrings.",
+   "fix": "Add a short example: generate_pkce_pair, get_authorization_url, open the browser, exchange_code, then connect with the access token."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "create_user keeps the order of its existing parameters and adds email last, so existing positional calls still work. A call with a password and no email gets no schema gate.",
+   "file": "music_assistant_client/auth.py",
+   "line": 96
+  },
+  {
+   "fact": "update_user adds email and current_password after the existing parameters and only requires schema 144 when an email is given, so existing calls still work on older servers.",
+   "file": "music_assistant_client/auth.py",
+   "line": 221
+  },
+  {
+   "fact": "send_command only checks the server version when require_schema is not None, so passing None explicitly behaves the same as leaving it out.",
+   "file": "music_assistant_client/client.py",
+   "line": 350
+  },
+  {
+   "fact": "The package's existing exports are all kept; the four sign-in helpers are only added.",
+   "file": "music_assistant_client/__init__.py",
+   "line": 15
+  }
+ ],
+ "unread": [],
+ "summary": "One minor point: the README doesn't describe the new sign-in flow. The changes are additive and existing calls keep working.",
+ "request_id": "client-408-issue-8095575975",
+ "seconds": 39.620131326000035,
+ "credits": 34.73952
+}
