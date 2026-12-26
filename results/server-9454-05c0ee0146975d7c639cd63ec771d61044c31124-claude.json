@@ -1,0 +1,61 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "05c0ee0146975d7c639cd63ec771d61044c31124",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2475,
+   "explanation": "tracks() returns a partial list without an error when a page after the first fails (_list_provider_playlist only logs it), so on a long playlist a timeout or rate limit makes songs on the missing pages count as \"no longer in playlist\" and their removal is dropped. If such a song also sits on a page that did load, _current_positions picks that entry and the wrong copy is removed; the old position check refused the removal in both cases.",
+   "fix": "Have the removal use a listing that tells whether it is complete, and raise ResourceTemporarilyUnavailable when it is not, before matching positions."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2503,
+   "explanation": "This loop goes over every item of the playlist without suspending, and _uris_at_positions does the same. The event loop section of AGENTS.md asks for a suspension in each round of a loop over a long playlist.",
+   "fix": "Make the helper async and add await asyncio.sleep(0) in the loop, as remove_from_playlist in the MCP tools does."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2435,
+   "explanation": "The private methods _handle_remove_playlist_tracks, _remove_listed_items, _current_positions and _uris_at_positions have multi-line docstrings with parameter lists, while the review guidelines ask for one line on private methods.",
+   "fix": "Shorten them to one line and keep the non-obvious part, that items can be added while the task runs, as a short inline comment."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The only caller of the controller's remove_playlist_tracks inside the server passes one uri per position, and does not depend on the removal being refused when the playlist changed.",
+   "file": "music_assistant/providers/mcp_server/tools.py",
+   "line": 349
+  },
+  {
+   "fact": "A removal can't be added to a task that has already stopped: the handler returns as soon as the set is empty and the task status is set without suspending in between, so a later request sees a finished task and starts a new one.",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2449
+  },
+  {
+   "fact": "Moves are still refused between two rounds of a removal, when the lock is briefly free, because the check also looks for a pending or running removal task of the playlist.",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2563
+  },
+  {
+   "fact": "Clients that send only positions keep working: the positions are turned into uris from the listing the server serves, and are still refused while another move or removal is under way.",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 557
+  },
+  {
+   "fact": "The Spotify lookup per page keeps the position mapping: the request starts at the first wanted position and only the wanted indexes of the page are used.",
+   "file": "music_assistant/providers/spotify/provider.py",
+   "line": 1207
+  }
+ ],
+ "unread": [],
+ "summary": "One problem: a playlist that loads only partly makes a removal skip songs or remove the wrong copy of a duplicate. Two minor points on the event loop and docstrings; no schema bump is needed.",
+ "request_id": "server-9454-issue-8097913962",
+ "seconds": 207.46746485000003,
+ "credits": 139.21834
+}
