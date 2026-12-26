@@ -289,7 +289,7 @@
  {
   "request_id": "server-9405-refresh-1113630d1e8f-2612261405",
   "attempt": 1,
-  "time": "2026-12-26T14:08:59Z",
+  "time": "2026-12-26T14:09:00Z",
   "action": "refresh",
   "requested_by": "",
   "head_sha": "1113630d1e8f0e8ee8bd9bdcf7a838d31f80ec5b",
@@ -308,8 +308,9 @@
   "verdict": null,
   "posted": [],
   "said": {},
-  "outcome": "posting",
+  "outcome": "moved",
   "memory": [],
-  "read_all": false
+  "read_all": false,
+  "backport_applies": null
  }
 ]
