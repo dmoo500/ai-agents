@@ -1,0 +1,42 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "5ae0d4e400e59e485ae6593ae12976d38e782cb7",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/hass/__init__.py",
+   "line": 717,
+   "explanation": "A prompt that Home Assistant's AI task rejects arrives as `FailedCommand`, not `InvalidDataError`, so the shared call counts it as an engine failure. If the concept and the description of one playlist are both rejected, the second error starts a back off, and playlist metadata then pauses descriptions and concept covers for all playlists on that engine for 15 minutes; the new test only covers `InvalidDataError`.",
+   "fix": "In `ai_query`, turn `FailedCommand` into `InvalidDataError` and leave connection errors as they are, as `ai_generate_image` already keeps the two apart. Add a test where `send_command` raises `FailedCommand`."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The shared call is now the only place that calls a plugin's `ai_query`, so every text feature gets the same deadline, limits and error types.",
+   "file": "music_assistant/controllers/ai/controller.py",
+   "line": 155
+  },
+  {
+   "fact": "AI search still calls without an engine or the background flag, so it keeps using the default engine and still fails at once when the engine is busy.",
+   "file": "music_assistant/controllers/ai/search.py",
+   "line": 192
+  },
+  {
+   "fact": "The shared call turns every engine exception into a `MusicAssistantError`, so the narrower except clauses in the features still catch engine failures.",
+   "file": "music_assistant/controllers/ai/controller.py",
+   "line": 177
+  },
+  {
+   "fact": "Unloading the smart playlist provider cancels the description task of every stored playlist, so a waiting description can't overwrite newer rules after a reload.",
+   "file": "music_assistant/providers/smart_playlist/__init__.py",
+   "line": 291
+  }
+ ],
+ "unread": [],
+ "summary": "One problem: prompts rejected through Home Assistant still count as engine failures and can pause AI descriptions and concept covers for all playlists. The smart playlist unload issue is fixed, and the playlist pause is fixed for engines that raise `InvalidDataError`.",
+ "request_id": "server-9449-issue-8097212975",
+ "seconds": 108.59220193899999,
+ "credits": 124.48702
+}
