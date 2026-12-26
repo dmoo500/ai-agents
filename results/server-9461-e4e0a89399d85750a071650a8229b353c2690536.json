@@ -1,0 +1,28 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "e4e0a89399d85750a071650a8229b353c2690536",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/webserver/helpers/auth_providers.py",
+   "line": 594,
+   "explanation": "Disabling password login makes a non-admin's password unusable, but `IdentityManager.unlink_identity` still counts it as a fallback. A user with a password can therefore unlink their only usable identity and lock themselves out; make the last-method guard account for the effective policy."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/webserver/sign_in_policy.py",
+   "line": 143,
+   "explanation": "`list_users()` is capped at 1,000 users and builds complete user objects with derived provider filters. This can incorrectly re-enable passwords when the only linked administrator falls outside that limit, while unnecessarily loading every account on each sign-in options request; query enabled administrators and their identities directly instead."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/webserver/sign_in_policy.py",
+   "line": 150,
+   "explanation": "The private `_can_sign_in_at` method has a multiline docstring with a parameter list; use a single-line docstring as required by the review guidelines."
+  }
+ ],
+ "request_id": "server-9461-issue-8099636352",
+ "seconds": 20.89719830700001,
+ "credits": 35.08604
+}
