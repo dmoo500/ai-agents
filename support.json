@@ -964,16 +964,6 @@
  },
  "pending": [
   {
-   "issue": 7696,
-   "event": "edited",
-   "request_id": "support-7696-edited-a023443cd4d7",
-   "comments": [],
-   "requested_by": null,
-   "reporter": "lbschenkel",
-   "attempt": 0,
-   "newest_at": "2026-12-26T16:54:17Z"
-  },
-  {
    "issue": 7692,
    "event": "reply",
    "request_id": "support-7692-reply-8098573742",
@@ -995,7 +985,19 @@
    "newest_at": "2026-12-26T17:07:27Z"
   }
  ],
- "started": [],
+ "started": [
+  {
+   "issue": 7696,
+   "event": "edited",
+   "request_id": "support-7696-edited-a023443cd4d7",
+   "comments": [],
+   "requested_by": null,
+   "reporter": "lbschenkel",
+   "attempt": 1,
+   "newest_at": "2026-12-26T16:54:17Z",
+   "at": "2026-12-26T17:07:51.053574+00:00"
+  }
+ ],
  "starts": [
   {
    "time": "2026-12-26T16:07:54.501060+00:00",
@@ -1009,6 +1011,11 @@
   },
   {
    "time": "2026-12-26T16:20:57.370065+00:00",
+   "issue": 7696,
+   "by": "lbschenkel"
+  },
+  {
+   "time": "2026-12-26T17:07:51.053574+00:00",
    "issue": 7696,
    "by": "lbschenkel"
   }
