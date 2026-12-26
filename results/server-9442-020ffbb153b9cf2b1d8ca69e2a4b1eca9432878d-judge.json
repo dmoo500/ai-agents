@@ -6,41 +6,41 @@
   "decisions": [
    {
     "ids": [
-     "C1"
+     "A1"
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "Mapping to a loaded but unavailable instance is existing, deliberate behaviour with its own test. The link comes from MusicBrainz and stays valid when the service returns, so the item needs no later relink. A service with no loaded instance gets no mapping and is caught up through the away window.",
+    "reason": "The fallback only applies to an instance that is loaded but unavailable. None of the six linked services sets itself unavailable while loaded: a service that is down or still loading has no instance, so it gets no mapping. Mapping to an only, unavailable instance is also existing, tested behaviour, and the mapping is still valid once the service is back.",
     "file": "music_assistant/controllers/music/helpers.py",
-    "line": 431
+    "line": 428
    },
    {
     "ids": [
-     "C2"
+     "A2"
     ],
     "decision": "rejected",
     "severity": null,
-    "reason": "Already raised on the PR and settled by a maintainer: treating both outages as one is on purpose. It only happens when a service goes down again before the catch-up is finished, costs some extra lookups and loses nothing.",
+    "reason": "Already raised on the PR and answered by a maintainer: treating both outages as one is on purpose. It only happens when a service goes away again before the catch-up is finished, and costs some extra lookups without losing any.",
     "file": "music_assistant/controllers/metadata/controller.py",
     "line": 997
    },
    {
     "ids": [
-     "C3"
+     "A3"
     ],
-    "decision": "rejected",
-    "severity": null,
-    "reason": "The two-hour margin is deliberate and documented, because an outage is only noticed at the next hourly run. The extra work is limited to unmapped items looked up in that window, in runs of at most 50 paced items. A maintainer confirmed on the PR that the catch-up is approximate and that storing extra timestamps isn't worth it.",
-    "file": "music_assistant/controllers/metadata/constants.py",
-    "line": 110
+    "decision": "downgraded",
+    "severity": "minor",
+    "reason": "The margin can recheck items looked up while the service was still up, but only those from the two hours before the outage was noticed that still have no link to it. Runs are hourly and limited to 50 items, and a rechecked item gets a new lookup time. A maintainer confirmed on the PR that the catch-up is approximate and not worth extra timestamps.",
+    "file": "music_assistant/controllers/metadata/controller.py",
+    "line": 998
    },
    {
     "ids": [
-     "C4"
+     "A4"
     ],
     "decision": "confirmed",
     "severity": "minor",
-    "reason": "The private method's multi-line docstring describes how providers are remembered and seeded, which the repository's docstring guidance puts in inline comments.",
+    "reason": "The private method has a multi-line docstring that explains how providers are remembered and seeded, while the team's guidelines ask for one line on private methods.",
     "file": "music_assistant/controllers/metadata/controller.py",
     "line": 946
    }
@@ -58,7 +58,7 @@
     "status": "addressed"
    },
    {
-    "point": "A delayed availability check can leave a missed lookup outside the two-hour window; could the window start from a recorded availability change or the last known healthy observation?",
+    "point": "A late availability check can leave a missed lookup outside the two-hour window; could the window start from a recorded availability change or the last known healthy observation?",
     "raised_by": [
      "review-5060667482"
     ],
@@ -68,7 +68,7 @@
     "status": "addressed"
    },
    {
-    "point": "Reopening the previous outage also includes the healthy period between outages; could separate intervals be kept until each drains?",
+    "point": "Reopening the previous outage also includes the healthy period between outages; would separate intervals be practical?",
     "raised_by": [
      "review-5060667490"
     ],
@@ -78,7 +78,7 @@
     "status": "addressed"
    },
    {
-    "point": "The hourly run or a slow service startup could still make Music Assistant forget a service and recheck the whole library.",
+    "point": "The hourly run or a slow service startup can still make the server forget a service and recheck the whole library.",
     "raised_by": [
      "pullreview-6513307563",
      "review-5059575918"
@@ -96,7 +96,7 @@
   },
   "vendored": [],
   "verdict": "almost-ready",
-  "review": "Thanks @OzGav! This looks good. The earlier issue is fixed: even if an hourly run starts while a service is still loading, Music Assistant remembers it and only rechecks albums and artists looked up around the outage rather than the whole library.\n\nA maintainer will take it from here.",
+  "review": "Thanks @OzGav! This looks good. Music Assistant now remembers services while they're unavailable, so a restart or outage no longer triggers a recheck of the whole library.\n\nA maintainer will take it from here.",
   "inline": [],
   "memory_candidates": [],
   "triage": {
@@ -110,9 +110,9 @@
     "draft": null
    }
   },
-  "summary": "No changes are needed: the earlier requested change is fixed and the approximate catch-up is a deliberate choice by a maintainer. Only one minor docstring point remains."
+  "summary": "No changes are needed: only two minor points remain, and the points raised earlier on the PR are settled."
  },
- "request_id": "server-9442-refresh-020ffbb153b9-2612261555",
- "seconds": 45.82591950899999,
- "credits": 51.769
+ "request_id": "server-9442-refresh-020ffbb153b9-2612261559",
+ "seconds": 71.03069492600001,
+ "credits": 74.36684
 }
