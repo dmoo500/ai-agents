@@ -17,11 +17,6 @@
  },
  "starts": [
   {
-   "key": "frontend#3790",
-   "time": "2026-12-26T11:34:16.490670+00:00",
-   "retry": false
-  },
-  {
    "key": "frontend#3702",
    "time": "2026-12-26T11:46:21.247022+00:00",
    "retry": false
@@ -5048,22 +5043,39 @@
   }
  ],
  "refreshes": {
-  "server-9442-refresh-020ffbb153b9-2612261332": {
+  "server-8894-refresh-5a68121f347e-2612261339": {
+   "repo": "server",
+   "pr": 8894,
+   "action": "refresh",
+   "head_sha": "5a68121f347eea6063895c71d64d601c1e15974c",
+   "request_id": "server-8894-refresh-5a68121f347e-2612261339",
+   "requested_by": "",
+   "comments": [],
+   "status": "pending",
+   "attempt": 1,
+   "last": true,
+   "queued_at": "2026-12-26T13:39:14.552824+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0,
+   "since": "2026-12-26T12:55:24.699937+00:00"
+  },
+  "server-9442-refresh-020ffbb153b9-2612261339": {
    "repo": "server",
    "pr": 9442,
    "action": "refresh",
    "head_sha": "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d",
-   "request_id": "server-9442-refresh-020ffbb153b9-2612261332",
+   "request_id": "server-9442-refresh-020ffbb153b9-2612261339",
    "requested_by": "",
    "comments": [],
-   "status": "started",
+   "status": "pending",
    "attempt": 1,
    "last": true,
-   "queued_at": "2026-12-26T13:32:04.427247+00:00",
-   "started_at": "2026-12-26T13:32:04.427247+00:00",
+   "queued_at": "2026-12-26T13:39:14.552824+00:00",
+   "started_at": null,
    "moved": 0,
    "tries": 0,
-   "since": "2026-12-26T13:09:07.674353+00:00"
+   "since": "2026-12-26T13:32:04.427247+00:00"
   }
  },
  "refreshes_ended": {
@@ -5516,6 +5528,16 @@
    "queued_at": "2026-12-26T13:24:18.596471+00:00",
    "started_at": "2026-12-26T13:24:18.596471+00:00",
    "since": "2026-12-26T13:18:16.994978+00:00"
+  },
+  "server-9442-refresh-020ffbb153b9-2612261332": {
+   "repo": "server",
+   "pr": 9442,
+   "head_sha": "020ffbb153b9cf2b1d8ca69e2a4b1eca9432878d",
+   "outcome": "done",
+   "at": "2026-12-26T13:39:14.552824+00:00",
+   "queued_at": "2026-12-26T13:32:04.427247+00:00",
+   "started_at": "2026-12-26T13:32:04.427247+00:00",
+   "since": "2026-12-26T13:09:07.674353+00:00"
   }
  },
  "given_up": {},
