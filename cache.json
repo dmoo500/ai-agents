@@ -907,18 +907,20 @@
   "fingerprint": [
    "2026-12-26T15:32:49Z",
    "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
-   "1171380daf8e1ff6b1c42d1d0d0c109e80cf91ae",
+   "5dee9ecbdeddcb062576c3c4db7b3e37efd42f29",
    false,
    "83b7c6fa82a654d4ed8cb6d7712fd50358fc2400",
    null,
    null,
    null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T15:33:23.395818+00:00",
+  "read_at": "2026-12-26T15:36:28.267783+00:00",
   "item": {
    "pr": "frontend#3795",
    "url": "https://github.com/music-assistant/frontend/pull/3795",
@@ -929,7 +931,7 @@
    "who": [
     "maintainers"
    ],
-   "since": "2026-12-26T15:30:12+00:00",
+   "since": "2026-12-26T15:34:31+00:00",
    "verdict": "ready-to-merge",
    "size": "M",
    "flags": [],
@@ -3154,7 +3156,7 @@
   "fingerprint": [
    "2026-12-26T15:32:19Z",
    "46c93207c1be4ad6e13f6ea3602c477805b75230",
-   "bcfb1278d452ab3778abbb307dfaba497f82e740",
+   "68acbc909bfbe36919a6ed7f5a2329588c5dde63",
    false,
    null,
    null,
@@ -3165,7 +3167,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:33:23.395818+00:00",
+  "read_at": "2026-12-26T15:36:28.267783+00:00",
   "item": null,
   "support": false
  },
