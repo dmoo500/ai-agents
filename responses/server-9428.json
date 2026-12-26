@@ -127,5 +127,40 @@
    "must touch exactly one provider, touches ['hass_auth', 'oidc']"
   ],
   "backport_applies": false
+ },
+ {
+  "request_id": "server-9428-issue-8094631459",
+  "attempt": 1,
+  "time": "2026-12-26T13:58:35Z",
+  "talk_at": "2026-12-26T13:53:17Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
+  "comments": [
+   "issue-8094631459"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "502a904cdd627c42984ada5ee0d4b64238e97a31",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "ready-to-merge",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
  }
 ]
