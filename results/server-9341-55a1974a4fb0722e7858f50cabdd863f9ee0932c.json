@@ -1,0 +1,46 @@
+{
+ "status": "ok",
+ "model": "gpt-6.3-astra",
+ "head_sha": "55a1974a4fb0722e7858f50cabdd863f9ee0932c",
+ "findings": [
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/player_queues/queue_loader.py",
+   "line": 1034,
+   "explanation": "When the caller omits the enqueue option, this cancels the pending skip before `_default_enqueue_option` resolves the user's configured ADD, NEXT or REPLACE_NEXT at line 1121. Apply the cancellation after resolving the effective option so configured enqueue actions preserve the skip too."
+  },
+  {
+   "severity": "critical",
+   "file": "music_assistant/controllers/diagnostics/personal_data.py",
+   "line": 236,
+   "explanation": "Applying `_is_generic` to secrets excludes every four-digit numeric PIN and passwords such as `admin` from exact-value redaction. These can remain visible in diagnostic messages that contain the value without a recognizable assignment; do not apply the generic-name filter to credentials."
+  },
+  {
+   "severity": "critical",
+   "file": "music_assistant/helpers/diagnostics.py",
+   "line": 74,
+   "explanation": "The cookie pattern requires at least three pairs, so a header such as `Cookie: SID=abc; HSID=def` leaves the second value visible after the assignment sanitizer removes only the first. Redact the entire value of explicitly identified cookie headers regardless of pair count."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/spotify/provider.py",
+   "line": 2392,
+   "explanation": "An unchanged checksum returns immediately even when `full_read_at` is more than a week old. Ordinary pages have the cache's 30-day default expiration, so the weekly full sync can repeatedly consume stale pages instead of catching changes the marker missed; enforce the full-read deadline for unchanged listings too."
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/spotify/provider.py",
+   "line": 457,
+   "explanation": "The saved-album generator still iterates potentially large cached listings without a guaranteed suspension per item, as does the saved-show generator at line 482. Add `await asyncio.sleep(0)` per iteration as required by the repository's event-loop standard, preferably in the shared listing iterator."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/config/migrations.py",
+   "line": 1984,
+   "explanation": "The new private migration's docstring explains implementation details and spans several lines. Keep its docstring to one line and move any necessary explanation of the migration guard into an inline comment."
+  }
+ ],
+ "request_id": "server-9341-push-55a1974a4fb0",
+ "seconds": 31.076150469000012,
+ "credits": 244.60268
+}
