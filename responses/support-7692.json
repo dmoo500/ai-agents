@@ -19,5 +19,20 @@
   },
   "summary": "Bottom navigation is barely accessible on a Pixel 8a in Chrome and Firefox. Asked whether Music Assistant is embedded in Home Assistant or opened directly.",
   "credits": 38.817440000000005
+ },
+ {
+  "request_id": "support-7692-reply-8094169166",
+  "issue": 7692,
+  "attempt": 1,
+  "time": "2026-12-26T13:40:03Z",
+  "outcome": "posting",
+  "verdict": "NEEDS_DECISION",
+  "posted": [],
+  "labels": {
+   "added": [],
+   "removed": []
+  },
+  "summary": "Reporter isolated the clipped mobile navigation to Home Assistant's embedded view. Acknowledged the working standalone workaround and flagged the layout issue for frontend review.",
+  "credits": 38.28408
  }
 ]
