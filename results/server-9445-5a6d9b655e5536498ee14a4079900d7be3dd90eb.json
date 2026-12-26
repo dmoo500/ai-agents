@@ -1,0 +1,10 @@
+{
+ "status": "failed",
+ "model": "gpt-6.3-astra",
+ "head_sha": "5a6d9b655e5536498ee14a4079900d7be3dd90eb",
+ "error": "exit",
+ "findings": [],
+ "request_id": "server-9445-issue-8095421380",
+ "seconds": 22.84132264600001,
+ "credits": 556.72516
+}
