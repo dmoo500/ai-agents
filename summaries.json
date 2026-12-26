@@ -334,5 +334,13 @@
  "8092077732": {
   "line": "reporter says radio and Spotify Connect both failed on WAV and FLAC and attached debug logs",
   "at": "2026-12-26T12:23:41.908755+00:00"
+ },
+ "8090982839": {
+  "line": "reporter says the UI issue persists in 2.12.0.dev2026122603",
+  "at": "2026-12-26T17:21:05.335203+00:00"
+ },
+ "8097577397": {
+  "line": "reporter says treating allowed formats as a ceiling is a regression and wants 24-bit-only output respected",
+  "at": "2026-12-26T17:21:05.335203+00:00"
  }
 }
