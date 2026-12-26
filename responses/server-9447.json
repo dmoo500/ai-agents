@@ -149,7 +149,7 @@
  {
   "request_id": "server-9447-issue-8094888631",
   "attempt": 1,
-  "time": "2026-12-26T14:11:58Z",
+  "time": "2026-12-26T14:12:04Z",
   "talk_at": "2026-12-26T14:06:36Z",
   "action": "review",
   "requested_by": "marcelveldt",
@@ -164,14 +164,18 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": "faf500e02370572aafe9e57d789c3095ebdf2b1a",
+   "full_head": "46c93207c1be4ad6e13f6ea3602c477805b75230",
    "mode": "full"
   },
   "still_open": [],
   "verdict": "ready-to-merge",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9447#pullrequestreview-6514949989"
+  ],
+  "said": {
+   "review": []
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -179,6 +183,24 @@
    "needed": false,
    "ok": true
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [
+   "PR must be open and not a draft",
+   "music_assistant/constants.py is outside providers",
+   "music_assistant/controllers/webserver/README.md is outside providers",
+   "music_assistant/controllers/webserver/auth.py is outside providers",
+   "music_assistant/controllers/webserver/controller.py is outside providers",
+   "music_assistant/controllers/webserver/helpers/auth_providers.py is outside providers",
+   "music_assistant/controllers/webserver/identities.py is outside providers",
+   "music_assistant/strings.json is outside providers",
+   "music_assistant/translations/en.json is outside providers",
+   "tests/controllers/webserver/test_auth_identities.py is outside providers",
+   "tests/controllers/webserver/test_auth_provider.py is outside providers",
+   "tests/controllers/webserver/test_provider_pages.py is outside providers",
+   "tests/controllers/webserver/test_roles.py is outside providers",
+   "tests/test_webserver_auth.py is outside providers",
+   "must touch exactly one provider, touches []"
+  ],
+  "backport_applies": false
  }
 ]
