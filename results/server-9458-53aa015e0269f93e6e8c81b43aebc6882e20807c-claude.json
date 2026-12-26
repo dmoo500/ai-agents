@@ -1,0 +1,61 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "53aa015e0269f93e6e8c81b43aebc6882e20807c",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/player_queues/stream_slots.py",
+   "line": 648,
+   "explanation": "Some resumes the server does by itself don't run inside `without_member_power_on()`, so they count as a command and can stop another player. Example: an announcement stops A and frees its slot, B starts on the same account during the clip, then the restore (`announcements.py:1270` -> `_handle_cmd_resume` -> `resume`) stops B, which the description and README say never happens; the resume after a room correction measurement (`room_correction/player_control.py:513`) has the same gap.",
+   "fix": "Run those resumes inside `with self.mass.players.without_member_power_on():`, also the ones after a DSP change (`config_changes.py:477`) and a leadership transfer (`group_commands.py:486`), and add a test for the announcement case."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/streams/audio.py",
+   "line": 5162,
+   "explanation": "When an item has two one-stream accounts that are both held, only the best-ranked one is tried on the final pass. If that one has the setting off, or is held by a player the user may not control, the start is refused although the other account allows the take-over; `refuse_held_item` let the play through for that other account, so the queue has already been replaced by then.",
+   "fix": "Before the final pass, prefer a busy candidate for which `has_stream_slot_to_take_over(..., stop_playback=True)` is true."
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/controllers/player_queues/stream_slots.py",
+   "line": 619,
+   "explanation": "The new private methods `_playback_holders` and `_takes_over_playback` have multi-line docstrings with parameter lists, while the review guidelines ask for one line on private methods.",
+   "fix": "Shorten both docstrings to one line."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "`stop_playback` defaults to False on `take_over_stream_slot` and `has_stream_slot_to_take_over`, so the existing hand-over of paused and borrowing queues keeps its conditions.",
+   "file": "music_assistant/controllers/player_queues/stream_slots.py",
+   "line": 248
+  },
+  {
+   "fact": "Stopping realtime playback requires the starting queue's `own_play_action`, so a player that fetches the stream of a next track stops nothing.",
+   "file": "music_assistant/controllers/player_queues/stream_slots.py",
+   "line": 596
+  },
+  {
+   "fact": "The stream feeder passes `take_over_slots=False`, so preparing the next track ahead of time never reaches the new take-over.",
+   "file": "music_assistant/controllers/player_queues/stream_feeder.py",
+   "line": 111
+  },
+  {
+   "fact": "`refuse_held_item` has one caller, which only runs it for PLAY and REPLACE, so the relaxed early refusal does not affect media that is only enqueued.",
+   "file": "music_assistant/controllers/player_queues/queue_loader.py",
+   "line": 1177
+  },
+  {
+   "fact": "The setting only counts when its value is exactly True and it defaults to False, so accounts that never set it are refused as before.",
+   "file": "music_assistant/controllers/player_queues/stream_slots.py",
+   "line": 647
+  }
+ ],
+ "unread": [],
+ "summary": "One problem: resumes the server does by itself, such as after an announcement, can stop another player when the setting is on. Two minor points, on items with several busy accounts and on docstrings.",
+ "request_id": "server-9458-issue-8098698113",
+ "seconds": 204.25023712400002,
+ "credits": 170.34052
+}
