@@ -1,0 +1,41 @@
+[
+ {
+  "request_id": "server-9458-issue-8098698113",
+  "attempt": 1,
+  "time": "2026-12-26T17:22:35Z",
+  "talk_at": "2026-12-26T17:14:51Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "53aa015e0269f93e6e8c81b43aebc6882e20807c",
+  "comments": [
+   "issue-8098698113"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": null,
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/controllers/player_queues/stream_slots.py:648: `_takes_over_playback` only excludes starts inside `without_member_power_on()`. The restore after an announcement (announcements.py:1270 -> `_handle_cmd_resume` -> `resume`) and the resume after a room correction measurement (p",
+   "[problem] music_assistant/controllers/config/providers.py:1074: The setting is shown for every provider with `max_concurrent_streams == 1`, which includes Tidal, Pandora and Apple Music, but `_playback_holders` only yields holders with `is_realtime`. Tidal, Pandora and Apple Music catalog tracks nev",
+   "[problem] music_assistant/controllers/streams/README.md:187: The `get_audio_buffer()` overview in the streams README (line 187) lists what happens when no slot is free and only names paused queues and queues that play the account for someone else. The new take-over of active playback is missing, and"
+  ],
+  "verdict": "not-ready-yet",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": true,
+   "ok": false
+  },
+  "open_points": []
+ }
+]
