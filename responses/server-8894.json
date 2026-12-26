@@ -1309,5 +1309,86 @@
   "posted": [
    "https://github.com/music-assistant/server/pull/8894#discussion_r5060800608"
   ]
+ },
+ {
+  "request_id": "server-8894-refresh-5a68121f347e-2612261339",
+  "attempt": 1,
+  "time": "2026-12-26T13:43:39Z",
+  "talk_at": "2026-12-26T13:40:19Z",
+  "action": "refresh",
+  "requested_by": "",
+  "head_sha": "5a68121f347eea6063895c71d64d601c1e15974c",
+  "comments": [],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": "5a68121f347eea6063895c71d64d601c1e15974c",
+   "mode": "full"
+  },
+  "still_open": [],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": [
+   {
+    "point": "The refresh call added by #8962 needs the feed login too, otherwise refreshing a protected feed goes out without credentials.",
+    "raised_by": [
+     "marcelveldt"
+    ],
+    "team": true
+   },
+   {
+    "point": "Keep the optional `authorization` parameter on the shared feed retrieval and caching helpers.",
+    "raised_by": [
+     "MarvinSchenkel"
+    ],
+    "team": true
+   },
+   {
+    "point": "Move `resolve_login_protected_stream_url` and its constants into `providers/podcastfeed/helpers.py`.",
+    "raised_by": [
+     "MarvinSchenkel"
+    ],
+    "team": true
+   },
+   {
+    "point": "Separate the authentication and redirect handling from the user-agent fallback in `get_podcastparser_dict`.",
+    "raised_by": [
+     "MarvinSchenkel"
+    ],
+    "team": true
+   },
+   {
+    "point": "Be explicit about which hosts may receive the configured credentials; a host asking for Basic authentication shouldn't be trusted automatically.",
+    "raised_by": [
+     "MarvinSchenkel"
+    ],
+    "team": true
+   },
+   {
+    "point": "Changing or removing credentials should force a fresh feed retrieval.",
+    "raised_by": [
+     "MarvinSchenkel"
+    ],
+    "team": true
+   }
+  ],
+  "reused": [
+   "claude",
+   "grok",
+   "sage"
+  ]
  }
 ]
