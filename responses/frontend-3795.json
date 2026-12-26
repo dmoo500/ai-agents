@@ -47,7 +47,7 @@
  {
   "request_id": "frontend-3795-push-83b7c6fa82a6",
   "attempt": 1,
-  "time": "2026-12-26T15:34:29Z",
+  "time": "2026-12-26T15:34:31Z",
   "talk_at": "2026-12-26T15:32:12Z",
   "action": "push",
   "requested_by": "",
@@ -67,7 +67,7 @@
   "verdict": "ready-to-merge",
   "posted": [],
   "said": {},
-  "outcome": "posting",
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "hardware": {
@@ -79,6 +79,11 @@
    "claude",
    "grok",
    "sage"
-  ]
+  ],
+  "blocked": [
+   "package.json is outside src, tests, public, docs and README.md",
+   "pnpm-lock.yaml is outside src, tests, public, docs and README.md"
+  ],
+  "backport_applies": false
  }
 ]
