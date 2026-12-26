@@ -1,15 +1,9 @@
 {
- "last_seen": "2026-12-26T17:59:32.592752+00:00",
+ "last_seen": "2026-12-26T18:00:59.157508+00:00",
  "fires": [],
  "muted": [],
  "pending": {},
  "seen": [
-  "issue:7907819112",
-  "issue:7907947648",
-  "issue:7908022602",
-  "issue:7908015046",
-  "issue:7907977856",
-  "review:4999404811",
   "review:4999404945",
   "review:4999405080",
   "review:4999405180",
@@ -2003,7 +1997,13 @@
   "issue:8099335233",
   "review:5061986955",
   "review:5061987031",
-  "issue:8099611793"
+  "issue:8099611793",
+  "issue:8099635989",
+  "issue:8099636352",
+  "issue:8099636746",
+  "issue:8099621958",
+  "issue:8099627876",
+  "issue:8099624317"
  ],
  "author_reviews": [
   {
@@ -8014,6 +8014,13 @@
    "kind": "issue",
    "id": 8099230320,
    "time": "2026-12-26T17:43:53.937633+00:00"
+  },
+  "server#9453": {
+   "head_sha": "4817cbc969d541d9c7ba9f8164fc0dc62e352513",
+   "by": "marcelveldt",
+   "kind": "issue",
+   "id": 8099636746,
+   "time": "2026-12-26T18:00:59.157508+00:00"
   }
  },
  "merge_requests": {
@@ -8400,19 +8407,110 @@
  "reports": {},
  "failed": {},
  "positions": {
-  "server": "2026-12-26T17:59:32.592752+00:00",
-  "frontend": "2026-12-26T17:59:32.592752+00:00",
-  "models": "2026-12-26T17:59:32.592752+00:00",
-  "client": "2026-12-26T17:59:32.592752+00:00",
-  "home-assistant-addon": "2026-12-26T17:59:32.592752+00:00",
-  "aioslimproto": "2026-12-26T17:59:32.592752+00:00",
-  "aiosonos": "2026-12-26T17:59:32.592752+00:00",
-  "support": "2026-12-26T17:59:32.592752+00:00",
-  "mobile-app": "2026-12-26T17:59:32.592752+00:00",
-  "desktop-app": "2026-12-26T17:59:32.592752+00:00",
-  "local-audio-addon": "2026-12-26T17:59:32.592752+00:00"
+  "server": "2026-12-26T18:00:59.157508+00:00",
+  "frontend": "2026-12-26T18:00:59.157508+00:00",
+  "models": "2026-12-26T18:00:59.157508+00:00",
+  "client": "2026-12-26T18:00:59.157508+00:00",
+  "home-assistant-addon": "2026-12-26T18:00:59.157508+00:00",
+  "aioslimproto": "2026-12-26T18:00:59.157508+00:00",
+  "aiosonos": "2026-12-26T18:00:59.157508+00:00",
+  "support": "2026-12-26T18:00:59.157508+00:00",
+  "mobile-app": "2026-12-26T18:00:59.157508+00:00",
+  "desktop-app": "2026-12-26T18:00:59.157508+00:00",
+  "local-audio-addon": "2026-12-26T18:00:59.157508+00:00"
  },
- "requests": {},
+ "requests": {
+  "server-9453-issue-8099635989": {
+   "repo": "server",
+   "pr": 9453,
+   "action": "reply",
+   "head_sha": "4817cbc969d541d9c7ba9f8164fc0dc62e352513",
+   "requested_by": "marcelveldt",
+   "comments": [
+    {
+     "kind": "issue",
+     "id": 8099635989,
+     "thread": null,
+     "by": "marcelveldt",
+     "role": "maintainer"
+    }
+   ],
+   "status": "pending",
+   "attempt": 0,
+   "queued_at": "2026-12-26T18:00:59.157508+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0
+  },
+  "server-9461-issue-8099636352": {
+   "repo": "server",
+   "pr": 9461,
+   "action": "review",
+   "head_sha": "e4e0a89399d85750a071650a8229b353c2690536",
+   "requested_by": "marcelveldt",
+   "comments": [
+    {
+     "kind": "issue",
+     "id": 8099636352,
+     "thread": null,
+     "by": "marcelveldt",
+     "role": "maintainer"
+    }
+   ],
+   "status": "pending",
+   "attempt": 0,
+   "queued_at": "2026-12-26T18:00:59.157508+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0,
+   "author_review": false
+  },
+  "server-9453-issue-8099636746": {
+   "repo": "server",
+   "pr": 9453,
+   "action": "approve",
+   "head_sha": "4817cbc969d541d9c7ba9f8164fc0dc62e352513",
+   "requested_by": "marcelveldt",
+   "comments": [
+    {
+     "kind": "issue",
+     "id": 8099636746,
+     "thread": null,
+     "by": "marcelveldt",
+     "role": "maintainer"
+    }
+   ],
+   "status": "pending",
+   "attempt": 0,
+   "queued_at": "2026-12-26T18:00:59.157508+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0
+  },
+  "frontend-3793-issue-8099621958": {
+   "repo": "frontend",
+   "pr": 3793,
+   "action": "review",
+   "head_sha": "473e7cb501d988f89c1b7cdf44847b0859460ec7",
+   "requested_by": "marcelveldt",
+   "comments": [
+    {
+     "kind": "issue",
+     "id": 8099621958,
+     "thread": null,
+     "by": "marcelveldt",
+     "role": "maintainer"
+    }
+   ],
+   "status": "pending",
+   "attempt": 0,
+   "queued_at": "2026-12-26T18:00:59.157508+00:00",
+   "started_at": null,
+   "moved": 0,
+   "tries": 0,
+   "author_review": false
+  }
+ },
  "starts": [
   {
    "key": "server#9449",
