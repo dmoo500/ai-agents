@@ -1,0 +1,40 @@
+[
+ {
+  "request_id": "server-9447-issue-8094378833",
+  "attempt": 1,
+  "time": "2026-12-26T13:45:54Z",
+  "talk_at": "2026-12-26T13:40:18Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "dbac8a3d9fc0feb337ea9775f26d5e34d0c576f2",
+  "comments": [
+   "issue-8094378833"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": null,
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/controllers/webserver/auth.py:2090: update_user_role returns early for an unchanged role, but the new check runs before it for any given role. test_roles.py explicitly allows a custom role to lose config.providers.own while a holder owns a source, so an update that includes",
+   "[problem] music_assistant/controllers/webserver/auth.py:2096: The password is written first, and _ensure_not_last_admin only runs later in update_user_role, so a last_admin refusal leaves the new password in place. It needs the only administrator to change their password and lower their own role in"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": false,
+   "ok": true
+  },
+  "open_points": []
+ }
+]
