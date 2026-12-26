@@ -40,7 +40,7 @@
  {
   "request_id": "server-9457-issue-8098626322",
   "attempt": 1,
-  "time": "2026-12-26T17:17:13Z",
+  "time": "2026-12-26T17:17:20Z",
   "talk_at": "2026-12-26T17:13:52Z",
   "action": "approve",
   "requested_by": "marcelveldt",
@@ -55,14 +55,18 @@
   },
   "judge": "ok",
   "review": {
-   "full_head": null,
+   "full_head": "a49571160eb654d9935f8bcc2503d6497ac61d36",
    "mode": "full"
   },
   "still_open": [],
   "verdict": "ready-to-merge",
-  "posted": [],
-  "said": {},
-  "outcome": "posting",
+  "posted": [
+   "https://github.com/music-assistant/server/pull/9457#pullrequestreview-6515977013"
+  ],
+  "said": {
+   "approval": []
+  },
+  "outcome": "done",
   "memory": [],
   "read_all": true,
   "schema": {},
@@ -70,6 +74,9 @@
    "needed": false,
    "ok": true
   },
-  "open_points": []
+  "open_points": [],
+  "blocked": [],
+  "backport_applies": false,
+  "context": "fd1d41478565b9577bfd7be267f0d5e3ffb7cb2a56afa8be74615c075cd7033f"
  }
 ]
