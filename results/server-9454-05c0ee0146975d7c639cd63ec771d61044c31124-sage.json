@@ -1,0 +1,26 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "05c0ee0146975d7c639cd63ec771d61044c31124",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2475,
+   "explanation": "`tracks()` returns a truncated listing when any page after the first fails (`_list_provider_playlist` only logs the error), so songs on the missing pages are reported as \"no longer in playlist\" and dropped without being removed, and for a song listed twice the wrong entry can be picked. Read the playlist with `collect_cooperatively(self.iter_tracks(playlist.item_id, \"library\", force_refresh=True))`, which raises on a failed page, as the add path in this file already does for this reason.",
+   "principle": "MUST never silently swallow errors or anomalous data: let it propagate or raise; don't collapse failures into a bool, None, or a silent default.",
+   "citation_url": "https://github.com/music-assistant/server/pull/1214#discussion_r1557137671"
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/controllers/music/media/playlists.py",
+   "line": 2502,
+   "explanation": "This loop walks every item of the playlist synchronously on the event loop, and it runs again for each round of removals, so a very long playlist can hold up the loop that also feeds audio to the players. Make the helper async and add `await asyncio.sleep(0)` per item, as the other playlist loops in this file do.",
+   "principle": "A loop over a listing that can grow large (podcast episodes, a library, a long playlist) suspends in every round.",
+   "citation_url": "https://github.com/music-assistant/server/blob/HEAD/AGENTS.md"
+  }
+ ],
+ "request_id": "server-9454-issue-8097913962",
+ "seconds": 90.399663492,
+ "credits": 81.12894
+}
