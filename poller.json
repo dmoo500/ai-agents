@@ -8441,7 +8441,7 @@
    "repo": "server",
    "pr": 9457,
    "action": "review",
-   "head_sha": "ab798b2d8c1ba91f8d384b31918ba17ff8f69270",
+   "head_sha": "a49571160eb654d9935f8bcc2503d6497ac61d36",
    "requested_by": "marcelveldt",
    "comments": [
     {
@@ -8453,10 +8453,10 @@
     }
    ],
    "status": "started",
-   "attempt": 1,
+   "attempt": 2,
    "queued_at": "2026-12-26T17:08:02.239032+00:00",
-   "started_at": "2026-12-26T17:08:16.013541+00:00",
-   "moved": 0,
+   "started_at": "2026-12-26T17:13:35.808395+00:00",
+   "moved": 1,
    "tries": 0,
    "author_review": false
   }
@@ -8670,6 +8670,12 @@
    "key": "server#9445",
    "time": "2026-12-26T17:11:06.907629+00:00",
    "retry": false,
+   "by": "marcelveldt"
+  },
+  {
+   "key": "server#9457",
+   "time": "2026-12-26T17:13:25.806807+00:00",
+   "retry": true,
    "by": "marcelveldt"
   }
  ],
