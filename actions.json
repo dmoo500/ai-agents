@@ -3201,6 +3201,24 @@
    "time": "2026-12-26T16:16:44.892136+00:00",
    "outcome": "dispatched",
    "tries": 0
+  },
+  "frontend#3797|board link|123": {
+   "key": "frontend#3797",
+   "action": "board link",
+   "target": "123",
+   "head": "ad69a313126f94c31eb84a93a94feff2be795478",
+   "time": "2026-12-26T17:17:11.737879+00:00",
+   "outcome": "dispatched",
+   "tries": 0
+  },
+  "frontend#3797|board link|187": {
+   "key": "frontend#3797",
+   "action": "board link",
+   "target": "187",
+   "head": "ad69a313126f94c31eb84a93a94feff2be795478",
+   "time": "2026-12-26T17:17:11.737879+00:00",
+   "outcome": "dispatched",
+   "tries": 0
   }
  }
 }
