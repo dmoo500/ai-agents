@@ -3054,7 +3054,7 @@
   "fingerprint": [
    "2026-12-26T16:34:43Z",
    "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
-   "f6f22e19813166b18baf2b806dd01aa2e3c82fae",
+   "a0b17dfeb4bf28427346ab179b53e59483d29af3",
    false,
    "c911671b97a7a15a4ddb27748666cb4d7f57aa4f",
    null,
@@ -3065,19 +3065,19 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T16:37:15.374869+00:00",
+  "read_at": "2026-12-26T16:40:33.718789+00:00",
   "item": {
    "pr": "server#9433",
    "url": "https://github.com/music-assistant/server/pull/9433",
    "untrusted_title": "Keep the Spotify app's volume in step when you change one speaker of a group",
    "author": "marcelveldt",
-   "needs": "address-feedback",
-   "why": "A maintainer's own PR has feedback to work on.",
+   "needs": "approve",
+   "why": "The bot found nothing left to fix: it needs an approval.",
    "who": [
-    "marcelveldt"
+    "maintainers"
    ],
-   "since": "2026-12-26T16:34:43+00:00",
-   "verdict": "almost-ready",
+   "since": "2026-12-26T16:38:25+00:00",
+   "verdict": "ready-to-merge",
    "size": "M",
    "flags": [],
    "head_sha": "c911671b97a7a15a4ddb27748666cb4d7f57aa4f"
@@ -3183,11 +3183,11 @@
  },
  "server#9451": {
   "fingerprint": [
-   "2026-12-26T15:58:08Z",
+   "2026-12-26T16:39:49Z",
    "8272fc5524caa12ccae2e8b14f3582219669b986",
    "ca5cfee964d63f58656b0ab898237dff0d5dd769",
    false,
-   null,
+   "8272fc5524caa12ccae2e8b14f3582219669b986",
    null,
    null,
    null,
@@ -3196,8 +3196,23 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T15:58:26.950847+00:00",
-  "item": null,
+  "read_at": "2026-12-26T16:40:33.718789+00:00",
+  "item": {
+   "pr": "server#9451",
+   "url": "https://github.com/music-assistant/server/pull/9451",
+   "untrusted_title": "Fix silence after a long pause when receiving AirPlay 2",
+   "author": "marcelveldt",
+   "needs": "address-feedback",
+   "why": "A maintainer's own PR has feedback to work on.",
+   "who": [
+    "marcelveldt"
+   ],
+   "since": "2026-12-26T16:39:49+00:00",
+   "verdict": "almost-ready",
+   "size": "M",
+   "flags": [],
+   "head_sha": "8272fc5524caa12ccae2e8b14f3582219669b986"
+  },
   "support": false
  },
  "server#9452": {
@@ -3254,6 +3269,25 @@
    false
   ],
   "read_at": "2026-12-26T16:35:13.959666+00:00",
+  "item": null,
+  "support": false
+ },
+ "server#9455": {
+  "fingerprint": [
+   "2026-12-26T16:40:23Z",
+   "c1565f4801a339464476479453c50a3560b0ff37",
+   null,
+   false,
+   null,
+   null,
+   null,
+   null,
+   [],
+   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
+   null,
+   false
+  ],
+  "read_at": "2026-12-26T16:40:33.718789+00:00",
   "item": null,
   "support": false
  },
