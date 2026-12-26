@@ -2957,7 +2957,7 @@
  },
  "server#9341": {
   "fingerprint": [
-   "2026-12-26T13:21:37Z",
+   "2026-12-26T13:33:54Z",
    "55a1974a4fb0722e7858f50cabdd863f9ee0932c",
    "fb85076c695b5bb5bb2a6944b37480228588535c",
    false,
@@ -2965,12 +2965,14 @@
    null,
    null,
    null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T13:33:57.865396+00:00",
+  "read_at": "2026-12-26T13:34:16.345983+00:00",
   "item": null,
   "support": false
  },
