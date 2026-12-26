@@ -24,13 +24,19 @@
   "request_id": "support-7695-reply-8097369499",
   "issue": 7695,
   "attempt": 1,
-  "time": "2026-12-26T16:14:27Z",
-  "outcome": "posting",
+  "time": "2026-12-26T16:14:34Z",
+  "outcome": "done",
   "verdict": "FTBC_CONFIRMED",
-  "posted": [],
+  "posted": [
+   "https://github.com/music-assistant/support/issues/7695#issuecomment-8097511204"
+  ],
   "labels": {
-   "added": [],
-   "removed": []
+   "added": [
+    "needs-attention"
+   ],
+   "removed": [
+    "waiting-for-user"
+   ]
   },
   "summary": "Reporter confirmed the suggested Roku app installation and launch resolved the issue. Thanked them for confirming.",
   "credits": 60.86016
