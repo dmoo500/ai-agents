@@ -1,0 +1,42 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "00e741e8f89282b93485a78a0b5cc4bb01b3f427",
+ "findings": [
+  {
+   "severity": "minor",
+   "file": "src/composables/useExternalSignIn.ts",
+   "line": 321,
+   "explanation": "The description says a plain http address works as before, but Home Assistant sign-in there now uses the one-time code too, because the challenge no longer needs crypto.subtle. This matches the spec, but the description is out of date and the reported browser test on plain http covered the old flow.",
+   "fix": "Update the description and repeat the Home Assistant sign-in check on a plain http address."
+  }
+ ],
+ "earlier": [],
+ "blast_radius": [
+  {
+   "fact": "The login page is the only caller of startExternalLogin, so the changed redirect target only affects sign-ins started there. Account linking picks its own redirect target.",
+   "file": "src/views/Login.vue",
+   "line": 2026
+  },
+  {
+   "fact": "A returned sign-in is taken from the URL and completed before the code parameter can be read as a login token, so a Home Assistant one-time code is never stored as a token.",
+   "file": "src/views/Login.vue",
+   "line": 1288
+  },
+  {
+   "fact": "The Remote Access branch returns before the changed line, so Home Assistant sign-in over Remote Access keeps its existing behavior.",
+   "file": "src/composables/useExternalSignIn.ts",
+   "line": 319
+  },
+  {
+   "fact": "The code challenge is made without crypto.subtle, so starting the sign-in also works on a plain http page.",
+   "file": "src/helpers/pkce.ts",
+   "line": 21
+  }
+ ],
+ "unread": [],
+ "summary": "The change correctly moves Home Assistant sign-in on a direct connection to the one-time code, and the tests cover the return and a refusal. One minor point: the description is out of date for plain http addresses.",
+ "request_id": "frontend-3781-issue-8097348453",
+ "seconds": 50.117600564000014,
+ "credits": 69.01996
+}
