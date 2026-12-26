@@ -69,7 +69,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "desktop-app#294",
    "url": "https://github.com/music-assistant/desktop-app/pull/294",
@@ -105,7 +105,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "desktop-app#296",
    "url": "https://github.com/music-assistant/desktop-app/pull/296",
@@ -177,7 +177,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "frontend#3164",
    "url": "https://github.com/music-assistant/frontend/pull/3164",
@@ -192,7 +192,7 @@
    "verdict": "ready-to-merge",
    "size": "M",
    "flags": [
-    "behind",
+    "merge-conflict",
     "first-time-contributor"
    ],
    "head_sha": "7d8a8852854bbcc0e7b7ecdf84a1a4ad141fc3ed"
@@ -420,7 +420,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "frontend#3643",
    "url": "https://github.com/music-assistant/frontend/pull/3643",
@@ -572,7 +572,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "frontend#3726",
    "url": "https://github.com/music-assistant/frontend/pull/3726",
@@ -627,7 +627,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "frontend#3753",
    "url": "https://github.com/music-assistant/frontend/pull/3753",
@@ -663,7 +663,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "frontend#3754",
    "url": "https://github.com/music-assistant/frontend/pull/3754",
@@ -699,7 +699,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "frontend#3763",
    "url": "https://github.com/music-assistant/frontend/pull/3763",
@@ -775,7 +775,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "frontend#3771",
    "url": "https://github.com/music-assistant/frontend/pull/3771",
@@ -873,8 +873,8 @@
  },
  "frontend#3793": {
   "fingerprint": [
-   "2026-12-26T14:15:27Z",
-   "c3c592e80e518c2a9c70426bd7f86a8af92a2ba1",
+   "2026-12-26T14:23:49Z",
+   "a8884985a67348848d2ffa3c1033a8feb6485aa0",
    "d784eec15b0c073c1c6f5d606d9b9f19e8cc833c",
    false,
    null,
@@ -886,7 +886,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:17:50.344230+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": null,
   "support": false
  },
@@ -977,7 +977,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "mobile-app#1590",
    "url": "https://github.com/music-assistant/mobile-app/pull/1590",
@@ -1208,7 +1208,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "mobile-app#1623",
    "url": "https://github.com/music-assistant/mobile-app/pull/1623",
@@ -1314,7 +1314,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "mobile-app#1626",
    "url": "https://github.com/music-assistant/mobile-app/pull/1626",
@@ -1450,7 +1450,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "mobile-app#1630",
    "url": "https://github.com/music-assistant/mobile-app/pull/1630",
@@ -2845,7 +2845,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "server#9337",
    "url": "https://github.com/music-assistant/server/pull/9337",
@@ -2879,7 +2879,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:22:27.724472+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "server#9338",
    "url": "https://github.com/music-assistant/server/pull/9338",
@@ -2900,8 +2900,8 @@
  },
  "server#9341": {
   "fingerprint": [
-   "2026-12-26T14:10:21Z",
-   "45b1f16a562d2a4e34dcd96c097bf86f9c83b594",
+   "2026-12-26T14:22:47Z",
+   "6a4b54ee2fa217d296c7e78ea599c5bf4a5b34a7",
    "fb85076c695b5bb5bb2a6944b37480228588535c",
    false,
    null,
@@ -2913,7 +2913,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:10:55.142780+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": null,
   "support": false
  },
@@ -2955,18 +2955,20 @@
   "fingerprint": [
    "2026-12-26T14:16:13Z",
    "d03b0c225140e4a7da0a4442edb2114fc42d17ea",
-   "eb6725df439352799e7740abfa014d1c6bfb9c9f",
+   "f6b822dd81316e5ed81a06e4198f9e9ce8d39d72",
    false,
    null,
    null,
    null,
    null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    "known",
    false
   ],
-  "read_at": "2026-12-26T14:17:50.344230+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "server#9405",
    "url": "https://github.com/music-assistant/server/pull/9405",
@@ -2987,9 +2989,9 @@
  },
  "server#9425": {
   "fingerprint": [
-   "2026-12-26T14:16:52Z",
+   "2026-12-26T14:22:56Z",
    "2e10807231712ab7010faa3e969e3966ef538582",
-   "6366d164f502400c8b745b5f36aa650ad4a94af7",
+   "e8f97a4503bceb4b5da7c27cf1ad44dfb7d1c734",
    false,
    null,
    null,
@@ -3000,7 +3002,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T14:17:50.344230+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": null,
   "support": false
  },
@@ -3008,18 +3010,20 @@
   "fingerprint": [
    "2026-12-26T14:17:18Z",
    "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
-   "afe363f6d4c49f9753bad630268a03523edcd281",
+   "fa1a707e4a83c3b36527fc4f5424ea3c658e034f",
    false,
    "d6ec45a3c3d7f663882de03b97ae563fa74b2f6d",
    null,
    null,
    null,
-   [],
+   [
+    "done"
+   ],
    "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
    null,
    false
   ],
-  "read_at": "2026-12-26T14:19:45.122329+00:00",
+  "read_at": "2026-12-26T14:24:04.049185+00:00",
   "item": {
    "pr": "server#9428",
    "url": "https://github.com/music-assistant/server/pull/9428",
@@ -3030,7 +3034,7 @@
    "who": [
     "maintainers"
    ],
-   "since": "2026-12-26T13:58:41+00:00",
+   "since": "2026-12-26T14:21:34+00:00",
    "verdict": "ready-to-merge",
    "size": "XL",
    "flags": [],
@@ -3055,42 +3059,6 @@
   ],
   "read_at": "2026-12-26T14:11:50.143085+00:00",
   "item": null,
-  "support": true
- },
- "server#9432": {
-  "fingerprint": [
-   "2026-12-26T13:22:27Z",
-   "d0d369445cf43f68f6064f83b2a4e389edbab642",
-   "1f09ee55d82c3a1a525acd88c4b6dfd2699efbaa",
-   false,
-   "d0d369445cf43f68f6064f83b2a4e389edbab642",
-   null,
-   null,
-   null,
-   [
-    "done"
-   ],
-   "apophisnow,arturpragacz,balloob,chrisuthe,felipetoffolo1,fmunkes,formatbce,jozefkruszynski,kahrendt,marcelveldt,marvinschenkel,maximmaxim345,ozgav,pierosavi,radiohe4d,stvncode,teancom",
-   null,
-   false
-  ],
-  "read_at": "2026-12-26T13:32:34.656710+00:00",
-  "item": {
-   "pr": "server#9432",
-   "url": "https://github.com/music-assistant/server/pull/9432",
-   "untrusted_title": "Fix Plexamp draining the phone battery while it controls a Plex Connect player",
-   "author": "marcelveldt",
-   "needs": "merge",
-   "why": "Approved: it can be merged once its checks are green.",
-   "who": [
-    "anatosun"
-   ],
-   "since": "2026-12-26T13:22:27+00:00",
-   "verdict": "ready-to-merge",
-   "size": "M",
-   "flags": [],
-   "head_sha": "d0d369445cf43f68f6064f83b2a4e389edbab642"
-  },
   "support": true
  },
  "server#9433": {
