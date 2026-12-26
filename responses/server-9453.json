@@ -1,0 +1,39 @@
+[
+ {
+  "request_id": "server-9453-issue-8097752025",
+  "attempt": 1,
+  "time": "2026-12-26T16:32:16Z",
+  "talk_at": "2026-12-26T16:27:54Z",
+  "action": "review",
+  "requested_by": "marcelveldt",
+  "head_sha": "f4719a5398a236670dea5c745f7fe4645dafd57b",
+  "comments": [
+   "issue-8097752025"
+  ],
+  "legs": {
+   "claude": "ok",
+   "grok": "ok",
+   "sage": "ok"
+  },
+  "judge": "ok",
+  "review": {
+   "full_head": null,
+   "mode": "full"
+  },
+  "still_open": [
+   "[problem] music_assistant/controllers/streams/README.md:329: The README explains how the output bit depth is picked, but only covers audio with more bits than the codec takes being brought down. The new opposite case for lossless output is missing, and the repository's instructions require the READM"
+  ],
+  "verdict": "almost-ready",
+  "posted": [],
+  "said": {},
+  "outcome": "posting",
+  "memory": [],
+  "read_all": true,
+  "schema": {},
+  "hardware": {
+   "needed": true,
+   "ok": false
+  },
+  "open_points": []
+ }
+]
