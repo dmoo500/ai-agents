@@ -1,0 +1,34 @@
+{
+ "status": "ok",
+ "model": "claude-opus-5.6",
+ "head_sha": "46928e3b48970655b5f1fc168500c44c4f5cfbdc",
+ "findings": [
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/radio_playlist/__init__.py",
+   "line": 382,
+   "explanation": "The background lookup inherits the listener's user context, so Last.fm matches are resolved only on that user's visible music sources, yet the result is cached for all users under a key holding only the seed. If the first listener has limited sources, others can get few or no extra tracks for up to 14 days (24 hours if empty), because `visible_items` on read can only remove tracks; start the task inside `system_auth_context()` or key the cache by the user's sources.",
+   "principle": "Work that outlives a command must be started inside `system_auth_context()`, so it runs as the server and not as the calling user.",
+   "citation_url": "https://github.com/music-assistant/server/blob/HEAD/music_assistant/controllers/webserver/README.md"
+  },
+  {
+   "severity": "problem",
+   "file": "music_assistant/providers/radio_playlist/__init__.py",
+   "line": 406,
+   "explanation": "Any non-empty result is kept for 14 days, but the Last.fm provider skips tracks whose search was incomplete (service rate limited, unavailable or still loading) and returns the rest. A brief outage that leaves one or two matches therefore freezes a nearly empty top-up for two weeks; use the short expiration when fewer than `SIMILAR_TRACKS_TOP_UP_SIZE` tracks come back, or have the source report incompleteness.",
+   "principle": "Prior project decision: partial results are not cached, so a slow or unavailable provider gets retried.",
+   "citation_url": "https://github.com/music-assistant/server/pull/6935#discussion_r4268604639"
+  },
+  {
+   "severity": "minor",
+   "file": "music_assistant/providers/radio_playlist/__init__.py",
+   "line": 387,
+   "explanation": "`log_exceptions=False` is meant for callers that await the task and report its failures themselves, but nothing awaits this one, so every failure, including unexpected bugs, shows only at debug level. Catch the expected `MusicAssistantError` inside `_cache_top_up_tracks` and leave exception logging on for the rest.",
+   "principle": "Background asyncio tasks must be managed so that their failures surface.",
+   "citation_url": "https://github.com/music-assistant/server/pull/3492#discussion_r3051739796"
+  }
+ ],
+ "request_id": "server-9460-issue-8098865663",
+ "seconds": 82.86657794700001,
+ "credits": 101.84788
+}
