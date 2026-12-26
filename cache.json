@@ -2343,9 +2343,9 @@
  },
  "server#8894": {
   "fingerprint": [
-   "2026-12-26T13:37:33Z",
+   "2026-12-26T13:40:32Z",
    "5a68121f347eea6063895c71d64d601c1e15974c",
-   "d4146670262e5b41e61164dc3edc2f9791cfa51d",
+   "01baef9ea3f37f11d896aaf533cb544636b0a442",
    false,
    null,
    null,
@@ -2358,7 +2358,7 @@
    null,
    false
   ],
-  "read_at": "2026-12-26T13:38:44.081761+00:00",
+  "read_at": "2026-12-26T13:43:24.975162+00:00",
   "item": {
    "pr": "server#8894",
    "url": "https://github.com/music-assistant/server/pull/8894",
@@ -2369,7 +2369,7 @@
    "who": [
     "OzGav"
    ],
-   "since": "2026-12-26T13:04:14+00:00",
+   "since": "2026-12-26T13:40:32+00:00",
    "verdict": "almost-ready",
    "size": "XL",
    "flags": [
